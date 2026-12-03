@@ -31,8 +31,8 @@ const initialOf = (name: string) => name.replace(/^(PT|CV)\s+/, '').charAt(0);
       </a>
     </div>
 
-    <div class="flex flex-wrap items-start gap-[24px]" data-gallery data-reveal="zoom">
-      <div class="min-w-0 flex-[999_1_600px]">
+    <div class="flex flex-col gap-[24px]" data-gallery data-reveal="zoom">
+      <div class="min-w-0">
         {projects.map((p) => {
           const d = p.data;
           const on = p.id === initial;
@@ -54,9 +54,11 @@ const initialOf = (name: string) => name.replace(/^(PT|CV)\s+/, '').charAt(0);
               </div>
               <div class="flex flex-wrap gap-x-[32px] gap-y-[16px] p-[clamp(20px,2.6vw,32px)]">
                 <div class="flex min-w-0 flex-[1_1_220px] flex-col items-start gap-[8px]">
-                  <span class="rounded-pill bg-brand-50 px-[10px] py-[4px] text-[13px] font-bold text-brand">
-                    {t.portfolio.industries[d.industry]}
-                  </span>
+                  <div class="flex flex-wrap gap-[6px]">
+                    <span class="rounded-pill bg-brand-50 px-[10px] py-[4px] text-[13px] font-bold text-brand">
+                      {t.portfolio.industries[d.industry]}
+                    </span>
+                  </div>
                   <h3 id={`proj-title-${p.id}`} class="rz-h3">
                     {d.name}
                   </h3>
@@ -117,7 +119,7 @@ const initialOf = (name: string) => name.replace(/^(PT|CV)\s+/, '').charAt(0);
         })}
       </div>
       <div
-        class="rz-thumbs rz-hscroll -mx-[16px] flex max-w-[calc(100%+32px)] min-w-0 flex-[1_1_300px] gap-[12px] overflow-x-auto px-[16px] pb-[4px] md:mx-0 md:grid md:max-w-full md:grid-cols-2 md:overflow-visible md:p-0"
+        class="rz-thumbs rz-hscroll -mx-[16px] flex max-w-[calc(100%+32px)] min-w-0 gap-[12px] overflow-x-auto px-[16px] pb-[8px] md:mx-0 md:max-w-full md:px-0"
         role="group"
         aria-label={t.portfolio.thumbsLabel}
       >
@@ -129,7 +131,7 @@ const initialOf = (name: string) => name.replace(/^(PT|CV)\s+/, '').charAt(0);
               aria-pressed={on ? 'true' : 'false'}
               aria-controls={`proj-${p.id}`}
               data-proj-thumb={p.id}
-              class="rz-pick rz-thumb flex flex-[0_0_46%] flex-col gap-[8px] rounded-card bg-white p-[8px] text-start text-navy md:flex-auto"
+              class="rz-pick rz-thumb flex flex-[0_0_46%] flex-col gap-[8px] rounded-card bg-white p-[8px] text-start text-navy sm:flex-[0_0_32%] md:flex-[0_0_230px]"
             >
               {p.data.screenshotDesktop && portfolioImage(p.data.screenshotDesktop) ? (
                 <Picture
@@ -164,6 +166,13 @@ const initialOf = (name: string) => name.replace(/^(PT|CV)\s+/, '').charAt(0);
 </section>
 
 <style>
+  /* Deret thumbnail bisa digeser kiri/kanan di semua layar; di desktop scrollbar tipis tetap terlihat. */
+  @media (min-width: 768px) {
+    .rz-thumbs {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border) transparent;
+    }
+  }
   .rz-thumb {
     border: 1px solid var(--color-border);
   }

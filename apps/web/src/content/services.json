@@ -129,8 +129,8 @@
       "id": {
         "name": "Toko Online",
         "tagline": "Untuk jualan produk langsung",
-        "priceShort": "Lewat konsultasi",
-        "price": "Estimasi lewat konsultasi gratis",
+        "priceShort": "Mulai Rp2.499.000",
+        "price": "Mulai Rp2.499.000",
         "desc": "Katalog produk dan pemesanan yang bisa Anda kelola sendiri, tanpa potongan komisi marketplace.",
         "points": [
           "Kelola produk, harga, dan stok dari dashboard",
@@ -146,8 +146,8 @@
       "en": {
         "name": "Online Store",
         "tagline": "For selling products directly",
-        "priceShort": "By consultation",
-        "price": "Estimate via free consultation",
+        "priceShort": "From Rp2,499,000",
+        "price": "From Rp2,499,000",
         "desc": "A product catalog and ordering system you manage yourself, with no marketplace commission.",
         "points": [
           "Manage products, prices, and stock from a dashboard",
@@ -163,8 +163,8 @@
       "ar": {
         "name": "متجر إلكتروني",
         "tagline": "لبيع المنتجات مباشرة",
-        "priceShort": "حسب الاستشارة",
-        "price": "التقدير عبر استشارة مجانية",
+        "priceShort": "تبدأ من 2,499,000 روبية",
+        "price": "تبدأ من 2,499,000 روبية",
         "desc": "كتالوج منتجات ونظام طلبات تديره بنفسك، دون عمولة الأسواق الإلكترونية.",
         "points": [
           "إدارة المنتجات والأسعار والمخزون من لوحة التحكم",

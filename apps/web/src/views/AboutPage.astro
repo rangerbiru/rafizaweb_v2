@@ -1,10 +1,12 @@
 ---
+import { Picture } from 'astro:assets';
 import PageHero from '../components/layout/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
 import MapFacade from '../components/ui/MapFacade.astro';
 import { path, useT, type Locale } from '../i18n';
 import { usePages } from '../i18n/pages';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { portfolioImage } from '../lib/images';
 import { ALLOW_DUMMY, getPortfolioProjects, isPlaceholder, settings } from '../lib/data';
 import { breadcrumbNode, founderNode, graph, webPageNode } from '../lib/schema';
 import { waHref, waTrack } from '../lib/wa';
@@ -47,9 +49,9 @@ const jsonLd = graph(locale, [
   jsonLd={jsonLd}
   bannerAbove="white"
 >
-  <PageHero locale={locale} crumbs={crumbs} badge={p.badge} title={p.h1} lead={p.lead} />
+  <PageHero locale={locale} crumbs={crumbs} badge={p.badge} title={p.h1} lead={p.lead} rich />
   <section class="bg-white" aria-labelledby="story">
-    <div class="rz-container flex flex-wrap gap-x-[48px] gap-y-[32px] pb-[clamp(48px,7.5vw,104px)]">
+    <div class="rz-container flex flex-wrap gap-x-[48px] gap-y-[32px] pt-[clamp(48px,6vw,88px)] pb-[clamp(48px,7.5vw,104px)]">
       <div class="flex min-w-0 flex-[2_1_480px] flex-col gap-[16px]">
         <h2 id="story" class="rz-h2">
           {p.storyTitle}
@@ -91,7 +93,7 @@ const jsonLd = graph(locale, [
               class="flex flex-wrap gap-x-[16px] gap-y-[6px] pt-[4px] text-[14.5px]"
             >
               {f.sameAs.map((href) => (
-                <a href={href} rel="noopener me" target="_blank" class="font-bold">
+                <a href={href} rel="noopener me" target="_blank" class="rz-tap font-bold">
                   {profileLabel(href)}
                   <span class="sr-only"> {t.common.newTab}</span>
                 </a>
@@ -116,12 +118,28 @@ const jsonLd = graph(locale, [
             <li>
               <a
                 href={path(`project:${x.id}`, locale)}
-                class="flex h-full flex-col gap-[4px] rounded-card border border-border bg-white p-[20px] text-navy no-underline shadow-card hover:text-brand"
+                class="rz-proj-card flex h-full flex-col overflow-hidden rounded-card border border-border bg-white text-navy no-underline shadow-card hover:text-brand"
               >
-                <strong class="font-heading text-[17px]">{x.data.name}</strong>
-                <span class="text-[14px] text-muted">{t.portfolio.industries[x.data.industry] ?? ''}</span>
-                <span class="text-[14px] font-semibold text-brand" dir="ltr">
-                  {x.data.domain}
+                {portfolioImage(x.data.screenshotDesktop) && (
+                  <span class="block overflow-hidden border-b border-border">
+                    <Picture
+                      src={portfolioImage(x.data.screenshotDesktop)!}
+                      alt=""
+                      formats={['avif', 'webp']}
+                      widths={[320, 480, 640]}
+                      sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 92vw"
+                      loading="lazy"
+                      decoding="async"
+                      class="rz-proj-img block aspect-[16/10] w-full object-cover object-top"
+                    />
+                  </span>
+                )}
+                <span class="flex flex-col gap-[4px] p-[20px]">
+                  <strong class="font-heading text-[17px]">{x.data.name}</strong>
+                  <span class="text-[14px] text-muted">{t.portfolio.industries[x.data.industry] ?? ''}</span>
+                  <span class="text-[14px] font-semibold text-brand" dir="ltr">
+                    {x.data.domain}
+                  </span>
                 </span>
               </a>
             </li>
@@ -132,7 +150,7 @@ const jsonLd = graph(locale, [
   )}
   {founderReady && (
     <section class="bg-white" aria-labelledby="founder-exp">
-      <div class="rz-container flex flex-wrap gap-x-[48px] gap-y-[32px] pb-[clamp(48px,7.5vw,104px)]">
+      <div class="rz-container flex flex-wrap gap-x-[48px] gap-y-[32px] pt-[clamp(48px,6vw,88px)] pb-[clamp(48px,7.5vw,104px)]">
         <div class="flex min-w-0 flex-[2_1_480px] flex-col gap-[16px]">
           <h2 id="founder-exp" class="rz-h2">
             {p.timelineTitle}
@@ -215,3 +233,18 @@ const jsonLd = graph(locale, [
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .rz-proj-card :global(.rz-proj-img) {
+    transition: transform 0.4s var(--ease-standard);
+  }
+  .rz-proj-card:hover :global(.rz-proj-img) {
+    transform: scale(1.03);
+  }
+  .rz-proj-card {
+    transition: transform 0.3s var(--ease-standard);
+  }
+  .rz-proj-card:hover {
+    transform: translateY(-2px);
+  }
+</style>

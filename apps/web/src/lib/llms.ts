@@ -1,13 +1,17 @@
 /** Generator llms.txt / llms-full.txt (PRD §9.4) dari data yang sama dengan halaman. */
 import { formatPrice, path } from '../i18n';
 import {
+  addons,
   getArticles,
   getFaq,
+  getPlans,
   getPricedPlans,
   getServices,
   getStoreProducts,
   isPlaceholder,
+  niches,
   settings,
+  store,
 } from './data';
 import { SITE } from './schema';
 
@@ -46,9 +50,23 @@ export async function llmsTxt(full = false): Promise<string> {
       (p) =>
         `- ${p.name}: ${formatPrice(p.price)} (perpanjangan ${formatPrice(p.renewal)}/tahun), pengerjaan ${p.time}, revisi desain ${p.spec.revisions}, garansi dan support ${p.spec.support}. ${p.features.join('; ')}.`,
     ),
+    `- Prime: harga lewat konsultasi gratis karena fiturnya custom. ${getPlans('id')
+      .find((p) => p.key === 'prime')
+      ?.features.join('; ')}.`,
     '- Semua paket sudah termasuk hosting dan domain tahun pertama (.my.id/.web.id untuk Paket UMKM, .com untuk paket lainnya).',
     '- Bisa naik paket kapan saja, cukup bayar selisihnya.',
+    `- Biaya tambahan: ${addons.items.map((a) => `${a.name.toLowerCase()} ${a.price}${a.price.startsWith('Rp') ? ` ${a.unit}` : ''}`).join('; ')}.`,
+    `- ${addons.consultTitle}: ${addons.consultText}`,
     '',
+    `## Paket toko online`,
+    ...store.packages.map((p) => `- ${p.name}: ${formatPrice(p.price)}. ${p.features.join('; ')}.`),
+    '',
+    ...niches.flatMap((n) => [
+      `## Paket khusus: ${n.name}`,
+      `- [${n.name}](${abs(n.route)}): ${n.serviceDesc}`,
+      ...n.packages.map((p) => `- ${p.name}: ${formatPrice(p.price)}. ${p.features.join('; ')}.`),
+      '',
+    ]),
     ...(products.length
       ? [
           '## Rafizastore (produk digital)',
@@ -69,6 +87,7 @@ export async function llmsTxt(full = false): Promise<string> {
     `- [Beranda](${abs('/')}): ringkasan layanan, portofolio, harga, dan FAQ.`,
     `- [Layanan](${abs('/layanan/')}): daftar semua layanan pembuatan website.`,
     `- [Harga](${abs('/harga/')}): paket dan tabel perbandingan fitur.`,
+    ...[store, ...niches].map((n) => `- [${n.name}](${abs(n.route)}): ${n.serviceDesc}`),
     `- [Portofolio](${abs('/portofolio/')}): website klien yang sudah dibangun.`,
     `- [Blog](${abs('/blog/')}): panduan website untuk pemilik bisnis.`,
     `- [Tentang](${abs('/tentang/')}): profil Rafizaweb dan area layanan.`,

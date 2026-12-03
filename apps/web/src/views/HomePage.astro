@@ -1,4 +1,5 @@
 ---
+import Advantages from '../components/sections/Advantages.astro';
 import ClientStrip from '../components/sections/ClientStrip.astro';
 import Ecosystem from '../components/sections/Ecosystem.astro';
 import Faq from '../components/sections/Faq.astro';
@@ -41,6 +42,7 @@ const jsonLd = graph(locale, [
 >
   <Hero locale={locale} />
   <ClientStrip locale={locale} />
+  {locale === 'id' && <Advantages />}
   <Services locale={locale} />
   <Portfolio locale={locale} />
   <Process locale={locale} />

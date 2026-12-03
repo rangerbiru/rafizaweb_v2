@@ -40,7 +40,7 @@ const req = `(${p.fields.required})`;
   jsonLd={jsonLd}
   bannerAbove="white"
 >
-  <PageHero locale={locale} crumbs={crumbs} badge={p.badge} title={p.h1} lead={p.lead} />
+  <PageHero locale={locale} crumbs={crumbs} badge={p.badge} title={p.h1} lead={p.lead} rich />
   <section class="bg-white" aria-label={p.h1}>
     <div class="rz-container flex flex-wrap items-start gap-[24px] pb-[clamp(48px,7.5vw,104px)]">
       <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-[24px]">
@@ -200,7 +200,7 @@ const req = `(${p.fields.required})`;
                 name="consent"
                 value="true"
                 required
-                class="mt-[3px] size-[20px] shrink-0 accent-brand"
+                class="mt-[1px] size-[24px] shrink-0 accent-brand"
                 aria-describedby="c-consent-err"
               />
               <span>

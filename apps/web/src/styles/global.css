@@ -29,6 +29,7 @@
   --radius-panel: 28px;
   --radius-pill: 999px;
 
+  --shadow-rec: 0 26px 52px -30px color-mix(in srgb, var(--color-amber) 70%, transparent);
   --shadow-card: 0 12px 32px -20px rgba(11, 26, 46, 0.25);
   --shadow-raised: 0 30px 60px -30px rgba(29, 78, 216, 0.45);
   --shadow-lift: 0 40px 80px -36px rgba(29, 78, 216, 0.6);
@@ -357,7 +358,9 @@
     color: var(--color-brand);
   }
   .rz-stg[aria-checked='true'],
-  .rz-stg[aria-checked='true']:hover {
+  .rz-stg[aria-checked='true']:hover,
+  .rz-stg[aria-selected='true'],
+  .rz-stg[aria-selected='true']:hover {
     background-color: var(--color-brand);
     color: var(--color-white);
     box-shadow: var(--shadow-raised);
@@ -385,6 +388,16 @@
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+  /* Target sentuh >= 44px di layar kecil untuk tautan mandiri (breadcrumb, footer, tautan aksi). */
+  @media (max-width: 767px) {
+    .rz-tap,
+    .rz-link,
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
   .rz-link:hover {
     color: var(--color-brand);
@@ -442,7 +455,8 @@
 
   /* Skeleton gambar: shimmer di belakang <img> sampai dimuat (skeleton.ts memasang/melepas [data-skel]). */
   img[data-skel] {
-    background: linear-gradient(100deg, var(--color-surface) 30%, #fff 50%, var(--color-surface) 70%) 0 0 / 200% 100%;
+    background: linear-gradient(100deg, var(--color-surface) 30%, #fff 50%, var(--color-surface) 70%) 0 0 /
+      200% 100%;
     animation: rzShimmer 1.4s linear infinite;
   }
   @media (scripting: none) {

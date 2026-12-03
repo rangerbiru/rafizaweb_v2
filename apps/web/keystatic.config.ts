@@ -12,6 +12,7 @@ const industry = fields.select({
   label: 'Industri',
   options: [
     { label: 'Pendidikan', value: 'pendidikan' },
+    { label: 'Travel umroh', value: 'travel' },
     { label: 'Perusahaan', value: 'perusahaan' },
     { label: 'Produk dan distribusi', value: 'produk' },
     { label: 'Toko dan retail', value: 'retail' },
@@ -142,6 +143,12 @@ export default config({
           validation: { length: { max: 160 } },
         }),
         noindex: fields.checkbox({ label: 'Jangan diindeks (noindex)', defaultValue: false }),
+        ctaMessage: fields.text({
+          label: 'Pesan awal tombol WhatsApp (opsional)',
+          description:
+            'Dipakai tombol ajakan di akhir artikel. Kosong: pesan umum atau pesan layanan terkait.',
+          multiline: true,
+        }),
         content: fields.markdoc({
           label: 'Isi artikel',
           options: {
@@ -201,7 +208,8 @@ export default config({
         order: fields.integer({
           label: 'Urutan',
           defaultValue: 1,
-          description: 'Proyek baru biarkan 1 agar tampil paling depan (yang terbaru paling atas). Proyek lama diberi angka lebih besar.',
+          description:
+            'Proyek baru biarkan 1 agar tampil paling depan (yang terbaru paling atas). Proyek lama diberi angka lebih besar.',
         }),
         addedAt: fields.date({
           label: 'Tanggal ditambahkan',

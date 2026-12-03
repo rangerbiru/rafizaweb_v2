@@ -1,18 +1,40 @@
 {
-  "name": "CV Nusa Jaya Makmur",
+  "name": "CV. Nusa Jaya Makmur",
   "industry": "perusahaan",
-  "domain": "",
-  "url": "",
+  "domain": "nusajayamakmur.com",
+  "url": "https://nusajayamakmur.com/",
   "year": "",
   "package": "",
   "showInMarquee": true,
-  "order": 7,
+  "order": 5,
   "tint": "amber",
-  "screenshotDesktop": "",
-  "screenshotMobile": "",
+  "screenshotDesktop": "/images/portfolio/nusa-jaya-makmur/desktop.webp",
+  "screenshotMobile": "/images/portfolio/nusa-jaya-makmur/mobile.webp",
   "challenge": "",
   "solution": "",
   "result": "",
   "testimonial": "",
-  "isDummy": false
+  "isDummy": false,
+  "location": "Cikarang, Bekasi",
+  "addedAt": "2026-12-03",
+  "summary": {
+    "id": "Website company profile untuk perusahaan industrial supply di Cikarang (instrumentasi elektronik dan mekanikal). Pengunjung bisa mengenal perusahaan, produk, bengkel, dan layanan, lalu menghubungi tim lewat WhatsApp atau telepon.",
+    "en": "A company-profile website for an industrial supply company in Cikarang (electronic instrumentation and mechanical). Visitors can learn about the company, products, workshop, and services, then reach the team via WhatsApp or phone.",
+    "ar": ""
+  },
+  "highlights": {
+    "id": [
+      "Halaman tentang perusahaan, produk, keunggulan, bengkel, layanan, dan karier",
+      "Menu navigasi yang jelas dengan satu halaman profil utama",
+      "Kotak kontak kantor, kontak customer care, dan daftar pekerjaan terbaru",
+      "Tombol WhatsApp melayang di semua halaman"
+    ],
+    "en": [
+      "Pages for the company, products, advantages, workshop, services, and careers",
+      "Clear navigation with one main profile page",
+      "A contact panel with the office, customer care, and a list of recent works",
+      "A floating WhatsApp button on every page"
+    ],
+    "ar": []
+  }
 }

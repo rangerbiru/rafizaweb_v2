@@ -46,13 +46,15 @@
           "support": "14 hari"
         },
         "features": [
-          "1 landing page",
+          "1 landing page (desain siap pakai)",
           "Domain .my.id atau .web.id, sudah termasuk hosting",
           "Didaftarkan ke Google agar mudah ditemukan saat orang mencari nama usaha Anda",
           "Tombol WhatsApp, sosial media, dan Google Maps",
           "1× revisi desain",
           "Garansi dan support 14 hari"
-        ]
+        ],
+        "tag": "1 landing page",
+        "badge": "Promo"
       },
       "en": {
         "name": "Small Business",
@@ -77,7 +79,9 @@
           "WhatsApp button, social media, and Google Maps",
           "1× design revision",
           "14-day warranty and support"
-        ]
+        ],
+        "tag": "1 landing page",
+        "badge": "Promo"
       },
       "ar": {
         "name": "باقة المشاريع الصغيرة",
@@ -102,7 +106,9 @@
           "زر واتساب ووسائل التواصل وخرائط جوجل",
           "مراجعة واحدة للتصميم",
           "ضمان ودعم لمدة 14 يومًا"
-        ]
+        ],
+        "tag": "صفحة هبوط واحدة",
+        "badge": "عرض"
       },
       "custom": false
     },
@@ -118,7 +124,7 @@
           "domain": ".com",
           "pages": "2–4 halaman",
           "articles": "2",
-          "seo": "SEO basic",
+          "seo": "SEO dasar",
           "email": "–",
           "contact": "Ya",
           "responsive": "Ya",
@@ -130,11 +136,12 @@
           "2–4 halaman website",
           "Domain .com, sudah termasuk hosting",
           "2 artikel blog untuk SEO",
-          "SEO basic",
+          "SEO dasar",
           "Tombol WhatsApp, sosial media, dan Google Maps",
           "2× revisi desain",
           "Garansi dan support 2 bulan"
-        ]
+        ],
+        "tag": "2–4 halaman"
       },
       "en": {
         "name": "Starter",
@@ -160,7 +167,8 @@
           "WhatsApp button, social media, and Google Maps",
           "2× design revisions",
           "2-month warranty and support"
-        ]
+        ],
+        "tag": "2–4 pages"
       },
       "ar": {
         "name": "باقة ستارتر",
@@ -186,7 +194,8 @@
           "زر واتساب ووسائل التواصل وخرائط جوجل",
           "مراجعتان للتصميم",
           "ضمان ودعم لمدة شهرين"
-        ]
+        ],
+        "tag": "2–4 صفحات"
       },
       "custom": false
     },
@@ -202,7 +211,7 @@
           "domain": ".com",
           "pages": "5–8 halaman",
           "articles": "5",
-          "seo": "SEO on-page",
+          "seo": "SEO dasar",
           "email": "1",
           "contact": "Ya",
           "responsive": "Ya",
@@ -214,12 +223,13 @@
           "5–8 halaman website",
           "Domain .com, sudah termasuk hosting",
           "5 artikel blog untuk SEO",
-          "SEO on-page",
+          "SEO dasar",
           "1 email bisnis",
           "Tombol WhatsApp, sosial media, dan Google Maps",
           "3× revisi desain",
           "Garansi dan support 3 bulan"
-        ]
+        ],
+        "tag": "5–8 halaman"
       },
       "en": {
         "name": "Business",
@@ -229,7 +239,7 @@
           "domain": ".com",
           "pages": "5–8 pages",
           "articles": "5",
-          "seo": "On-page SEO",
+          "seo": "Basic SEO",
           "email": "1",
           "contact": "Yes",
           "responsive": "Yes",
@@ -241,12 +251,13 @@
           "5–8 page website",
           ".com domain, hosting included",
           "5 blog articles for SEO",
-          "On-page SEO",
+          "Basic SEO",
           "1 business email",
           "WhatsApp button, social media, and Google Maps",
           "3× design revisions",
           "3-month warranty and support"
-        ]
+        ],
+        "tag": "5–8 pages"
       },
       "ar": {
         "name": "باقة الأعمال",
@@ -273,18 +284,19 @@
           "زر واتساب ووسائل التواصل وخرائط جوجل",
           "3 مراجعات للتصميم",
           "ضمان ودعم لمدة 3 أشهر"
-        ]
+        ],
+        "tag": "5–8 صفحات"
       },
       "custom": false
     },
     {
       "key": "prime",
-      "price": 4999000,
-      "renewal": 1000000,
+      "price": null,
+      "renewal": null,
       "id": {
         "name": "Prime",
         "desc": "Untuk website besar dan fitur custom.",
-        "time": "±15 hari kerja",
+        "time": "sekitar 15 hari kerja",
         "spec": {
           "domain": ".com",
           "pages": "10+ halaman dan fitur custom",
@@ -294,7 +306,7 @@
           "contact": "Ya",
           "responsive": "Ya (custom)",
           "revisions": "3×",
-          "time": "±15 hari kerja",
+          "time": "sekitar 15 hari kerja",
           "support": "3 bulan"
         },
         "features": [
@@ -307,7 +319,8 @@
           "Desain responsif custom",
           "3× revisi desain",
           "Garansi dan support 3 bulan"
-        ]
+        ],
+        "tag": "10+ halaman"
       },
       "en": {
         "name": "Prime",
@@ -335,7 +348,8 @@
           "Custom responsive design",
           "3× design revisions",
           "3-month warranty and support"
-        ]
+        ],
+        "tag": "10+ pages"
       },
       "ar": {
         "name": "الباقة برايم",
@@ -363,7 +377,8 @@
           "تصميم متجاوب مخصص",
           "3 مراجعات للتصميم",
           "ضمان ودعم لمدة 3 أشهر"
-        ]
+        ],
+        "tag": "10+ صفحة"
       },
       "custom": false
     },

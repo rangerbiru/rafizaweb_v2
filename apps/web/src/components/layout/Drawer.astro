@@ -1,7 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 import Logo from '../ui/Logo.astro';
-import { alternate, LOCALES, path, useT, type Locale, type RouteKey } from '../../i18n';
+import { alternate, hasLocale, LOCALES, path, useT, type Locale, type RouteKey } from '../../i18n';
 import { settings } from '../../lib/data';
 import { waHref, waTrack } from '../../lib/wa';
 
@@ -91,7 +91,11 @@ const langCodes: Record<Locale, string> = { id: 'ID', en: 'EN', ar: 'AR' };
           data-lang-link={l}
           data-lang-from={locale}
           aria-current={l === locale ? 'true' : undefined}
-          aria-label={t.langs[l]}
+          aria-label={
+            l !== locale && (!routeKey || !hasLocale(routeKey, l))
+              ? `${t.langs[l]}: ${useT(l).common.home}`
+              : t.langs[l]
+          }
           class:list={[
             'rz-seg flex h-[44px] flex-1 items-center justify-center rounded-[12px] text-[14px] font-bold',
             l === locale && 'rz-on',

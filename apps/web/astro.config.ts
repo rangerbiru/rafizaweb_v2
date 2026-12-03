@@ -28,7 +28,7 @@ for (const r of Object.values(ROUTES)) {
  * PERBARUI nilai ini setiap kali isi halaman-halaman itu berubah; jangan diisi tanggal build otomatis,
  * karena lastmod yang tidak mencerminkan perubahan konten akan diabaikan mesin pencari.
  */
-const CONTENT_UPDATED = '2026-11-12T00:00:00+07:00';
+const CONTENT_UPDATED = '2026-12-03T00:00:00+07:00';
 
 /** lastmod artikel dari frontmatter (updatedAt, atau publishedAt). Halaman lain tanpa tanggal asli tidak diberi lastmod. */
 const lastmodByPath = new Map<string, string>();

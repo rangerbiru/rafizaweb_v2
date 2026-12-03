@@ -13,6 +13,7 @@ export type WaLocation =
   | 'footer'
   | 'contact'
   | 'article'
+  | 'niche'
   | 'not_found';
 
 /** Link WhatsApp dengan pesan kontekstual. Nomor diambil dari singleton settings. */

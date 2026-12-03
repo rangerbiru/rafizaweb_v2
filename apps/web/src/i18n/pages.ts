@@ -41,7 +41,7 @@ const id = {
     problems: 'Masalah yang diselesaikan',
     features: 'Yang Anda dapatkan',
     planIncludes: (plan: string) => `Termasuk di paket ${plan}`,
-    examples: 'Contoh portofolio',
+    examples: 'Website yang sudah kami buat',
     process: 'Prosesnya',
     price: 'Berapa harganya?',
     priceFrom: 'Harga mulai',
@@ -54,7 +54,7 @@ const id = {
   portfolio: {
     title: 'Portofolio Website Klien Rafizaweb Bekasi | Rafizaweb',
     description:
-      'Portofolio website yang dibuat Rafizaweb untuk sekolah, perusahaan, produsen, dan toko di Bekasi dan sekitarnya. Lihat contoh hasil dan kunjungi website klien.',
+      'Portofolio website yang dibuat Rafizaweb untuk sekolah, perusahaan, produsen, dan toko di Bekasi dan sekitarnya. Lihat hasilnya dan kunjungi websitenya.',
     badge: 'Portofolio',
     h1: 'Portofolio website klien',
     lead: 'Website yang sudah kami bangun untuk bisnis di Bekasi dan sekitarnya.',
@@ -86,10 +86,10 @@ const id = {
   pricing: {
     title: 'Harga Jasa Website Bekasi Mulai Rp300rb | Rafizaweb',
     description:
-      'Paket harga pembuatan website Rafizaweb: UMKM Rp300.000, Starter Rp899.000, Bisnis Rp1.499.000, Prime Rp4.999.000. Termasuk hosting dan domain tahun pertama.',
+      'Paket website Rafizaweb: UMKM Rp300.000, Starter Rp899.000, Bisnis Rp1.499.000. Termasuk hosting dan domain tahun pertama. Paket Prime lewat konsultasi gratis.',
     badge: 'Harga transparan',
     h1: 'Harga jasa pembuatan website di Bekasi',
-    lead: 'Pilih paket sesuai tahap bisnis Anda. Semua paket sudah termasuk hosting dan domain tahun pertama.',
+    lead: 'Pilih paket sesuai kebutuhan bisnis Anda. Paket umum sudah termasuk hosting dan domain tahun pertama.',
     compareTitle: 'Perbandingan semua fitur',
     compareLead: 'Ringkasan isi setiap paket.',
     feature: 'Fitur',
@@ -116,7 +116,7 @@ const id = {
     ],
     renewalTitle: 'Biaya perpanjangan',
     renewalText:
-      'Rp300.000/tahun untuk Paket UMKM, Rp500.000/tahun untuk Starter dan Bisnis, serta Rp1.000.000/tahun untuk Prime. Biaya ini sudah mencakup hosting dan domain.',
+      'Rp300.000/tahun untuk Paket UMKM dan Rp500.000/tahun untuk Starter dan Bisnis. Biaya ini sudah mencakup hosting dan domain.',
     addonsTitle: 'Add-on',
     addons:
       'Kebutuhan di luar isi paket, seperti halaman tambahan, fitur khusus, artikel blog tambahan, atau integrasi lain, dihitung terpisah. Perkiraan biayanya diberikan lewat konsultasi gratis sebelum Anda memutuskan.',
@@ -340,7 +340,7 @@ const en: Pages = {
     problems: 'Problems it solves',
     features: 'What you get',
     planIncludes: (plan: string) => `Included in the ${plan} package`,
-    examples: 'Portfolio examples',
+    examples: 'Websites we have built',
     process: 'The process',
     price: 'How much does it cost?',
     priceFrom: 'Starting price',
@@ -388,10 +388,10 @@ const en: Pages = {
   pricing: {
     title: 'Website Design Pricing in Bekasi from Rp300k | Rafizaweb',
     description:
-      'Rafizaweb website packages: Small Business Rp300,000, Starter Rp899,000, Business Rp1,499,000, Prime Rp4,999,000. First-year hosting and domain included.',
+      'Rafizaweb packages: Small Business Rp300,000, Starter Rp899,000, Business Rp1,499,000. First-year hosting and domain included. Prime by free consultation.',
     badge: 'Transparent pricing',
     h1: 'Website design pricing',
-    lead: 'Choose a package for your business stage. Every package includes hosting and a domain for the first year.',
+    lead: 'Choose the package that fits your business. Every package includes hosting and a domain for the first year.',
     compareTitle: 'Compare all features',
     compareLead: 'A summary of what each package includes.',
     feature: 'Feature',
@@ -418,7 +418,7 @@ const en: Pages = {
     ],
     renewalTitle: 'Renewal fees',
     renewalText:
-      'Rp300,000/year for the Small Business package, Rp500,000/year for Starter and Business, and Rp1,000,000/year for Prime. This covers hosting and domain.',
+      'Rp300,000/year for the Small Business package, and Rp500,000/year for Starter and Business. This covers hosting and domain.',
     addonsTitle: 'Add-ons',
     addons:
       'Needs beyond a package, such as extra pages, custom features, additional blog articles, or other integrations, are quoted separately. We give you an estimate in a free consultation before you decide.',
@@ -663,10 +663,10 @@ const ar: Pages = {
   pricing: {
     title: 'أسعار تصميم المواقع في بيكاسي | رافيزا ويب',
     description:
-      'باقات رافيزا ويب: المشاريع الصغيرة 300,000 روبية، ستارتر 899,000 روبية، الأعمال 1,499,000 روبية، برايم 4,999,000 روبية. تشمل الاستضافة والنطاق للسنة الأولى.',
+      'باقات رافيزا ويب: المشاريع الصغيرة 300,000 روبية، ستارتر 899,000 روبية، الأعمال 1,499,000 روبية. تشمل الاستضافة والنطاق للسنة الأولى. برايم عبر استشارة.',
     badge: 'أسعار واضحة',
     h1: 'أسعار تصميم المواقع',
-    lead: 'اختر الباقة المناسبة لمرحلة نشاطك. جميع الباقات تشمل الاستضافة والنطاق للسنة الأولى.',
+    lead: 'اختر الباقة المناسبة لنشاطك. جميع الباقات تشمل الاستضافة والنطاق للسنة الأولى.',
     compareTitle: 'قارن جميع الميزات',
     compareLead: 'ملخص لما تتضمنه كل باقة.',
     feature: 'الميزة',
@@ -693,7 +693,7 @@ const ar: Pages = {
     ],
     renewalTitle: 'رسوم التجديد',
     renewalText:
-      '300,000 روبية سنويًا لباقة المشاريع الصغيرة، و500,000 روبية سنويًا لباقتي ستارتر والأعمال، و1,000,000 روبية سنويًا لباقة برايم. تشمل الرسوم الاستضافة والنطاق.',
+      '300,000 روبية سنويًا لباقة المشاريع الصغيرة، و500,000 روبية سنويًا لباقتي ستارتر والأعمال. تشمل الرسوم الاستضافة والنطاق.',
     addonsTitle: 'إضافات',
     addons:
       'الاحتياجات خارج محتوى الباقة، مثل صفحات إضافية أو ميزات مخصصة أو مقالات مدونة إضافية أو تكاملات أخرى، تُحتسب بشكل منفصل. نقدّم لك تقديرًا للتكلفة في استشارة مجانية قبل أن تقرر.',

@@ -13,7 +13,7 @@ const wibDate = z.preprocess(
   z.coerce.date(),
 );
 
-const industry = z.enum(['pendidikan', 'perusahaan', 'produk', 'retail', 'lainnya']);
+const industry = z.enum(['pendidikan', 'perusahaan', 'produk', 'retail', 'travel', 'lainnya']);
 const tint = z.enum(['brand', 'surface', 'amber']);
 
 const articles = defineCollection({
@@ -36,6 +36,8 @@ const articles = defineCollection({
       seoTitle: z.string().optional().default(''),
       seoDescription: z.string().optional().default(''),
       noindex: z.boolean().default(false),
+      /** Pesan awal tombol WhatsApp di akhir artikel. Kosong: pesan umum atau pesan layanan terkait. */
+      ctaMessage: z.string().optional().default(''),
       illustration: z.enum(['auto', 'checklist', 'shield', 'versus', 'chart', 'browser']).default('auto'),
     }),
 });

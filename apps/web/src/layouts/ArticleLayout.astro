@@ -99,7 +99,7 @@ const shareText = `${d.title} ${SITE}${url}`;
   jsonLd={jsonLd}
   publishedTime={d.publishedAt.toISOString()}
   modifiedTime={(d.updatedAt ?? d.publishedAt).toISOString()}
-  bannerAbove="white"
+  bannerAbove="surface"
 >
   <article class="bg-white" lang="id">
     <header class="rz-ahero">
@@ -231,7 +231,7 @@ const shareText = `${d.title} ${SITE}${url}`;
             <p class="m-0 text-border">{service ? service.desc : p.ctaText}</p>
             <div class="flex flex-wrap items-center gap-[12px] pt-[4px]">
               <a
-                href={waHref(service ? t.wa.service(service.name) : t.wa.general)}
+                href={waHref(d.ctaMessage || (service ? t.wa.service(service.name) : t.wa.general))}
                 class="rz-btn inline-flex h-[48px] items-center gap-[10px] rounded-pill bg-brand px-[20px] text-[15px] font-bold text-white no-underline hover:text-white"
                 {...waTrack('article', { service: service?.key, locale })}
               >

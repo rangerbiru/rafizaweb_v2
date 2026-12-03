@@ -3,7 +3,7 @@
  * TIDAK ada AggregateRating/Review untuk bisnis sendiri (kebijakan Google: self-serving).
  */
 import type { Locale } from '../i18n/routes';
-import { isPlaceholder, settings, type PricedPlan, type Service } from './site';
+import { isPlaceholder, settings, type Niche, type PricedPlan, type Service } from './site';
 
 export const SITE = 'https://rafizaweb.com';
 export const BUSINESS_ID = `${SITE}/#business`;
@@ -47,7 +47,7 @@ export function businessNode(): Node {
       { '@type': 'AdministrativeArea', name: 'Kabupaten Sukoharjo' },
       { '@type': 'Country', name: 'Indonesia' },
     ],
-    priceRange: 'Rp300.000–Rp4.999.000',
+    priceRange: 'Rp300.000+',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -162,6 +162,39 @@ export function serviceNode(service: Service, url: string, locale: Locale): Node
     };
   }
   return node;
+}
+
+/** Service untuk halaman bidang (sekolah, travel umroh) dengan katalog paketnya. */
+export function nicheServiceNode(niche: Niche): Node {
+  const url = niche.route;
+  return {
+    '@type': 'Service',
+    '@id': `${abs(url)}#service`,
+    name: niche.serviceName,
+    description: niche.serviceDesc,
+    serviceType: niche.serviceName,
+    url: abs(url),
+    provider: { '@id': BUSINESS_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Kota Bekasi' },
+      { '@type': 'Country', name: 'Indonesia' },
+    ],
+    inLanguage: inLang.id,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: niche.packagesTitle,
+      itemListElement: niche.packages.map((p) => ({
+        '@type': 'Offer',
+        name: p.name,
+        description: p.features.join('; '),
+        price: p.price,
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+        url: abs(url),
+        seller: { '@id': BUSINESS_ID },
+      })),
+    },
+  };
 }
 
 export function offerCatalogNode(plans: PricedPlan[], url: string): Node {

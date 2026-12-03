@@ -95,7 +95,7 @@ const id: Legal = {
       {
         h: 'Perpanjangan',
         p: [
-          'Paket sudah termasuk hosting dan domain tahun pertama (.my.id/.web.id untuk Paket UMKM dan .com untuk paket lainnya). Perpanjangan Rp300.000/tahun untuk Paket UMKM, Rp500.000/tahun untuk Starter dan Bisnis, serta Rp1.000.000/tahun untuk Prime.',
+          'Paket sudah termasuk hosting dan domain tahun pertama (.my.id/.web.id untuk Paket UMKM dan .com untuk paket lainnya). Perpanjangan Rp300.000/tahun untuk Paket UMKM dan Rp500.000/tahun untuk Starter dan Bisnis.',
         ],
       },
       {
@@ -203,7 +203,7 @@ const en: Legal = {
       {
         h: 'Renewal',
         p: [
-          'Packages include hosting and a domain for the first year (.my.id/.web.id for Small Business, .com for the others). Renewal is Rp300,000/year for Small Business, Rp500,000/year for Starter and Business, and Rp1,000,000/year for Prime.',
+          'Packages include hosting and a domain for the first year (.my.id/.web.id for Small Business, .com for the others). Renewal is Rp300,000/year for Small Business, and Rp500,000/year for Starter and Business.',
         ],
       },
       {
@@ -301,7 +301,7 @@ const ar: Legal = {
       {
         h: 'التجديد',
         p: [
-          'تشمل الباقات الاستضافة والنطاق للسنة الأولى. التجديد 300,000 روبية سنويًا لباقة المشاريع الصغيرة، و500,000 روبية سنويًا لستارتر والأعمال، و1,000,000 روبية سنويًا لبرايم.',
+          'تشمل الباقات الاستضافة والنطاق للسنة الأولى. التجديد 300,000 روبية سنويًا لباقة المشاريع الصغيرة، و500,000 روبية سنويًا لستارتر والأعمال.',
         ],
       },
       {

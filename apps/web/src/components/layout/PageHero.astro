@@ -1,7 +1,12 @@
 ---
-/** Hero ringkas halaman inner: breadcrumb, badge, H1, lead, CTA (slot). */
+/**
+ * Hero halaman inner: latar gradien + ornamen SVG, breadcrumb, badge, H1, lead, CTA (slot).
+ * Dengan `shot` (slug portofolio) di kanan tampil mockup laptop + HP dari screenshot proyek itu.
+ */
 import Badge from '../ui/Badge.astro';
 import Breadcrumb from '../ui/Breadcrumb.astro';
+import DeviceMock from '../ui/DeviceMock.astro';
+import HeroBackdrop from '../ui/HeroBackdrop.astro';
 import { useT, type Locale } from '../../i18n';
 
 interface Props {
@@ -11,18 +16,44 @@ interface Props {
   title: string;
   lead?: string;
   narrow?: boolean;
+  /** Slug folder screenshot di src/assets/portfolio (mis. 'etnikjaya'). Kosong: hero satu kolom. */
+  shot?: string;
+  shotAlt?: string;
+  /** true: latar gradien + ornamen SVG. Default: latar gradien ringkas. */
+  rich?: boolean;
 }
-const { locale, crumbs, badge, title, lead, narrow = false } = Astro.props;
+const { locale, crumbs, badge, title, lead, narrow = false, shot, shotAlt = '', rich = false } = Astro.props;
 const t = useT(locale);
 ---
 
-<section class="rz-phero relative overflow-hidden">
-  <div class="rz-container flex flex-col items-start gap-[20px] pt-[clamp(104px,9vw,136px)] pb-[clamp(32px,4.5vw,64px)]">
-    {crumbs && crumbs.length > 1 && <Breadcrumb items={crumbs} label={t.common.breadcrumb} />}
-    {badge && <Badge>{badge}</Badge>}
-    <h1 class:list={['rz-h1', narrow ? 'max-w-[20ch]' : 'max-w-[24ch]']}>{title}</h1>
-    {lead && <p class="m-0 max-w-[40em] text-[clamp(16px,1.2vw,18px)] leading-[1.65] text-text-2">{lead}</p>}
-    <slot />
+<section class:list={['relative overflow-hidden', rich ? 'isolate' : 'rz-phero']}>
+  {rich && <HeroBackdrop />}
+  <div
+    class:list={[
+      'rz-container gap-[clamp(32px,5vw,64px)] pt-[clamp(104px,9vw,136px)] pb-[clamp(32px,4.5vw,64px)]',
+      shot
+        ? 'grid items-center lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]'
+        : 'flex flex-col items-start',
+    ]}
+  >
+    <div class="flex min-w-0 flex-col items-start gap-[20px]">
+      {crumbs && crumbs.length > 1 && <Breadcrumb items={crumbs} label={t.common.breadcrumb} />}
+      {badge && <Badge>{badge}</Badge>}
+      <h1 class:list={['rz-h1', narrow ? 'max-w-[20ch]' : 'max-w-[24ch]']}>{title}</h1>
+      {lead && (
+        <p class="m-0 max-w-[40em] text-[clamp(16px,1.2vw,18px)] leading-[1.65] text-text-2">{lead}</p>
+      )}
+      <slot />
+    </div>
+    {shot && (
+      <DeviceMock
+        desktop={`/images/portfolio/${shot}/desktop.webp`}
+        mobile={`/images/portfolio/${shot}/mobile.webp`}
+        alt={shotAlt}
+        sizes="(min-width: 1024px) 520px, 92vw"
+        eager
+      />
+    )}
   </div>
 </section>
 

@@ -17,6 +17,9 @@ export type RouteKey =
   | 'portfolio'
   | `project:${string}`
   | 'blog'
+  | 'school'
+  | 'umroh'
+  | 'storepage'
   | 'notFound';
 
 const base: Record<string, Partial<Record<Locale, string>>> = {
@@ -30,6 +33,10 @@ const base: Record<string, Partial<Record<Locale, string>>> = {
   // Daftar portofolio dan blog tersedia di 3 bahasa (UI diterjemahkan); isi artikel tetap Bahasa Indonesia.
   portfolio: { id: '/portofolio/', en: '/en/portfolio/', ar: '/ar/portfolio/' },
   blog: { id: '/blog/', en: '/en/blog/', ar: '/ar/blog/' },
+  // Halaman khusus bidang: hanya Bahasa Indonesia.
+  school: { id: '/website-sekolah/' },
+  umroh: { id: '/website-travel-umroh/' },
+  storepage: { id: '/website-toko-online/' },
   notFound: { id: '/404/', en: '/en/404/', ar: '/ar/404/' },
 };
 

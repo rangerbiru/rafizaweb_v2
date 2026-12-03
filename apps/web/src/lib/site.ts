@@ -1,6 +1,7 @@
 /** Data situs murni (tanpa astro:content) agar bisa dipakai di test unit dan modul server. */
 import type { Locale } from '../i18n/routes';
 import plansJson from '../content/plans.json';
+import nicheJson from '../content/niche-plans.json';
 import processJson from '../content/process.json';
 import servicesJson from '../content/services.json';
 import settingsJson from '../content/settings.json';
@@ -45,7 +46,15 @@ export type PlanSpec = {
   time: string;
   support: string;
 };
-type PlanText = { name: string; desc: string; time: string; spec?: PlanSpec; features: string[] };
+type PlanText = {
+  name: string;
+  desc: string;
+  time: string;
+  tag?: string;
+  badge?: string;
+  spec?: PlanSpec;
+  features: string[];
+};
 type PlanRaw = {
   key: string;
   /** null = harga lewat konsultasi gratis (Toko Online, Aplikasi Web & Mobile). */
@@ -67,16 +76,28 @@ export function getPlans(locale: Locale): Plan[] {
     return { ...rest, ...{ id, en, ar }[locale] };
   });
 }
-/** Paket yang tampil sebagai kartu di Home; sisanya (Prime) tampil sebagai strip. */
-export const PRIME_PLAN = 'prime';
 export const getPricedPlans = (locale: Locale) =>
   getPlans(locale).filter((p): p is PricedPlan => p.price !== null);
+/** Paket umum untuk tabel perbandingan: termasuk Prime, yang harganya lewat konsultasi (price null). */
+export const getSpecPlans = (locale: Locale) =>
+  getPlans(locale).filter((p): p is Plan & { spec: PlanSpec } => !p.custom && !!p.spec);
 export function getStages(locale: Locale): Stage[] {
   return plansJson.stages.map((s) => ({ key: s.key, plan: s.plan, label: s[locale] }));
 }
 export const defaultStage = plansJson.defaultStage;
 export const recommendedPlan =
   plansJson.stages.find((s) => s.key === plansJson.defaultStage)?.plan ?? 'starter';
+
+/** Paket khusus sekolah dan travel umroh (hanya Bahasa Indonesia). Sumber: content/niche-plans.json. */
+export type Niche = (typeof nicheJson.niches)[number];
+export type NicheKey = 'sekolah' | 'umroh' | 'toko';
+export type NichePackage = Niche['packages'][number] & { recommended?: boolean };
+/** Semua bidang yang punya halaman sendiri (sekolah, umroh, toko). `niches` hanya sekolah dan umroh (tab terpisah di harga). */
+export const allNiches = nicheJson.niches as Niche[];
+export const getNiche = (key: NicheKey) => allNiches.find((n) => n.key === key)!;
+export const niches = allNiches.filter((n) => n.key !== 'toko');
+export const addons = nicheJson.addons;
+export const store = getNiche('toko');
 
 export function getProcess(locale: Locale) {
   return processJson.steps.map((s, i) => ({ n: i + 1, day: s.day, ...s[locale] }));

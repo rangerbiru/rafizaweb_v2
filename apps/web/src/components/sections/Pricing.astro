@@ -1,11 +1,14 @@
 ---
 /**
- * Paket harga (PRD §6.8): pemilih tahap (radiogroup), kartu rekomendasi terangkat.
- * Mobile: rekomendasi penuh + "Paket lainnya" scroll horizontal. Dipakai Home dan /harga/.
+ * Paket harga (PRD §6.8). Bahasa Indonesia: tab Paket Umum / Toko Online / Sekolah/Pesantren / Travel Umroh & Haji
+ * (ARIA Tabs, tanpa JS semua panel terbaca berurutan). EN/AR: hanya kartu paket umum.
+ * Dipakai Home dan /harga/.
  */
+import Icon from '../ui/Icon.astro';
 import PricingCard from '../ui/PricingCard.astro';
-import { formatPrice, path, useT, type Locale } from '../../i18n';
-import { defaultStage, getPlans, getStages, PRIME_PLAN, recommendedPlan } from '../../lib/data';
+import NichePackages from './NichePackages.astro';
+import { path, useT, type Locale } from '../../i18n';
+import { getPlans, niches, recommendedPlan, store } from '../../lib/data';
 import { waHref, waTrack } from '../../lib/wa';
 
 interface Props {
@@ -16,16 +19,39 @@ interface Props {
   lead?: string;
   showHeading?: boolean;
   compareHref?: string;
-  /** true di /harga/: semua paket (6) jadi kartu. Di Home, Prime tampil sebagai strip di bawah kartu. */
+  /** true: sertakan paket tanpa harga tetap (Toko Online, Aplikasi) sebagai kartu (EN/AR). Default: 4 paket berharga. */
   allPlans?: boolean;
+  /** true di /harga/: tab menulis hash (#toko, #sekolah, #umroh) ke URL dan menyembunyikan blok khusus paket umum. */
+  syncHash?: boolean;
 }
-const { locale, title, lead, showHeading = true, compareHref, allPlans = false } = Astro.props;
+const {
+  locale,
+  title,
+  lead,
+  showHeading = true,
+  compareHref,
+  allPlans = false,
+  syncHash = false,
+} = Astro.props;
 const t = useT(locale);
+const tabbed = locale === 'id';
 const allList = getPlans(locale);
-const plans = allPlans ? allList : allList.filter((p) => p.key !== PRIME_PLAN && !p.custom);
-const prime = allList.find((p) => p.key === PRIME_PLAN);
-const stages = getStages(locale);
-const compare = compareHref ?? `${path('pricing', locale)}#perbandingan`;
+const plans = allPlans ? allList : allList.filter((p) => !p.custom);
+/** Bahasa Indonesia: Prime tampil sebagai strip konsultasi (tanpa harga), bukan kartu. */
+const strip = tabbed ? plans.find((p) => p.key === 'prime') : undefined;
+const cards = plans.filter((p) => p !== strip);
+/** 3 kartu (ID) atau 4 kartu (EN/AR) sejajar di desktop; selain itu mengalir dengan flex-wrap. */
+const cols = cards.length === 3 ? 'lg:grid-cols-3' : cards.length === 4 ? 'xl:grid-cols-4' : '';
+const compare = compareHref ?? path('pricing', locale);
+const storeEx = store.example!;
+const sekolah = niches.find((n) => n.key === 'sekolah')!;
+const umroh = niches.find((n) => n.key === 'umroh')!;
+const tabs = [
+  { key: 'umum', label: 'Paket Umum' },
+  { key: 'toko', label: store.tab },
+  { key: 'sekolah', label: sekolah.tab },
+  { key: 'umroh', label: umroh.tab },
+];
 ---
 
 <section id="harga" aria-labelledby="rz-harga" class="bg-surface">
@@ -38,107 +64,157 @@ const compare = compareHref ?? `${path('pricing', locale)}#perbandingan`;
         <p class="rz-lead">{lead ?? t.pricing.lead}</p>
       </div>
     )}
-    <div data-pricing data-rec={recommendedPlan} class="flex flex-col gap-[clamp(24px,3vw,32px)]">
-      <div class="flex flex-wrap items-center gap-x-[16px] gap-y-[12px]">
-        <span id="rz-tahap" class="text-[15.5px] font-bold">
-          {t.pricing.stageQ}
-        </span>
-        <div
-          role="radiogroup"
-          aria-labelledby="rz-tahap"
-          class="flex flex-wrap gap-[4px] rounded-[28px] border border-border bg-white p-[5px] max-md:w-full md:rounded-pill"
-        >
-          {stages.map((s) => {
-            const on = s.key === defaultStage;
-            return (
+
+    <div
+      class="flex flex-col gap-[clamp(24px,3vw,32px)]"
+      data-ptabs={tabbed ? '' : undefined}
+      data-phash={syncHash ? '' : undefined}
+    >
+      {tabbed && (
+        <div class="rz-ptabs-bar">
+          <div
+            role="tablist"
+            aria-label="Jenis paket"
+            class="rz-ptabs flex gap-[4px] overflow-x-auto rounded-[28px] border border-border bg-white p-[5px] max-md:-mx-[16px] max-md:rounded-none max-md:border-x-0 md:inline-flex md:rounded-pill"
+          >
+            {tabs.map((tab, i) => (
               <button
                 type="button"
-                role="radio"
-                aria-checked={on ? 'true' : 'false'}
-                tabindex={on ? 0 : -1}
-                data-stage={s.key}
-                data-plan={s.plan}
-                class="rz-stg min-h-[48px] rounded-pill border-0 px-[18px] py-[8px] text-start text-[14.5px] font-bold max-md:w-full"
+                role="tab"
+                id={`ptab-${tab.key}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`ppanel-${tab.key}`}
+                tabindex={i === 0 ? 0 : -1}
+                data-ptab={tab.key}
+                class="rz-stg min-h-[48px] shrink-0 rounded-pill border-0 px-[18px] py-[8px] text-[14.5px] font-bold whitespace-nowrap"
               >
-                {s.label}
+                {tab.label}
               </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div class="rz-plans flex flex-wrap items-stretch gap-[24px] pt-[12px]" data-reveal-stagger="rise">
-        {plans.map((p) => (
-          <PricingCard plan={p} locale={locale} rec={p.key === recommendedPlan} staged={stages.some((s) => s.plan === p.key)} />
-        ))}
-      </div>
-
-      <p class="m-0 -mt-[8px] text-[14.5px] text-muted">{t.pricing.upgrade}</p>
-
-      {prime && prime.price !== null && !allPlans && (
-        <div
-          data-plan-strip={prime.key}
-          class="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[16px] rounded-panel bg-navy px-[24px] py-[24px] text-white md:px-[32px]"
-        >
-          <div class="flex min-w-0 flex-col gap-[4px]">
-            <h3 class="m-0 font-heading text-[clamp(19px,1.6vw,22px)] font-bold tracking-[-0.02em]">
-              {t.pricing.primeQ}
-            </h3>
-            <p class="m-0 text-[15.5px] text-white/80">
-              <span dir={locale === 'ar' ? undefined : 'ltr'} class="inline-block font-bold text-white">
-                {t.pricing.primeFrom(formatPrice(prime.price, locale))}
-              </span>
-            </p>
+            ))}
           </div>
-          <a
-            href={waHref(t.wa.plan(prime.name))}
-            class="rz-btn flex h-[50px] items-center justify-center rounded-pill bg-amber px-[28px] text-[15.5px] font-bold text-navy no-underline max-md:w-full"
-            {...waTrack('pricing', { plan: prime.key, locale })}
-          >
-            {t.common.cta}
-            <span class="sr-only">: {prime.name}</span>
-          </a>
         </div>
       )}
 
-      <div class="rz-others -mt-[8px] flex flex-col gap-[16px] md:hidden">
-        <span class="text-[14px] font-bold text-text-2">{t.pricing.others}</span>
-        <div class="rz-hscroll -mx-[16px] flex gap-[12px] overflow-x-auto px-[16px] pb-[4px]">
-          {plans.map((p) => {
-            return (
-              <div
-                data-plan-mini={p.key}
-                hidden={p.key === recommendedPlan}
-                class="flex flex-[0_0_78%] flex-col gap-[8px] rounded-card border border-border bg-white p-[20px]"
-              >
-                <span class="font-heading text-[17px] font-bold">{p.name}</span>
-                <span
-                  class="font-heading text-[24px] font-extrabold tracking-[-0.03em]"
-                  dir={locale === 'ar' ? undefined : 'ltr'}
-                >
-                  {p.price === null ? t.pricing.consult : formatPrice(p.price, locale)}
-                </span>
-                {p.price !== null && <span class="text-[14px] text-muted">{t.pricing.time(p.time)}</span>}
-                <button
-                  type="button"
-                  data-show-plan={p.key}
-                  class="mt-[8px] h-[44px] rounded-pill border-[1.5px] border-brand bg-white text-[14.5px] font-bold text-brand"
-                >
-                  {t.pricing.showPlan}
-                  <span class="sr-only">: {p.name}</span>
-                </button>
-                <a
-                  href={waHref(t.wa.plan(p.name))}
-                  class="rz-nojs-only text-[14.5px] font-bold"
-                  {...waTrack('pricing', { plan: p.key, locale })}
-                >
-                  {t.common.cta}
-                </a>
-              </div>
-            );
-          })}
+      <div
+        id="ppanel-umum"
+        role={tabbed ? 'tabpanel' : undefined}
+        aria-labelledby={tabbed ? 'ptab-umum' : undefined}
+        data-ptab-panel={tabbed ? 'umum' : undefined}
+        class="rz-ppanel flex flex-col gap-[clamp(24px,3vw,32px)]"
+      >
+        {tabbed && <p class="m-0 text-[15px] font-semibold text-text-2">{t.pricing.includes}</p>}
+        <div
+          class:list={[
+            'rz-plans items-stretch gap-[24px] pt-[4px]',
+            cols ? `grid md:grid-cols-2 ${cols}` : 'flex flex-wrap',
+          ]}
+          data-reveal-stagger="rise"
+        >
+          {cards.map((p) => (
+            <PricingCard
+              plan={p}
+              locale={locale}
+              rec={p.key === recommendedPlan}
+              compact={cards.length === 4}
+            />
+          ))}
         </div>
+        {strip && (
+          <div
+            data-plan-strip={strip.key}
+            class="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[16px] rounded-panel bg-navy px-[24px] py-[24px] text-white md:px-[32px]"
+          >
+            <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-[4px]">
+              <h3 class="m-0 font-heading text-[clamp(19px,1.6vw,22px)] font-bold tracking-[-0.02em]">
+                {strip.name}: untuk website besar dengan fitur custom
+              </h3>
+              <p class="m-0 text-[15.5px] text-white/80">
+                {strip.tag} dan fitur sesuai kebutuhan, 10 artikel blog SEO, 2 email bisnis, dan SEO lengkap.
+                Harganya disesuaikan lewat konsultasi gratis.
+              </p>
+            </div>
+            <a
+              href={waHref(t.wa.plan(strip.name))}
+              class="rz-btn flex h-[50px] items-center justify-center rounded-pill bg-amber px-[28px] text-[15.5px] font-bold text-navy no-underline max-md:w-full"
+              {...waTrack('pricing', { plan: strip.key, locale })}
+            >
+              {t.common.cta}
+              <span class="sr-only">: {strip.name}</span>
+            </a>
+          </div>
+        )}
+        <p class="m-0 -mt-[8px] text-[14.5px] text-muted">{t.pricing.upgrade}</p>
       </div>
+
+      {tabbed && (
+        <div
+          id="ppanel-toko"
+          role="tabpanel"
+          aria-labelledby="ptab-toko"
+          data-ptab-panel="toko"
+          hidden
+          class="rz-ppanel flex flex-col gap-[20px]"
+        >
+          <p class="m-0 max-w-[640px] text-text-2">{store.packagesLead}</p>
+          <NichePackages niche="toko" />
+          <div class="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[12px] rounded-card border border-border bg-white px-[20px] py-[16px] text-[15px] text-text-2">
+            <span>
+              {storeEx.text}{' '}
+              <a href={path(`project:${storeEx.projectId}`, locale)} class="font-bold underline-offset-4">
+                Lihat {storeEx.name}
+              </a>
+              .
+            </span>
+            <a href={store.route} class="rz-link">
+              Lihat halaman {store.name.toLowerCase()}
+            </a>
+          </div>
+        </div>
+      )}
+
+      {tabbed &&
+        niches.map((n) => (
+          <div
+            id={`ppanel-${n.key}`}
+            role="tabpanel"
+            aria-labelledby={`ptab-${n.key}`}
+            data-ptab-panel={n.key}
+            hidden
+            class="rz-ppanel flex flex-col gap-[20px]"
+          >
+            <p class="m-0 max-w-[640px] text-text-2">
+              {n.packagesLead} Untuk {n.audience}.
+            </p>
+            <NichePackages niche={n.key as 'sekolah' | 'umroh'} />
+            <div class="flex flex-col gap-[8px] rounded-card border border-border bg-white p-[24px]">
+              <h3 class="rz-h3">{n.note.title}</h3>
+              <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-text-2">
+                {n.note.items.map((it) => (
+                  <li class="flex gap-[10px]">
+                    <Icon name="check" size={18} stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[12px] rounded-card border border-border bg-white px-[20px] py-[16px] text-[15px] text-text-2">
+              <span>
+                Ingin tahu isi dan alur kerjanya?{' '}
+                <a
+                  href={waHref(n.waMessage)}
+                  class="font-bold underline-offset-4"
+                  {...waTrack('niche', { locale })}
+                >
+                  Konsultasi gratis
+                </a>
+                .
+              </span>
+              <a href={n.route} class="rz-link">
+                Lihat halaman {n.name.toLowerCase()}
+              </a>
+            </div>
+          </div>
+        ))}
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-x-[24px] gap-y-[12px] rounded-card border border-border bg-white px-[20px] py-[16px] text-[15px] text-text-2">
@@ -154,7 +230,7 @@ const compare = compareHref ?? `${path('pricing', locale)}#perbandingan`;
         .
       </span>
       <a href={compare} class="rz-link">
-        {t.pricing.compare}
+        {compareHref ? t.pricing.compare : t.pricing.seeAll}
       </a>
     </div>
     <slot />
@@ -162,22 +238,38 @@ const compare = compareHref ?? `${path('pricing', locale)}#perbandingan`;
 </section>
 
 <style>
-  @media (max-width: 767px) {
-    .rz-plans :global([data-plan-card]:not([data-rec])) {
-      display: none;
+  /* Animasi saat tab dibuka: panel naik halus, kartu masuk berurutan. Mati otomatis di prefers-reduced-motion. */
+  @keyframes rz-tab-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
     }
   }
-  .rz-nojs-only {
-    display: none;
+  .rz-ppanel.rz-enter {
+    animation: rz-tab-in 0.4s var(--ease-standard) both;
   }
-  :global(.no-js) .rz-nojs-only {
-    display: inline;
+  .rz-ppanel.rz-enter :global([data-plan-card]),
+  .rz-ppanel.rz-enter :global([data-niche-plan]),
+  .rz-ppanel.rz-enter :global([data-plan-strip]) {
+    animation: rz-tab-in 0.55s var(--ease-standard) both;
   }
-  :global(.no-js) [data-show-plan] {
+  .rz-ppanel.rz-enter :global([data-plan-card]:nth-child(2)),
+  .rz-ppanel.rz-enter :global([data-niche-plan]:nth-child(2)) {
+    animation-delay: 70ms;
+  }
+  .rz-ppanel.rz-enter :global([data-plan-card]:nth-child(3)),
+  .rz-ppanel.rz-enter :global([data-niche-plan]:nth-child(3)),
+  .rz-ppanel.rz-enter :global([data-plan-strip]) {
+    animation-delay: 140ms;
+  }
+  :global(.no-js) .rz-ppanel[hidden] {
+    display: flex;
+  }
+  :global(.no-js) .rz-ptabs-bar {
     display: none;
   }
 </style>
 
 <script>
-  import '../../scripts/pricing';
+  import '../../scripts/price-tabs';
 </script>

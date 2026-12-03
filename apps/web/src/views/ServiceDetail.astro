@@ -25,7 +25,11 @@ const plan = getPlans(locale).find((x) => x.key === s.plan);
 const priceText = s.price;
 const portfolio = await getPortfolioProjects();
 const examples = (
-  s.key === 'cp' ? portfolio.filter((x) => x.data.industry === 'perusahaan') : portfolio
+  s.key === 'cp'
+    ? portfolio.filter((x) => x.data.industry === 'perusahaan')
+    : s.key === 'toko'
+      ? portfolio.filter((x) => x.data.industry === 'retail')
+      : portfolio
 ).slice(0, 3);
 const faqs = await getFaq(`layanan:${s.key}`, locale);
 const others = getServices(locale).filter((x) => x.slug && x.key !== s.key);
@@ -67,6 +71,8 @@ const h2 = 'rz-h2';
   locale={locale}
   routeKey={`service:${s.key}`}
   jsonLd={jsonLd}
+
+  bannerAbove="white"
 >
   <PageHero
     locale={locale}

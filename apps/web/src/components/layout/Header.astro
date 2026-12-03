@@ -1,7 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 import Logo from '../ui/Logo.astro';
-import { alternate, LOCALES, path, useT, type Locale, type RouteKey } from '../../i18n';
+import { alternate, hasLocale, LOCALES, path, useT, type Locale, type RouteKey } from '../../i18n';
 import { settings } from '../../lib/data';
 import { waHref, waTrack } from '../../lib/wa';
 
@@ -139,6 +139,11 @@ const langCodes: Record<Locale, string> = { id: 'ID', en: 'EN', ar: 'AR' };
                 <span dir={l === 'ar' ? 'rtl' : 'ltr'} class="flex-1">
                   {t.langs[l]}
                 </span>
+                {l !== locale && (!routeKey || !hasLocale(routeKey, l)) && (
+                  <span class="text-[12px] font-medium text-muted" dir={l === 'ar' ? 'rtl' : 'ltr'}>
+                    {useT(l).common.home}
+                  </span>
+                )}
                 {l === locale && <Icon name="check" size={16} stroke={2.8} class="text-brand" />}
               </a>
             </li>
