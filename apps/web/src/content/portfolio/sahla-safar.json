@@ -1,0 +1,42 @@
+{
+  "name": "Sahla Safar",
+  "industry": "travel",
+  "domain": "assured-royalblue-caribou-70.hostingersite.com",
+  "url": "https://assured-royalblue-caribou-70.hostingersite.com/",
+  "year": "",
+  "package": "",
+  "location": "",
+  "addedAt": "2026-12-03",
+  "showInMarquee": false,
+  "order": 6,
+  "tint": "brand",
+  "screenshotDesktop": "/images/portfolio/sahla-safar/desktop.webp",
+  "screenshotMobile": "/images/portfolio/sahla-safar/mobile.webp",
+  "challenge": "",
+  "solution": "",
+  "result": "",
+  "testimonial": "",
+  "isDummy": false,
+  "summary": {
+    "id": "Website travel umroh dan haji dengan pencarian jadwal keberangkatan, kartu paket, rencana perjalanan, dan cara mendaftar.",
+    "en": "An Umrah and Hajj travel website with departure search, package cards, a day-by-day itinerary, and a how-to-register guide.",
+    "ar": ""
+  },
+  "highlights": {
+    "id": [
+      "Pencarian jadwal keberangkatan berdasarkan bulan dan kota",
+      "Kartu paket dengan hotel, jarak ke masjid, dan harga mulai",
+      "Rencana perjalanan hari demi hari",
+      "Daftar yang sudah termasuk harga, cara mendaftar, dan tanya jawab",
+      "Dokumentasi perjalanan"
+    ],
+    "en": [
+      "Departure search by month and city",
+      "Package cards with hotel, distance to the mosque, and starting price",
+      "A day-by-day itinerary",
+      "What the price includes, how to register, and an FAQ",
+      "Trip documentation"
+    ],
+    "ar": []
+  }
+}

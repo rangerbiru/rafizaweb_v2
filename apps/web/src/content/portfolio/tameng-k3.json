@@ -1,0 +1,42 @@
+{
+  "name": "Tameng Karya Nusantara",
+  "industry": "perusahaan",
+  "domain": "blanchedalmond-partridge-315176.hostingersite.com",
+  "url": "https://blanchedalmond-partridge-315176.hostingersite.com/",
+  "year": "",
+  "package": "",
+  "location": "",
+  "addedAt": "2026-12-03",
+  "showInMarquee": false,
+  "order": 8,
+  "tint": "brand",
+  "screenshotDesktop": "/images/portfolio/tameng-k3/desktop.webp",
+  "screenshotMobile": "/images/portfolio/tameng-k3/mobile.webp",
+  "challenge": "",
+  "solution": "",
+  "result": "",
+  "testimonial": "",
+  "isDummy": false,
+  "summary": {
+    "id": "Website company profile untuk perusahaan jasa K3: pelatihan dan sertifikasi, riksa uji peralatan, dan konsultasi SMK3.",
+    "en": "A company-profile website for an occupational safety (K3) services company: training and certification, equipment inspection, and SMK3 consulting.",
+    "ar": ""
+  },
+  "highlights": {
+    "id": [
+      "Empat layanan utama dengan halaman layanan sendiri",
+      "Daftar program pelatihan dan sertifikasi",
+      "Ruang lingkup riksa uji peralatan dan penjelasan per industri",
+      "Alur kerja empat langkah dari konsultasi sampai dokumen",
+      "Formulir pendaftaran pelatihan"
+    ],
+    "en": [
+      "Four core services with their own pages",
+      "A list of training and certification programs",
+      "Equipment inspection scope and a breakdown by industry",
+      "A four-step workflow from consultation to documents",
+      "A training registration form"
+    ],
+    "ar": []
+  }
+}

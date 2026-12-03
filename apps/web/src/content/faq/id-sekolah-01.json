@@ -1,0 +1,9 @@
+{
+  "question": "Apa bedanya paket Sekolah Informasi, PPDB, dan Lengkap?",
+  "answer": "Sekolah Informasi berisi profil, program, galeri, dan info pendaftaran. Sekolah PPDB menambahkan pendaftaran online dengan data masuk ke Google Sheet milik sekolah. Sekolah Lengkap menambahkan berita, kalender kegiatan, dan fitur khusus sesuai kebutuhan.",
+  "scope": [
+    "sekolah"
+  ],
+  "order": 1,
+  "locale": "id"
+}

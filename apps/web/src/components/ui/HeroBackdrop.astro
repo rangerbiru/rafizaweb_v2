@@ -1,0 +1,73 @@
+---
+/** Latar hero halaman bidang: gradien warna di bagian atas + ornamen vektor SVG (cincin, pita, titik, tanda plus). */
+---
+
+<div class="rz-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  <svg
+    class="absolute inset-0 size-full"
+    viewBox="0 0 1440 760"
+    preserveAspectRatio="xMidYMin slice"
+    fill="none"
+    focusable="false"
+  >
+    <defs>
+      <pattern id="rz-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.6" fill="currentColor" fill-opacity=".22" />
+      </pattern>
+      <linearGradient id="rz-band" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="currentColor" stop-opacity=".16" />
+        <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="rz-amber" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="var(--color-amber)" stop-opacity=".34" />
+        <stop offset="1" stop-color="var(--color-amber)" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <!-- pita diagonal lembut -->
+    <path
+      d="M-60 520C260 380 520 560 820 400s520-200 700-320v300C1240 500 1000 700 700 640S160 760-60 760z"
+      fill="url(#rz-band)"
+    />
+    <!-- cincin konsentris kanan atas -->
+    <g stroke="currentColor" stroke-opacity=".16" stroke-width="1.5">
+      <circle cx="1210" cy="150" r="120" />
+      <circle cx="1210" cy="150" r="190" />
+      <circle cx="1210" cy="150" r="270" stroke-opacity=".1" />
+      <circle cx="1210" cy="150" r="360" stroke-opacity=".06" />
+    </g>
+    <!-- lingkaran amber kiri atas -->
+    <circle cx="120" cy="90" r="150" fill="url(#rz-amber)" />
+    <!-- grid titik -->
+    <rect x="1010" y="470" width="330" height="190" fill="url(#rz-dots)" />
+    <rect x="40" y="330" width="160" height="110" fill="url(#rz-dots)" />
+    <!-- tanda plus dan lingkaran kecil -->
+    <g stroke="currentColor" stroke-opacity=".4" stroke-width="2" stroke-linecap="round">
+      <path d="M742 92v18M733 101h18" />
+      <path d="M1360 380v18M1351 389h18" />
+    </g>
+    <circle cx="900" cy="62" r="6" fill="var(--color-amber)" />
+    <circle cx="640" cy="48" r="4" fill="currentColor" fill-opacity=".45" />
+    <circle cx="1290" cy="560" r="7" stroke="currentColor" stroke-opacity=".4" stroke-width="2" />
+  </svg>
+</div>
+
+<style>
+  .rz-backdrop {
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(
+        760px 520px at 86% 0%,
+        color-mix(in srgb, var(--color-brand) 26%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        520px 380px at 4% 0%,
+        color-mix(in srgb, var(--color-amber) 22%, transparent),
+        transparent 72%
+      ),
+      linear-gradient(180deg, var(--color-brand-50) 0%, var(--color-surface) 46%, var(--color-white) 100%);
+  }
+  :global([dir='rtl']) .rz-backdrop {
+    transform: scaleX(-1);
+  }
+</style>

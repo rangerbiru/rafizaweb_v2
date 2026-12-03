@@ -1,0 +1,9 @@
+{
+  "question": "Apa bedanya paket Profil dan Legalitas, Paket dan Pendaftaran, dan Lengkap?",
+  "answer": "Profil dan Legalitas berisi halaman izin PPIU/PIHK, profil perusahaan, dan galeri. Paket dan Pendaftaran menambahkan daftar paket keberangkatan dan formulir pendaftaran jamaah. Lengkap menambahkan fitur sesuai kebutuhan travel Anda.",
+  "scope": [
+    "umroh"
+  ],
+  "order": 1,
+  "locale": "id"
+}

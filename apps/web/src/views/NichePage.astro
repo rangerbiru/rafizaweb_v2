@@ -1,0 +1,315 @@
+---
+/**
+ * Halaman bidang (/website-sekolah/, /website-travel-umroh/): hero dengan tampilan website nyata, masalah,
+ * isi website, contoh website yang sudah dibuat, paket dan matriks isi, alur kerja, persiapan, FAQ, dan CTA.
+ * Hanya Bahasa Indonesia.
+ */
+import { getEntry } from 'astro:content';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import DeviceMock from '../components/ui/DeviceMock.astro';
+import HeroBackdrop from '../components/ui/HeroBackdrop.astro';
+import Faq from '../components/sections/Faq.astro';
+import NichePackages from '../components/sections/NichePackages.astro';
+import Icon from '../components/ui/Icon.astro';
+import { formatPrice, path, useT } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getFaq, getNiche, type NicheKey } from '../lib/data';
+import { breadcrumbNode, faqNode, graph, nicheServiceNode, webPageNode } from '../lib/schema';
+import { waHref, waTrack } from '../lib/wa';
+
+interface Props {
+  niche: NicheKey;
+}
+const n = getNiche(Astro.props.niche);
+const t = useT('id');
+const faqs = await getFaq(n.faqScope, 'id');
+const example = await getEntry('portfolio', n.exampleProject);
+const ex = example?.data;
+const from = Math.min(...n.packages.map((p) => p.price));
+const crumbs = [
+  { name: t.common.home, href: path('home', 'id') },
+  { name: t.nav.harga, href: path('pricing', 'id') },
+  { name: n.name, href: n.route },
+];
+const jsonLd = graph('id', [
+  webPageNode({ url: n.route, name: n.seoTitle, description: n.seoDescription, locale: 'id' }),
+  breadcrumbNode(crumbs.map((c) => ({ name: c.name, url: c.href }))),
+  nicheServiceNode(n),
+  faqNode(faqs),
+]);
+const wa = waHref(n.waMessage);
+const btnPrimary =
+  'rz-btn inline-flex h-[52px] items-center justify-center gap-[10px] rounded-pill bg-brand px-[24px] text-[16px] font-bold text-white no-underline shadow-raised hover:text-white max-md:w-full';
+const btnLine =
+  'rz-btn inline-flex h-[52px] items-center justify-center gap-[10px] rounded-pill border-[1.5px] border-brand bg-white px-[24px] text-[16px] font-bold text-brand no-underline hover:text-brand max-md:w-full';
+---
+
+<BaseLayout
+  title={n.seoTitle}
+  description={n.seoDescription}
+  locale="id"
+  canonicalPath={n.route}
+  jsonLd={jsonLd}
+  bannerAbove="surface"
+>
+  <section class="relative isolate overflow-hidden">
+    <HeroBackdrop />
+    <div class="rz-container grid items-center gap-[clamp(32px,5vw,64px)] pt-[clamp(104px,9vw,136px)] pb-[clamp(40px,6vw,88px)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <div class="flex min-w-0 flex-col items-start gap-[20px]">
+        <Breadcrumb items={crumbs} label={t.common.breadcrumb} />
+        <span class="rounded-pill bg-white/80 px-[12px] py-[5px] text-[13.5px] font-bold text-brand ring-1 ring-brand/15">
+          {n.hero.badge}
+        </span>
+        <h1 class="rz-h1 max-w-[20ch]">{n.hero.h1}</h1>
+        <p class="m-0 max-w-[36em] text-[clamp(16px,1.2vw,18px)] leading-[1.65] text-text-2">{n.hero.lead}</p>
+        <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-[15.5px] text-navy">
+          {n.heroPoints.map((x) => (
+            <li class="flex gap-[10px]">
+              <Icon name="check" size={18} stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
+              {x}
+            </li>
+          ))}
+        </ul>
+        <div class="flex w-full flex-wrap items-center gap-[12px] pt-[4px]">
+          <a href={wa} class={btnPrimary} {...waTrack('niche', { locale: 'id' })}>
+            <Icon name="wa" />
+            Konsultasi gratis
+          </a>
+          <a href="#paket" class={btnLine}>
+            Lihat paket dan harga
+          </a>
+        </div>
+        <p class="m-0 text-[14.5px] text-muted">Paket mulai {formatPrice(from)}.</p>
+      </div>
+
+      <DeviceMock
+        desktop={`/images/portfolio/${n.exampleProject}/desktop.webp`}
+        mobile={`/images/portfolio/${n.exampleProject}/mobile.webp`}
+        alt={`Tampilan website ${ex?.name ?? n.name} di laptop dan HP`}
+        sizes="(min-width: 1024px) 540px, 92vw"
+        eager
+      />
+    </div>
+  </section>
+
+  <section aria-labelledby="nz-problem" class="bg-navy text-white">
+    <div class="rz-container rz-section-pad flex flex-col gap-[clamp(24px,3vw,40px)]">
+      <h2 id="nz-problem" class="rz-h2 max-w-[22ch] text-white">
+        {n.problemsTitle}
+      </h2>
+      <ul class="m-0 grid list-none gap-x-[48px] gap-y-[20px] p-0 md:grid-cols-2">
+        {n.problems.map((x) => (
+          <li class="flex gap-[12px] text-[17px] leading-[1.55] text-white/85">
+            <Icon name="check" size={20} stroke={2.4} class="mt-[4px] shrink-0 text-amber" />
+            {x}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="nz-features" class="bg-white">
+    <div class="rz-container rz-section-pad grid gap-[clamp(24px,4vw,64px)] lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+      <div class="flex flex-col items-start gap-[16px] lg:sticky lg:top-[104px] lg:self-start">
+        <h2 id="nz-features" class="rz-h2">
+          {n.featuresTitle}
+        </h2>
+        <p class="m-0 text-text-2">
+          Semua halaman dirancang untuk dibaca dengan nyaman dari HP, tempat sebagian besar pengunjung
+          membukanya.
+        </p>
+        <a href={wa} class={btnPrimary} {...waTrack('niche', { locale: 'id' })}>
+          <Icon name="wa" />
+          Konsultasi gratis
+        </a>
+      </div>
+      <ul class="m-0 flex list-none flex-col p-0">
+        {n.features.map((f) => (
+          <li class="grid gap-[6px] border-t border-border py-[20px] first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-[32px]">
+            <h3 class="rz-h3 m-0">{f.t}</h3>
+            <p class="m-0 text-[16px] leading-[1.65] text-text-2">{f.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {ex && (
+    <section aria-labelledby="nz-example" class="bg-surface">
+      <div class="rz-container rz-section-pad grid items-center gap-[clamp(24px,4vw,56px)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <div class="min-w-0">
+          <DeviceMock
+            desktop={ex.screenshotDesktop}
+            mobile={ex.screenshotMobile}
+            alt={`Website ${ex.name}`}
+            sizes="(min-width: 1024px) 560px, 92vw"
+          />
+        </div>
+        <div class="flex min-w-0 flex-col items-start gap-[16px]">
+          <h2 id="nz-example" class="rz-h2">
+            {n.exampleTitle}
+          </h2>
+          <p class="m-0 text-text-2">{n.exampleText}</p>
+          <h3 class="rz-h3">{ex.name}</h3>
+          <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-[15.5px]">
+            {ex.highlights.id.slice(0, 4).map((h) => (
+              <li class="flex gap-[10px]">
+                <Icon name="check" size={18} stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
+                {h}
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-wrap gap-[12px] pt-[4px] max-md:w-full max-md:flex-col">
+            {ex.url && (
+              <a
+                href={ex.url}
+                target="_blank"
+                rel="noopener"
+                class="rz-btn inline-flex h-[48px] items-center justify-center rounded-pill bg-navy px-[20px] text-[15px] font-bold text-white no-underline hover:text-white"
+              >
+                Kunjungi website
+                <span class="sr-only">
+                  {' '}
+                  {ex.name} {t.common.newTab}
+                </span>
+              </a>
+            )}
+            <a
+              href={path(`project:${n.exampleProject}`, 'id')}
+              class="rz-btn inline-flex h-[48px] items-center justify-center rounded-pill border-[1.5px] border-brand bg-white px-[20px] text-[15px] font-bold text-brand no-underline hover:text-brand"
+            >
+              Lihat detail
+              <span class="sr-only">: {ex.name}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="paket" aria-labelledby="nz-packages" class="bg-white">
+    <div class="rz-container rz-section-pad flex flex-col gap-[clamp(24px,3vw,40px)]">
+      <div class="flex max-w-[640px] flex-col gap-[12px]">
+        <h2 id="nz-packages" class="rz-h2">
+          {n.packagesTitle}
+        </h2>
+        <p class="rz-lead">{n.packagesLead}</p>
+      </div>
+      <NichePackages niche={n.key as NicheKey} />
+      <div class="flex flex-col gap-[16px]">
+        <h3 class="rz-h3">{n.matrixTitle}</h3>
+        <div
+          class="overflow-x-auto rounded-card border border-border"
+          role="region"
+          aria-label={n.matrixTitle}
+          tabindex="0"
+        >
+          <table class="w-full min-w-[620px] border-collapse text-start text-[15px]">
+            <caption class="sr-only">{n.matrixTitle}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="bg-surface p-[14px] text-start font-bold text-muted">
+                  Isi paket
+                </th>
+                {n.packages.map((p) => (
+                  <th
+                    scope="col"
+                    class="bg-surface p-[14px] text-center font-heading text-[15.5px] font-bold"
+                  >
+                    {p.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {n.matrix.map((r) => (
+                <tr class="border-t border-border">
+                  <th scope="row" class="p-[14px] text-start font-semibold text-text-2">
+                    {r.l}
+                  </th>
+                  {r.v.map((v) => (
+                    <td class="p-[14px] text-center">
+                      {v ? (
+                        <>
+                          <Icon name="check" size={18} stroke={2.6} class="inline text-brand" />
+                          <span class="sr-only">Termasuk</span>
+                        </>
+                      ) : (
+                        <>
+                          <span aria-hidden="true" class="text-muted">
+                            –
+                          </span>
+                          <span class="sr-only">Tidak termasuk</span>
+                        </>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="m-0 text-[14.5px] text-muted">
+          Butuh paket umum?{' '}
+          <a href={path('pricing', 'id')} class="rz-link">
+            Lihat semua paket di halaman harga
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="nz-steps" class="bg-surface">
+    <div class="rz-container rz-section-pad flex flex-col gap-[24px]">
+      <h2 id="nz-steps" class="rz-h2">
+        {n.stepsTitle}
+      </h2>
+      <ol class="m-0 grid list-none gap-[24px] p-0 sm:grid-cols-2 lg:grid-cols-4">
+        {n.steps.map((s, i) => (
+          <li class="flex flex-col gap-[8px] rounded-card border border-border bg-white p-[24px]">
+            <span
+              class="flex size-[36px] items-center justify-center rounded-full bg-brand-50 font-heading text-[16px] font-extrabold text-brand"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <h3 class="rz-h3">{s.t}</h3>
+            <p class="m-0 text-text-2">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="nz-prepare" class="bg-white">
+    <div class="rz-container rz-section-pad grid gap-[clamp(24px,4vw,56px)] md:grid-cols-2 md:items-start">
+      <div class="flex flex-col gap-[16px]">
+        <h2 id="nz-prepare" class="rz-h2">
+          {n.prepareTitle}
+        </h2>
+        <ul class="m-0 flex list-none flex-col gap-[10px] p-0">
+          {n.prepare.map((x) => (
+            <li class="flex gap-[10px] text-[16px] text-text-2">
+              <Icon name="check" size={18} stroke={2.4} class="mt-[4px] shrink-0 text-brand" />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="flex flex-col gap-[12px] rounded-panel bg-surface p-[clamp(20px,3vw,32px)]">
+        <h2 class="rz-h3">{n.note.title}</h2>
+        <ul class="m-0 flex list-none flex-col gap-[10px] p-0 text-text-2">
+          {n.note.items.map((it) => (
+            <li class="flex gap-[10px]">
+              <Icon name="check" size={18} stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
+              {it}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq locale="id" faqs={faqs} id={`faq-${n.key}`} title={n.faqTitle} bg="surface" />
+</BaseLayout>

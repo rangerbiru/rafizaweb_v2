@@ -1,0 +1,42 @@
+{
+  "name": "CV. Etnik Jaya Production",
+  "industry": "retail",
+  "domain": "etnikjaya.com",
+  "url": "https://etnikjaya.com/",
+  "year": "",
+  "package": "",
+  "location": "Bandar Lampung",
+  "addedAt": "2026-12-03",
+  "showInMarquee": false,
+  "order": 9,
+  "tint": "brand",
+  "screenshotDesktop": "/images/portfolio/etnikjaya/desktop.webp",
+  "screenshotMobile": "/images/portfolio/etnikjaya/mobile.webp",
+  "challenge": "",
+  "solution": "",
+  "result": "",
+  "testimonial": "",
+  "isDummy": false,
+  "summary": {
+    "id": "Toko online untuk penerbit dan percetakan di Bandar Lampung. Pengunjung bisa menjelajahi katalog buku terbitan, mengurutkan produk berdasarkan harga, rating, atau yang terbaru, lalu memasukkannya ke keranjang.",
+    "en": "An online store for a publisher and printing company in Bandar Lampung. Visitors can browse the book catalog, sort products by price, rating, or newest, and add them to a cart.",
+    "ar": ""
+  },
+  "highlights": {
+    "id": [
+      "Katalog produk penerbitan dengan halaman detail tiap buku",
+      "Pengurutan produk: terbaru, termurah, termahal, dan rating",
+      "Label produk terlaris dan harga promo",
+      "Keranjang belanja",
+      "Halaman produk percetakan, berita, profil perusahaan, dan kontak WhatsApp"
+    ],
+    "en": [
+      "Publishing product catalog with a detail page for each book",
+      "Sorting by newest, lowest price, highest price, and rating",
+      "Best-seller label and promo prices",
+      "Shopping cart",
+      "Printing products, news, company profile, and WhatsApp contact pages"
+    ],
+    "ar": []
+  }
+}

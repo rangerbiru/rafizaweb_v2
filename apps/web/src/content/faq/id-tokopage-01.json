@@ -1,0 +1,9 @@
+{
+  "question": "Apa bedanya paket Toko Mulai, Toko Bisnis, dan Toko Lengkap?",
+  "answer": "Toko Mulai berisi katalog sampai 20 produk dengan pesan lewat WhatsApp. Toko Bisnis menambahkan keranjang dan checkout, kategori sampai 100 produk, pencarian dan pengurutan, label produk, dan halaman berita. Toko Lengkap menambahkan jumlah produk sesuai kebutuhan, integrasi pembayaran dan ongkos kirim, serta fitur khusus.",
+  "scope": [
+    "tokopage"
+  ],
+  "order": 1,
+  "locale": "id"
+}

@@ -1,0 +1,9 @@
+{
+  "question": "Apakah nomor izin PPIU/PIHK ditampilkan?",
+  "answer": "Ya, di halaman legalitas, tetapi hanya sesuai dokumen resmi yang diberikan travel. Kami tidak menampilkan nomor izin yang tidak ada dokumennya.",
+  "scope": [
+    "umroh"
+  ],
+  "order": 2,
+  "locale": "id"
+}

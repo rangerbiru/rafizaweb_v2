@@ -1,0 +1,9 @@
+{
+  "question": "Apakah nomor izin dan akreditasi ditampilkan?",
+  "answer": "Nomor izin, NPSN, dan akreditasi hanya ditampilkan sesuai dokumen yang diberikan sekolah. Kami tidak menampilkan data legalitas yang tidak ada dokumennya.",
+  "scope": [
+    "sekolah"
+  ],
+  "order": 4,
+  "locale": "id"
+}

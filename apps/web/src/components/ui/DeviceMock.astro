@@ -1,0 +1,78 @@
+---
+/**
+ * Mockup laptop + HP utuh (bukan bingkai yang terpotong) berisi screenshot portofolio.
+ * Latar blob biru ala hero referensi. Dipakai di hero Home dan halaman bidang.
+ */
+import { Picture } from 'astro:assets';
+import { portfolioImage } from '../../lib/images';
+
+interface Props {
+  /** Path publik screenshot desktop dan mobile (lihat lib/images.ts). */
+  desktop: string;
+  mobile?: string;
+  alt: string;
+  /** Kisaran lebar tampil laptop untuk atribut sizes. */
+  sizes?: string;
+  eager?: boolean;
+}
+const { desktop, mobile, alt, sizes = '(min-width: 1024px) 560px, 92vw', eager = false } = Astro.props;
+const d = portfolioImage(desktop);
+const m = mobile ? portfolioImage(mobile) : undefined;
+---
+
+{d && (
+  <div
+    class="rz-dev relative isolate mx-auto overflow-x-clip w-full max-w-[600px] pb-[clamp(12px,3vw,28px)]"
+    dir="ltr"
+  >
+    <span class="rz-blob" aria-hidden="true"></span>
+    <div class="relative w-[88%]">
+      <div class="rounded-[16px] bg-navy p-[clamp(6px,1vw,10px)] shadow-raised">
+        <div class="overflow-hidden rounded-[8px] bg-white">
+          <Picture
+            src={d}
+            alt={alt}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200]}
+            sizes={sizes}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
+            decoding="async"
+            class="block aspect-[16/10] h-auto w-full object-cover object-top"
+          />
+        </div>
+      </div>
+      <div class="mx-auto h-[clamp(8px,1.2vw,12px)] w-[112%] -translate-x-[6%] rounded-b-[14px] bg-gradient-to-b from-[#cfd6e2] to-[#9aa6b8] shadow-card"></div>
+    </div>
+    {m && (
+      <div class="absolute end-0 bottom-0 w-[clamp(92px,23%,136px)] rounded-[20px] bg-navy p-[5px] shadow-raised">
+        <div class="overflow-hidden rounded-[15px] bg-white">
+          <Picture
+            src={m}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[240, 400]}
+            sizes="136px"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+            class="block aspect-[9/17] h-auto w-full object-cover object-top"
+          />
+        </div>
+      </div>
+    )}
+    <slot />
+  </div>
+)}
+
+<style>
+  /* Blob biru di belakang perangkat, sebagian keluar dari bingkai seperti pada referensi. */
+  .rz-blob {
+    position: absolute;
+    z-index: -1;
+    inset-block: 10% -4%;
+    inset-inline: 22% -6%;
+    border-radius: 42% 58% 38% 62% / 56% 44% 56% 44%;
+    background: linear-gradient(145deg, var(--color-brand) 0%, #4a79f0 100%);
+    opacity: 0.92;
+  }
+</style>

@@ -1,0 +1,9 @@
+{
+  "question": "Ke mana data pendaftar masuk?",
+  "answer": "Pada paket Sekolah PPDB dan Lengkap, data pendaftar masuk ke Google Sheet milik sekolah. Sekolah mengelola data itu sendiri, dan formulir hanya meminta data yang dibutuhkan untuk pendaftaran.",
+  "scope": [
+    "sekolah"
+  ],
+  "order": 3,
+  "locale": "id"
+}

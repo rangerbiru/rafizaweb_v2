@@ -1,0 +1,9 @@
+{
+  "question": "Bisakah saya mengubah produk, harga, dan stok sendiri?",
+  "answer": "Bisa. Produk, harga, dan stok dikelola dari dashboard, dan Anda mendapat panduan video untuk mengelola toko.",
+  "scope": [
+    "tokopage"
+  ],
+  "order": 2,
+  "locale": "id"
+}

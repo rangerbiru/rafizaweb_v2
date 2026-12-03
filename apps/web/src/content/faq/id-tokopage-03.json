@@ -1,0 +1,9 @@
+{
+  "question": "Apakah pembeli bisa membayar langsung di website?",
+  "answer": "Integrasi pembayaran dan ongkos kirim dibahas sesuai kebutuhan toko Anda dan tersedia pada paket Toko Lengkap. Pada paket lain, pembeli memesan lewat WhatsApp atau checkout, lalu pembayaran diatur bersama toko.",
+  "scope": [
+    "tokopage"
+  ],
+  "order": 3,
+  "locale": "id"
+}

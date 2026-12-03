@@ -1,0 +1,40 @@
+---
+/** Biaya tambahan paket umum dan catatan harga lewat konsultasi gratis (/harga, tab Paket Umum). */
+import Icon from '../ui/Icon.astro';
+import { addons } from '../../lib/data';
+import { waHref, waTrack } from '../../lib/wa';
+---
+
+<div class="grid gap-[24px] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <div class="flex flex-col gap-[16px] rounded-card border border-border bg-surface p-[24px]">
+    <h2 class="rz-h3">{addons.title}</h2>
+    <ul class="m-0 flex list-none flex-col p-0">
+      {addons.items.map((a) => (
+        <li class="flex flex-wrap items-baseline justify-between gap-x-[16px] gap-y-[2px] border-t border-border py-[12px] first:border-t-0 first:pt-0">
+          <span class="font-semibold text-text-2">{a.name}</span>
+          <span class="tabular-nums">
+            <strong class="font-heading text-[17px] text-navy">{a.price}</strong>
+            <span class="text-[14px] text-muted"> {a.unit}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="flex flex-col items-start gap-[12px] rounded-card border border-border bg-white p-[24px]">
+    <span
+      class="flex size-[48px] items-center justify-center rounded-[14px] border border-brand/10 bg-brand-50/70 text-brand"
+      aria-hidden="true"
+    >
+      <Icon name="chat" size={24} stroke={1.8} />
+    </span>
+    <h2 class="rz-h3">{addons.consultTitle}</h2>
+    <p class="m-0 text-text-2">{addons.consultText}</p>
+    <a
+      href={waHref(addons.consultWa)}
+      class="rz-btn mt-auto inline-flex h-[48px] items-center justify-center rounded-pill bg-brand px-[20px] text-[15px] font-bold text-white no-underline hover:text-white max-md:w-full"
+      {...waTrack('pricing', { locale: 'id' })}
+    >
+      Konsultasi gratis
+    </a>
+  </div>
+</div>

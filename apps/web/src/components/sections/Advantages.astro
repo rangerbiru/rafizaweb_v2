@@ -1,0 +1,70 @@
+---
+/** Kelebihan Rafizaweb (Home, Bahasa Indonesia): teks kiri + 6 poin. Semua angka diambil dari data paket dan settings. */
+import Icon from '../ui/Icon.astro';
+import { formatPrice } from '../../i18n';
+import { getPricedPlans, settings } from '../../lib/data';
+
+const plans = getPricedPlans('id');
+const byKey = (k: string) => plans.find((p) => p.key === k)!;
+const from = Math.min(...plans.map((p) => p.price));
+const items = [
+  {
+    icon: 'card',
+    t: 'Harga jelas',
+    d: `Mulai ${formatPrice(from)}, sudah termasuk hosting dan domain tahun pertama.`,
+  },
+  {
+    icon: 'clock',
+    t: 'Pengerjaan cepat',
+    d: `Landing page selesai ${byKey('umkm').time}. Paket lainnya ${byKey('starter').time} sampai ${byKey('bisnis').time}.`,
+  },
+  { icon: 'device', t: 'Rapi di HP', d: 'Tampilan responsif di HP, tablet, dan komputer.' },
+  {
+    icon: 'search',
+    t: 'Mudah ditemukan',
+    d: 'SEO dasar sampai lengkap sesuai paket, dan nama usaha Anda didaftarkan ke Google.',
+  },
+  {
+    icon: 'sliders',
+    t: 'Bisa diubah sendiri',
+    d: 'Akses admin dan panduan video untuk mengubah teks, gambar, dan harga tanpa coding.',
+  },
+  {
+    icon: 'chat',
+    t: 'Didampingi sampai tayang',
+    d: `Konsultasi gratis lewat WhatsApp, dibalas dalam ${settings.replyPromise}, plus garansi dan support ${byKey('umkm').spec.support} sampai ${byKey('bisnis').spec.support}.`,
+  },
+] as const;
+---
+
+<section id="kelebihan" aria-labelledby="rz-kelebihan" class="bg-white">
+  <div class="rz-container rz-section-pad grid items-center gap-[clamp(28px,4vw,56px)] lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+    <div class="flex flex-col items-start gap-[16px]" data-reveal="left">
+      <h2 id="rz-kelebihan" class="rz-h2">
+        Kenapa memilih Rafizaweb
+      </h2>
+      <p class="rz-lead m-0">Website yang rapi, jelas harganya, dan bisa Anda kelola sendiri.</p>
+      <a
+        href="#harga"
+        class="rz-btn inline-flex h-[48px] items-center justify-center rounded-pill bg-brand px-[22px] text-[15px] font-bold text-white no-underline shadow-raised hover:text-white max-md:w-full"
+      >
+        Lihat paket harga
+      </a>
+      <p class="m-0 text-[14.5px] text-muted">Konsultasi gratis, tanpa kewajiban.</p>
+    </div>
+    <ul class="m-0 grid list-none gap-[16px] p-0 sm:grid-cols-2 xl:grid-cols-3" data-reveal-stagger="rise">
+      {items.map((i) => (
+        <li class="flex flex-col gap-[10px] rounded-card border border-border bg-white p-[22px] shadow-card">
+          <span
+            class="flex size-[44px] items-center justify-center rounded-[12px] bg-brand-50 text-brand"
+            aria-hidden="true"
+          >
+            <Icon name={i.icon} size={22} stroke={1.8} />
+          </span>
+          <h3 class="m-0 font-heading text-[17px] leading-[1.3] font-bold tracking-[-0.02em]">{i.t}</h3>
+          <p class="m-0 text-[14.5px] leading-[1.6] text-text-2">{i.d}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

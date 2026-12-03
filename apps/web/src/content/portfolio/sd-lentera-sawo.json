@@ -1,0 +1,42 @@
+{
+  "name": "SD Lentera Sawo",
+  "industry": "pendidikan",
+  "domain": "beige-dotterel-528259.hostingersite.com",
+  "url": "https://beige-dotterel-528259.hostingersite.com/",
+  "year": "",
+  "package": "",
+  "location": "",
+  "addedAt": "2026-12-03",
+  "showInMarquee": false,
+  "order": 7,
+  "tint": "brand",
+  "screenshotDesktop": "/images/portfolio/sd-lentera-sawo/desktop.webp",
+  "screenshotMobile": "/images/portfolio/sd-lentera-sawo/mobile.webp",
+  "challenge": "",
+  "solution": "",
+  "result": "",
+  "testimonial": "",
+  "isDummy": false,
+  "summary": {
+    "id": "Website sekolah dasar dengan profil, program per jenjang, fasilitas, galeri, berita, dan pendaftaran murid baru.",
+    "en": "A primary-school website with profile, programs by grade, facilities, gallery, news, and new-student registration.",
+    "ar": ""
+  },
+  "highlights": {
+    "id": [
+      "Profil sekolah, program per jenjang, fasilitas, dan galeri",
+      "Halaman pendaftaran murid baru dengan jadwal, alur, dan formulir",
+      "Berita sekolah",
+      "Gambaran satu hari di sekolah",
+      "Kontak, alamat, dan jam kantor"
+    ],
+    "en": [
+      "School profile, programs by grade, facilities, and gallery",
+      "A new-student registration page with schedule, steps, and a form",
+      "School news",
+      "A look at a day at school",
+      "Contact, address, and office hours"
+    ],
+    "ar": []
+  }
+}

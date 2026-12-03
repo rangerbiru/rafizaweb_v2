@@ -1,0 +1,739 @@
+{
+  "niches": [
+    {
+      "key": "sekolah",
+      "route": "/website-sekolah/",
+      "tab": "Sekolah/Pesantren",
+      "name": "Website sekolah",
+      "serviceName": "Pembuatan website sekolah",
+      "serviceDesc": "Pembuatan website untuk sekolah, TK/PAUD, bimbel, dan pesantren: profil, program, galeri, info pendaftaran, dan pendaftaran online.",
+      "audience": "sekolah, TK/PAUD, bimbel, dan pesantren",
+      "waMessage": "Halo Rafizaweb, saya ingin bertanya tentang pembuatan website untuk sekolah/lembaga pendidikan kami.",
+      "waPlanMessage": "Halo Rafizaweb, saya tertarik dengan paket {plan} untuk website sekolah/lembaga pendidikan kami. Boleh konsultasi?",
+      "seoTitle": "Website Sekolah, TK, Bimbel dan Pesantren | Rafizaweb",
+      "seoDescription": "Jasa pembuatan website sekolah, TK/PAUD, bimbel, dan pesantren di Bekasi: profil, program, galeri, info dan pendaftaran online. Mulai Rp1.499.000.",
+      "hero": {
+        "badge": "Untuk sekolah, TK/PAUD, bimbel, pesantren",
+        "h1": "Website sekolah yang membuat orang tua yakin sebelum mendaftar",
+        "lead": "Profil, program, galeri, dan info pendaftaran tersusun rapi di satu alamat yang mudah dibuka dari HP. Paket PPDB juga menerima pendaftaran online."
+      },
+      "problemsTitle": "Yang sering terjadi tanpa website resmi",
+      "problems": [
+        "Orang tua mengecek sekolah di internet dulu, dan hanya menemukan postingan media sosial yang tercecer.",
+        "Pertanyaan yang sama masuk berulang kali ke admin: biaya, jadwal, syarat, dan cara mendaftar.",
+        "Pendaftaran lewat kertas atau chat sulit direkap dan mudah terlewat.",
+        "Informasi sekolah sulit diperbarui dan tersebar di banyak tempat."
+      ],
+      "showsTitle": "Yang tampil di website sekolah Anda",
+      "shows": [
+        "Profil, visi, dan sejarah singkat sekolah",
+        "Program dan jenjang pendidikan",
+        "Galeri kegiatan dan fasilitas",
+        "Informasi pendaftaran: syarat, jadwal, dan kontak",
+        "Lokasi dengan Google Maps dan tombol WhatsApp",
+        "Pendaftaran online dengan data masuk ke Google Sheet milik sekolah (paket PPDB dan Lengkap)",
+        "Berita dan kalender kegiatan (paket Lengkap)"
+      ],
+      "packagesTitle": "Tiga paket untuk sekolah",
+      "packagesLead": "Isi paket bisa disesuaikan saat konsultasi gratis.",
+      "packages": [
+        {
+          "key": "informasi",
+          "name": "Sekolah Informasi",
+          "price": 1499000,
+          "desc": "Untuk sekolah yang ingin tampil rapi dan mudah ditemukan.",
+          "features": [
+            "Profil sekolah",
+            "Program dan jenjang",
+            "Galeri kegiatan",
+            "Informasi pendaftaran"
+          ]
+        },
+        {
+          "key": "ppdb",
+          "name": "Sekolah PPDB",
+          "price": 2999000,
+          "desc": "Untuk sekolah yang ingin menerima pendaftaran online.",
+          "features": [
+            "Semua isi paket Sekolah Informasi",
+            "Formulir pendaftaran online",
+            "Data pendaftar masuk ke Google Sheet milik sekolah"
+          ],
+          "recommended": true
+        },
+        {
+          "key": "lengkap",
+          "name": "Sekolah Lengkap",
+          "price": 4999000,
+          "desc": "Untuk sekolah yang ingin website aktif dan terus diperbarui.",
+          "features": [
+            "Semua isi paket Sekolah PPDB",
+            "Berita sekolah",
+            "Kalender kegiatan",
+            "Fitur khusus sesuai kebutuhan"
+          ]
+        }
+      ],
+      "stepsTitle": "Alur kerja",
+      "steps": [
+        {
+          "t": "Konsultasi gratis",
+          "d": "Ceritakan jenjang, program, dan alur pendaftaran sekolah Anda lewat WhatsApp."
+        },
+        {
+          "t": "Kumpulkan materi",
+          "d": "Sekolah menyiapkan logo, foto, teks profil, dan informasi pendaftaran."
+        },
+        {
+          "t": "Desain dan pengerjaan",
+          "d": "Anda melihat rancangan dan memberi masukan sebelum website tayang."
+        },
+        {
+          "t": "Tayang dan serah terima",
+          "d": "Website dipasang di alamat sekolah, lalu Anda mendapat panduan mengelolanya."
+        }
+      ],
+      "faqScope": "sekolah",
+      "faqTitle": "Pertanyaan seputar website sekolah",
+      "note": {
+        "title": "Catatan data dan legalitas",
+        "items": [
+          "Data pribadi pendaftar dan siswa disimpan di Google Sheet milik sekolah. Sekolah bertanggung jawab atas pengelolaan data itu, dan formulir hanya meminta data yang memang dibutuhkan.",
+          "Nomor izin, NPSN, dan akreditasi hanya ditampilkan sesuai dokumen yang diberikan sekolah."
+        ]
+      },
+      "previewLabel": "Contoh tampilan segera hadir",
+      "closeTitle": "Mulai dari konsultasi gratis",
+      "closeText": "Ceritakan kebutuhan sekolah Anda. Kami bantu pilih paket yang sesuai, tanpa kewajiban.",
+      "exampleProject": "sd-lentera-sawo",
+      "heroPoints": [
+        "Informasi pendaftaran selalu ada di satu alamat",
+        "Formulir online dengan data ke Google Sheet sekolah",
+        "Tampil rapi di HP orang tua"
+      ],
+      "featuresTitle": "Isi website sekolah Anda",
+      "features": [
+        {
+          "t": "Profil dan visi sekolah",
+          "d": "Sejarah singkat, visi dan misi, serta pengelola sekolah. Orang tua ingin tahu sekolah ini seperti apa sebelum datang."
+        },
+        {
+          "t": "Program dan jenjang",
+          "d": "Program tiap jenjang ditulis dengan bahasa sederhana: apa yang dipelajari dan apa yang membedakan sekolah Anda."
+        },
+        {
+          "t": "Guru dan tenaga pengajar",
+          "d": "Profil singkat guru dan staf, supaya orang tua mengenal siapa yang mendampingi anaknya."
+        },
+        {
+          "t": "Fasilitas dan galeri kegiatan",
+          "d": "Foto asli ruang kelas, perpustakaan, tempat ibadah, lapangan, dan kegiatan belajar."
+        },
+        {
+          "t": "Informasi pendaftaran",
+          "d": "Syarat, jadwal, alur, dan kontak panitia di satu halaman, sehingga admin tidak menjawab pertanyaan yang sama berulang kali."
+        },
+        {
+          "t": "Pendaftaran online",
+          "d": "Formulir pendaftaran di website. Pada paket PPDB dan Lengkap, data masuk ke Google Sheet milik sekolah dan bisa langsung direkap."
+        },
+        {
+          "t": "Berita dan kalender kegiatan",
+          "d": "Kabar terbaru dan agenda sekolah yang mudah diperbarui (paket Lengkap)."
+        },
+        {
+          "t": "Lokasi dan kontak",
+          "d": "Alamat, peta Google Maps, jam layanan, dan tombol WhatsApp untuk bertanya langsung."
+        }
+      ],
+      "matrixTitle": "Perbandingan isi paket",
+      "matrix": [
+        {
+          "l": "Profil sekolah",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Program dan jenjang",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Galeri kegiatan",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Informasi pendaftaran",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Formulir pendaftaran online",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Data pendaftar masuk ke Google Sheet sekolah",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Berita sekolah",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "l": "Kalender kegiatan",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "l": "Fitur khusus sesuai kebutuhan",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "prepareTitle": "Yang perlu sekolah siapkan",
+      "prepare": [
+        "Logo sekolah",
+        "Foto gedung, kelas, dan kegiatan",
+        "Teks profil, visi, dan misi",
+        "Daftar program dan jenjang",
+        "Syarat, jadwal, dan alur pendaftaran",
+        "Dokumen izin dan akreditasi, bila ingin ditampilkan",
+        "Nomor WhatsApp dan alamat sekolah"
+      ],
+      "exampleTitle": "Website sekolah yang sudah kami buat",
+      "exampleText": "Lihat contoh nyata bentuk website sekolah dengan profil, program per jenjang, galeri, berita, dan pendaftaran murid baru."
+    },
+    {
+      "key": "umroh",
+      "route": "/website-travel-umroh/",
+      "tab": "Travel Umroh & Haji",
+      "name": "Website travel umroh dan haji",
+      "serviceName": "Pembuatan website travel umroh dan haji",
+      "serviceDesc": "Pembuatan website untuk biro perjalanan umroh dan haji: profil dan legalitas, paket keberangkatan, dan formulir pendaftaran jamaah.",
+      "audience": "biro perjalanan umroh dan haji",
+      "waMessage": "Halo Rafizaweb, saya ingin bertanya tentang pembuatan website untuk travel umroh/haji kami.",
+      "waPlanMessage": "Halo Rafizaweb, saya tertarik dengan paket {plan} untuk website travel umroh/haji kami. Boleh konsultasi?",
+      "seoTitle": "Website Travel Umroh dan Haji | Rafizaweb",
+      "seoDescription": "Jasa pembuatan website travel umroh dan haji di Bekasi: legalitas PPIU/PIHK, paket keberangkatan, dan formulir pendaftaran jamaah. Mulai Rp1.499.000.",
+      "hero": {
+        "badge": "Untuk travel umroh dan haji",
+        "h1": "Website travel umroh yang meyakinkan calon jamaah",
+        "lead": "Legalitas, profil kantor, paket keberangkatan, dan cara mendaftar ditampilkan jelas, supaya calon jamaah tidak perlu menebak-nebak."
+      },
+      "problemsTitle": "Yang sering terjadi tanpa website resmi",
+      "problems": [
+        "Calon jamaah ragu karena sulit memastikan izin dan keberadaan kantor travel.",
+        "Detail paket keberangkatan tersebar di brosur dan grup chat, dan mudah berbeda-beda.",
+        "Pertanyaan dasar tentang jadwal, syarat, dan cara daftar harus dijawab satu per satu.",
+        "Data pendaftar dicatat manual sehingga rawan terlewat."
+      ],
+      "showsTitle": "Yang tampil di website travel Anda",
+      "shows": [
+        "Halaman izin PPIU/PIHK dan profil perusahaan",
+        "Alamat kantor, kontak, dan Google Maps",
+        "Galeri dokumentasi kegiatan",
+        "Daftar paket keberangkatan (paket Paket dan Pendaftaran)",
+        "Formulir pendaftaran jamaah (paket Paket dan Pendaftaran)",
+        "Fitur tambahan sesuai kebutuhan travel (paket Lengkap)"
+      ],
+      "packagesTitle": "Tiga paket untuk travel umroh dan haji",
+      "packagesLead": "Isi paket bisa disesuaikan saat konsultasi gratis.",
+      "packages": [
+        {
+          "key": "profil",
+          "name": "Profil dan Legalitas",
+          "price": 1499000,
+          "desc": "Untuk travel yang ingin tampil resmi dan terpercaya.",
+          "features": [
+            "Halaman izin PPIU/PIHK",
+            "Profil perusahaan",
+            "Galeri"
+          ]
+        },
+        {
+          "key": "paket",
+          "name": "Paket dan Pendaftaran",
+          "price": 3499000,
+          "desc": "Untuk travel yang ingin menampilkan paket dan menerima pendaftaran.",
+          "features": [
+            "Semua isi paket Profil dan Legalitas",
+            "Daftar paket keberangkatan",
+            "Formulir pendaftaran jamaah"
+          ],
+          "recommended": true
+        },
+        {
+          "key": "lengkap",
+          "name": "Lengkap",
+          "price": 4999000,
+          "desc": "Untuk travel dengan kebutuhan fitur lebih luas.",
+          "features": [
+            "Semua isi paket Paket dan Pendaftaran",
+            "Fitur sesuai kebutuhan travel"
+          ]
+        }
+      ],
+      "stepsTitle": "Alur kerja",
+      "steps": [
+        {
+          "t": "Konsultasi gratis",
+          "d": "Ceritakan jenis layanan, paket yang dijual, dan cara jamaah mendaftar selama ini."
+        },
+        {
+          "t": "Kumpulkan materi",
+          "d": "Travel menyiapkan dokumen izin, profil, foto, dan detail paket keberangkatan."
+        },
+        {
+          "t": "Desain dan pengerjaan",
+          "d": "Anda melihat rancangan dan memberi masukan sebelum website tayang."
+        },
+        {
+          "t": "Tayang dan serah terima",
+          "d": "Website dipasang di alamat travel Anda, lalu Anda mendapat panduan mengelolanya."
+        }
+      ],
+      "faqScope": "umroh",
+      "faqTitle": "Pertanyaan seputar website travel umroh",
+      "note": {
+        "title": "Catatan data dan legalitas",
+        "items": [
+          "Data pribadi pendaftar dan jamaah dikelola oleh travel. Formulir hanya meminta data yang memang dibutuhkan untuk pendaftaran.",
+          "Nomor izin PPIU/PIHK dan dokumen legalitas lain hanya ditampilkan sesuai dokumen resmi yang diberikan travel."
+        ]
+      },
+      "previewLabel": "Contoh tampilan segera hadir",
+      "closeTitle": "Mulai dari konsultasi gratis",
+      "closeText": "Ceritakan kebutuhan travel Anda. Kami bantu pilih paket yang sesuai, tanpa kewajiban.",
+      "exampleProject": "sahla-safar",
+      "heroPoints": [
+        "Izin PPIU/PIHK tampil sesuai dokumen resmi",
+        "Paket keberangkatan jelas dan konsisten",
+        "Formulir pendaftaran jamaah online"
+      ],
+      "featuresTitle": "Isi website travel Anda",
+      "features": [
+        {
+          "t": "Legalitas yang terlihat jelas",
+          "d": "Halaman izin PPIU/PIHK dan dokumen resmi, supaya calon jamaah bisa memastikan travel Anda terdaftar."
+        },
+        {
+          "t": "Profil perusahaan",
+          "d": "Siapa yang mengelola, sejak kapan berjalan, dan layanan yang ditawarkan, ditulis apa adanya."
+        },
+        {
+          "t": "Alamat kantor dan kontak",
+          "d": "Alamat lengkap, peta Google Maps, jam layanan, dan tombol WhatsApp. Kantor yang bisa dikunjungi memberi rasa aman."
+        },
+        {
+          "t": "Paket keberangkatan",
+          "d": "Jadwal, durasi, hotel, maskapai, serta yang sudah dan belum termasuk harga, dalam satu bentuk yang konsisten (paket Paket dan Pendaftaran)."
+        },
+        {
+          "t": "Galeri dan dokumentasi",
+          "d": "Foto kegiatan dan dokumentasi perjalanan yang benar-benar ada."
+        },
+        {
+          "t": "Formulir pendaftaran jamaah",
+          "d": "Calon jamaah tahu langkah berikutnya dan bisa mendaftar dari HP (paket Paket dan Pendaftaran)."
+        },
+        {
+          "t": "Fitur sesuai kebutuhan",
+          "d": "Fitur tambahan yang dibahas bersama saat konsultasi, sesuai cara kerja travel Anda (paket Lengkap)."
+        }
+      ],
+      "matrixTitle": "Perbandingan isi paket",
+      "matrix": [
+        {
+          "l": "Halaman izin PPIU/PIHK",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Profil perusahaan",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Alamat kantor, kontak, dan peta",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Galeri",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Daftar paket keberangkatan",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Formulir pendaftaran jamaah",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Fitur sesuai kebutuhan travel",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "prepareTitle": "Yang perlu travel siapkan",
+      "prepare": [
+        "Dokumen izin PPIU/PIHK yang resmi",
+        "Logo dan profil perusahaan",
+        "Alamat kantor dan jam layanan",
+        "Foto kantor, tim, dan dokumentasi keberangkatan (hanya yang nyata)",
+        "Detail paket: jadwal, durasi, hotel, maskapai, harga, dan yang termasuk",
+        "Syarat dan cara mendaftar"
+      ],
+      "exampleTitle": "Website travel umroh yang sudah kami buat",
+      "exampleText": "Lihat bentuk website travel umroh dengan pencarian jadwal keberangkatan, kartu paket, rencana perjalanan, dan cara mendaftar."
+    },
+    {
+      "key": "toko",
+      "route": "/website-toko-online/",
+      "tab": "Toko Online",
+      "name": "Website toko online",
+      "serviceName": "Pembuatan website toko online",
+      "serviceDesc": "Pembuatan website toko online: katalog produk, halaman detail, keranjang dan checkout, pencarian dan pengurutan produk, serta pesan lewat WhatsApp.",
+      "audience": "toko dan usaha yang menjual produk",
+      "waMessage": "Halo Rafizaweb, saya ingin bertanya tentang pembuatan toko online.",
+      "waPlanMessage": "Halo Rafizaweb, saya tertarik dengan paket {plan} untuk toko online saya. Boleh konsultasi?",
+      "seoTitle": "Website Toko Online untuk UMKM dan Bisnis | Rafizaweb",
+      "seoDescription": "Jasa pembuatan website toko online di Bekasi: katalog produk, keranjang dan checkout, pencarian produk, dan pesan lewat WhatsApp. Mulai Rp2.499.000.",
+      "hero": {
+        "badge": "Untuk toko dan usaha yang menjual produk",
+        "h1": "Toko online sendiri, supaya pembeli bisa memesan kapan saja",
+        "lead": "Katalog produk, keranjang, dan pesanan tersusun rapi di satu alamat milik Anda, tidak lagi tercecer di chat dan postingan media sosial."
+      },
+      "heroPoints": [
+        "Katalog produk dengan halaman detail tiap produk",
+        "Keranjang dan checkout, atau pesan lewat WhatsApp",
+        "Produk, harga, dan stok dikelola dari dashboard"
+      ],
+      "problemsTitle": "Yang sering terjadi tanpa toko online sendiri",
+      "problems": [
+        "Pembeli menanyakan harga dan stok satu per satu lewat chat, dan admin menjawab hal yang sama berulang kali.",
+        "Pesanan masuk dari banyak tempat dan sulit direkap.",
+        "Katalog di media sosial cepat tenggelam dan sulit dicari kembali.",
+        "Pembeli baru ragu karena tidak ada toko resmi yang bisa dikunjungi."
+      ],
+      "featuresTitle": "Isi toko online Anda",
+      "features": [
+        {
+          "t": "Katalog produk",
+          "d": "Produk tampil rapi dengan foto, harga, dan kategori, sehingga pembeli menemukan barang yang dicari."
+        },
+        {
+          "t": "Halaman detail produk",
+          "d": "Setiap produk punya halaman sendiri dengan deskripsi, foto, dan tombol pesan."
+        },
+        {
+          "t": "Pesan lewat WhatsApp",
+          "d": "Tombol pesan di setiap produk membawa pembeli langsung ke WhatsApp Anda dengan pesan yang sudah terisi."
+        },
+        {
+          "t": "Keranjang dan checkout",
+          "d": "Pembeli memasukkan beberapa produk ke keranjang lalu memesan sekaligus (paket Toko Bisnis dan Lengkap)."
+        },
+        {
+          "t": "Pencarian dan pengurutan",
+          "d": "Pembeli bisa mengurutkan produk dari yang terbaru, termurah, atau termahal."
+        },
+        {
+          "t": "Label produk dan harga promo",
+          "d": "Tandai produk terlaris atau tampilkan harga promo dengan harga asli dan harga saat ini."
+        },
+        {
+          "t": "Dikelola dari dashboard",
+          "d": "Produk, harga, dan stok diubah sendiri, dengan panduan video untuk mengelola toko."
+        },
+        {
+          "t": "Pembayaran dan ongkos kirim",
+          "d": "Integrasi pembayaran dan ongkos kirim dibahas sesuai kebutuhan toko Anda (paket Toko Lengkap)."
+        }
+      ],
+      "matrixTitle": "Perbandingan isi paket",
+      "matrix": [
+        {
+          "l": "Katalog produk",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Halaman detail untuk setiap produk",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Tombol pesan lewat WhatsApp",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Halaman profil usaha dan kontak",
+          "v": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Kategori dan sampai 100 produk",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Keranjang belanja dan checkout",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Pencarian dan pengurutan produk",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Label produk dan harga promo",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Halaman berita atau blog toko",
+          "v": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "l": "Jumlah produk sesuai kebutuhan",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "l": "Integrasi pembayaran dan ongkos kirim",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "l": "Beberapa lini produk dalam satu toko",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "l": "Fitur khusus sesuai kebutuhan",
+          "v": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "prepareTitle": "Yang perlu Anda siapkan",
+      "prepare": [
+        "Foto produk yang jelas",
+        "Nama, deskripsi, dan harga setiap produk",
+        "Pembagian kategori produk",
+        "Logo dan profil usaha",
+        "Nomor WhatsApp dan alamat usaha",
+        "Informasi pembayaran dan pengiriman yang Anda pakai"
+      ],
+      "packagesTitle": "Paket toko online",
+      "packagesLead": "Untuk usaha yang ingin menjual produk lewat website sendiri. Isi paket bisa disesuaikan saat konsultasi gratis.",
+      "packages": [
+        {
+          "key": "mulai",
+          "name": "Toko Mulai",
+          "price": 2499000,
+          "desc": "Untuk usaha yang ingin memajang produk dan menerima pesanan lewat WhatsApp.",
+          "features": [
+            "Katalog produk sampai 20 produk",
+            "Halaman detail untuk setiap produk",
+            "Tombol pesan lewat WhatsApp di setiap produk",
+            "Halaman profil usaha dan kontak",
+            "Tampilan rapi di HP"
+          ]
+        },
+        {
+          "key": "bisnis",
+          "name": "Toko Bisnis",
+          "price": 4499000,
+          "desc": "Untuk toko yang ingin pembeli memesan langsung di website.",
+          "features": [
+            "Semua isi paket Toko Mulai",
+            "Katalog sampai 100 produk dengan kategori",
+            "Keranjang belanja dan checkout",
+            "Pencarian dan pengurutan produk (terbaru, termurah, termahal)",
+            "Label produk (misalnya Terlaris) dan harga promo",
+            "Halaman berita atau blog toko"
+          ],
+          "recommended": true
+        },
+        {
+          "key": "lengkap",
+          "name": "Toko Lengkap",
+          "price": 6999000,
+          "desc": "Untuk toko dengan katalog besar dan kebutuhan khusus.",
+          "features": [
+            "Semua isi paket Toko Bisnis",
+            "Jumlah produk disesuaikan kebutuhan",
+            "Integrasi pembayaran dan ongkos kirim sesuai kebutuhan",
+            "Beberapa lini produk dalam satu toko",
+            "Fitur khusus sesuai kebutuhan"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "t": "Konsultasi gratis",
+          "d": "Ceritakan produk, jumlah barang, dan cara pembeli memesan selama ini lewat WhatsApp."
+        },
+        {
+          "t": "Kumpulkan materi",
+          "d": "Anda menyiapkan foto, deskripsi, harga, dan kategori produk."
+        },
+        {
+          "t": "Desain dan pengerjaan",
+          "d": "Anda melihat rancangan toko dan memberi masukan sebelum tayang."
+        },
+        {
+          "t": "Tayang dan serah terima",
+          "d": "Toko dipasang di alamat Anda, lalu Anda mendapat panduan mengelola produk."
+        }
+      ],
+      "stepsTitle": "Alur kerja",
+      "faqScope": "tokopage",
+      "faqTitle": "Pertanyaan seputar website toko online",
+      "note": {
+        "title": "Catatan data dan pembayaran",
+        "items": [
+          "Data pembeli dikelola oleh pemilik toko. Formulir dan checkout hanya meminta data yang dibutuhkan untuk pesanan.",
+          "Harga produk, stok, dan promo ditampilkan sesuai yang Anda tentukan sendiri."
+        ]
+      },
+      "example": {
+        "name": "CV. Etnik Jaya Production",
+        "text": "Toko online yang sudah kami buat: katalog buku, pengurutan produk, dan keranjang untuk penerbit dan percetakan.",
+        "projectId": "etnikjaya"
+      },
+      "exampleProject": "etnikjaya",
+      "exampleTitle": "Toko online yang sudah kami buat",
+      "exampleText": "Lihat toko online penerbit dan percetakan dengan katalog buku, pengurutan produk, dan keranjang.",
+      "closeTitle": "Mulai dari konsultasi gratis",
+      "closeText": "Ceritakan produk dan kebutuhan toko Anda. Kami bantu pilih paket yang sesuai, tanpa kewajiban."
+    }
+  ],
+  "addons": {
+    "title": "Biaya tambahan",
+    "items": [
+      {
+        "name": "Halaman tambahan",
+        "price": "Rp150.000",
+        "unit": "per halaman"
+      },
+      {
+        "name": "Artikel SEO tambahan",
+        "price": "Rp75.000",
+        "unit": "per artikel"
+      },
+      {
+        "name": "Email bisnis tambahan",
+        "price": "Rp100.000",
+        "unit": "per tahun"
+      },
+      {
+        "name": "Upgrade UMKM ke .com",
+        "price": "Bayar selisih",
+        "unit": "dari paket yang dipilih"
+      }
+    ],
+    "consultTitle": "Harga lewat konsultasi gratis",
+    "consultText": "Toko online, aplikasi web dan mobile, SEO & GEO, dan redesign website dihitung sesuai kebutuhan. Ceritakan kebutuhan Anda dan kami beri perkiraan sebelum Anda memutuskan.",
+    "consultWa": "Halo Rafizaweb, saya ingin konsultasi harga untuk toko online/aplikasi/SEO & GEO/redesign website."
+  }
+}
