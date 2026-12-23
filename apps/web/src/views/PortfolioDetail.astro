@@ -28,8 +28,9 @@ const industry = t.portfolio.industries[d.industry] ?? '';
 const show = (v: string) => !!v && (!isPlaceholder(v) || ALLOW_DUMMY);
 const testi = d.testimonial ? await getEntry('testimonials', d.testimonial) : undefined;
 const showTesti = settings.reviewsEnabled && testi && (ALLOW_DUMMY || !testi.data.isDummy);
+const isSample = d.status === 'contoh';
 const facts = [
-  { k: p.client, v: d.name },
+  isSample ? { k: p.status, v: p.sample } : { k: p.client, v: d.name },
   { k: p.industry, v: industry },
   { k: p.location, v: d.location },
   { k: p.year, v: d.year },
@@ -41,15 +42,20 @@ const crumbs = [
   { name: t.nav.portofolio, href: path('portfolio', locale) },
   { name: d.name, href: url },
 ];
-const title =
-  p.caseTitleTpl(d.name).length > 60 ? `${d.name} | Portofolio Rafizaweb` : p.caseTitleTpl(d.name);
-const description = p.caseDescTpl(d.name, industry, d.location);
+const title = isSample
+  ? p.sampleTitleTpl(d.name)
+  : p.caseTitleTpl(d.name).length > 60
+    ? `${d.name} | Portofolio Rafizaweb`
+    : p.caseTitleTpl(d.name);
+const description = isSample
+  ? p.sampleDescTpl(d.name, industry)
+  : p.caseDescTpl(d.name, industry, d.location);
 const jsonLd = graph(locale, [
   webPageNode({ url, name: title, description, locale }),
   breadcrumbNode(crumbs.map((c) => ({ name: c.name, url: c.href }))),
   creativeWorkNode({
     url,
-    name: `Website ${d.name}`,
+    name: isSample ? `${p.sample}: ${d.name}` : `Website ${d.name}`,
     description,
     liveUrl: d.url || undefined,
     siteName: d.name,
@@ -70,7 +76,12 @@ const jsonLd = graph(locale, [
   jsonLd={jsonLd}
   bannerAbove="surface"
 >
-  <PageHero locale={locale} crumbs={crumbs} badge={industry} title={d.name}>
+  <PageHero locale={locale} crumbs={crumbs} badge={isSample ? p.sample : industry} title={d.name}>
+    {isSample && (
+      <p class="rz-sample-note m-0 max-w-[560px] rounded-card border border-amber bg-white/80 px-[16px] py-[12px] text-[15.5px] font-semibold text-navy">
+        {p.sampleNote}
+      </p>
+    )}
     <dl class="m-0 flex flex-wrap gap-x-[32px] gap-y-[8px]">
       {facts.map((f) => (
         <div>

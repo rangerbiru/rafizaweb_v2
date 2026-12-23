@@ -16,6 +16,7 @@ const d = project.data;
 <article
   class="rz-card relative flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-white shadow-card"
   data-industry={d.industry}
+  data-status={d.status}
 >
   <div class="bg-brand-50 px-[14px] pt-[14px]">
     <BrowserFrame
@@ -31,6 +32,11 @@ const d = project.data;
       <span class="rounded-pill bg-brand-50 px-[10px] py-[3px] text-[13px] font-bold text-brand">
         {t.portfolio.industries[d.industry]}
       </span>
+      {d.status === 'contoh' && (
+        <span class="rz-sample-chip rounded-pill bg-amber px-[10px] py-[3px] text-[13px] font-bold text-navy">
+          {t.portfolio.sample}
+        </span>
+      )}
     </div>
     <H class="m-0 font-heading text-[19px] leading-[1.3] font-bold tracking-[-0.02em]">
       <a

@@ -15,6 +15,8 @@ const wibDate = z.preprocess(
 
 const industry = z.enum(['pendidikan', 'perusahaan', 'produk', 'retail', 'travel', 'lainnya']);
 const tint = z.enum(['brand', 'surface', 'amber']);
+/** klien = website pesanan klien nyata. contoh = website contoh buatan Rafizaweb (bukan klien). */
+const projectStatus = z.enum(['klien', 'contoh']);
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.mdoc', base: './src/content/articles' }),
@@ -63,6 +65,7 @@ const portfolio = defineCollection({
   schema: z.object({
     name: z.string(),
     industry,
+    status: projectStatus.default('klien'),
     domain: z.string(),
     url: z.string().default(''),
     year: z.string().default(''),

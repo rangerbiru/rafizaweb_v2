@@ -52,17 +52,23 @@ const id = {
     otherServices: 'Layanan lainnya',
   },
   portfolio: {
-    title: 'Portofolio Website Klien Rafizaweb Bekasi | Rafizaweb',
+    title: 'Portofolio dan Contoh Website Rafizaweb Bekasi | Rafizaweb',
     description:
-      'Portofolio website yang dibuat Rafizaweb untuk sekolah, perusahaan, produsen, dan toko di Bekasi dan sekitarnya. Lihat hasilnya dan kunjungi websitenya.',
+      'Portofolio website klien dan contoh website buatan Rafizaweb untuk sekolah, perusahaan, toko, dan travel di Bekasi dan sekitarnya. Lihat hasilnya.',
     badge: 'Portofolio',
-    h1: 'Portofolio website klien',
-    lead: 'Website yang sudah kami bangun untuk bisnis di Bekasi dan sekitarnya.',
+    h1: 'Portofolio dan contoh website',
+    lead: 'Website klien yang sudah tayang, lalu contoh website buatan Rafizaweb yang bukan milik klien.',
     all: 'Semua',
     filterLabel: 'Filter industri',
     intro:
-      'Portofolio ini memuat website yang sudah tayang untuk lembaga pendidikan, perusahaan jasa, produsen, dan kontraktor. Setiap kartu memuat gambaran isi website dan tautan ke studi kasusnya, sehingga Anda bisa melihat jenis website yang cocok untuk bisnis Anda.',
+      'Bagian pertama memuat website klien yang sudah tayang untuk lembaga pendidikan, perusahaan jasa, produsen, dan kontraktor. Bagian berikutnya memuat contoh website yang kami buat sendiri, ditandai "Contoh website". Setiap kartu memuat gambaran isi website dan tautan ke halaman detailnya, sehingga Anda bisa melihat jenis website yang cocok untuk bisnis Anda.',
     caseTitleTpl: (name: string) => `${name}: Studi Kasus Website | Rafizaweb`,
+    sample: 'Contoh website',
+    status: 'Status',
+    sampleNote: 'Website ini dibuat Rafizaweb sebagai contoh. Nama dan isinya bukan milik klien.',
+    sampleTitleTpl: (name: string) => `${name}: Contoh Website | Rafizaweb`,
+    sampleDescTpl: (name: string, industry: string) =>
+      `Contoh website ${industry.toLowerCase()} ${name} buatan Rafizaweb, jasa pembuatan website di Bekasi. Nama dan isinya bukan milik klien. Lihat tampilannya.`,
     caseDescTpl: (name: string, industry: string, location = '') =>
       location
         ? `Studi kasus website ${name} (${industry.toLowerCase()}) di ${location} yang dibangun Rafizaweb, jasa website di Bekasi. Lihat tampilan dan situsnya.`
@@ -178,7 +184,7 @@ const id = {
     founderJob: 'Founder Rafizaweb & Front-End Developer',
     projectsTitle: 'Website klien yang sudah tayang',
     projectsLead:
-      'Beberapa website yang sudah kami bangun untuk lembaga pendidikan, perusahaan, produsen, dan kontraktor. Buka studi kasusnya untuk melihat isi dan tampilannya.',
+      'Beberapa website klien yang sudah kami bangun untuk lembaga pendidikan, perusahaan, produsen, dan kontraktor. Buka studi kasusnya untuk melihat isi dan tampilannya.',
     founderBio:
       'Muhammad Arrafi Septiawan adalah founder Rafizaweb dan front-end developer di Bekasi. Ia membangun website dengan HTML, CSS, JavaScript, PHP, React, Next.js, Laravel, dan WordPress, serta pernah mengajar pengembangan web untuk siswa SMK jurusan RPL.',
     founderLinks: 'Profil founder',
@@ -351,17 +357,23 @@ const en: Pages = {
     otherServices: 'Other services',
   },
   portfolio: {
-    title: 'Rafizaweb Client Website Portfolio in Bekasi | Rafizaweb',
+    title: 'Portfolio and Sample Websites by Rafizaweb in Bekasi | Rafizaweb',
     description:
-      "Websites Rafizaweb built for schools, companies, manufacturers, and stores in and around Bekasi. See example results and visit our clients' live websites.",
+      'Client websites and sample websites built by Rafizaweb for schools, companies, stores, and travel agencies in and around Bekasi. See the results.',
     badge: 'Portfolio',
-    h1: 'Client website portfolio',
-    lead: 'Websites we have built for businesses in and around Bekasi.',
+    h1: 'Portfolio and sample websites',
+    lead: 'Live client websites first, then sample websites Rafizaweb built that do not belong to any client.',
     all: 'All',
     filterLabel: 'Filter by industry',
     intro:
-      'This portfolio features live websites for educational institutions, service companies, manufacturers, and contractors. Each card gives an overview of what the website includes and links to its case study, so you can see which kind of website suits your business.',
+      'The first part shows live client websites for educational institutions, service companies, manufacturers, and contractors. The next part shows sample websites we built ourselves, marked "Sample website". Each card gives an overview of what the website includes and links to its page, so you can see which kind of website suits your business.',
     caseTitleTpl: (name: string) => `${name}: Website Case Study | Rafizaweb`,
+    sample: 'Sample website',
+    status: 'Status',
+    sampleNote: 'Rafizaweb built this website as a sample. The name and content do not belong to a client.',
+    sampleTitleTpl: (name: string) => `${name}: Sample Website | Rafizaweb`,
+    sampleDescTpl: (name: string, industry: string) =>
+      `Sample ${industry.toLowerCase()} website ${name} by Rafizaweb, a website design service in Bekasi. Its name and content belong to no client. See how it looks.`,
     caseDescTpl: (name: string, industry: string, location = '') => {
       const base = `Case study of the ${name} website (${industry.toLowerCase()})${location ? ` in ${location}` : ''} built by Rafizaweb, a website design service in Bekasi.`;
       const tail = [' See the design and visit the live site.', ' See the design and live site.'].find(
@@ -462,7 +474,7 @@ const en: Pages = {
     founderJob: 'Founder of Rafizaweb & Front-End Developer',
     projectsTitle: 'Client websites that are live',
     projectsLead:
-      'A selection of websites we built for educational institutions, companies, manufacturers, and contractors. Open each case study to see what it includes and how it looks.',
+      'A selection of client websites we built for educational institutions, companies, manufacturers, and contractors. Open each case study to see what it includes and how it looks.',
     founderBio:
       'Muhammad Arrafi Septiawan is the founder of Rafizaweb and a front-end developer in Bekasi. He builds websites with HTML, CSS, JavaScript, PHP, React, Next.js, Laravel, and WordPress, and has taught web development to vocational high school students.',
     founderLinks: 'Founder profiles',
@@ -631,17 +643,23 @@ const ar: Pages = {
     otherServices: 'خدمات أخرى',
   },
   portfolio: {
-    title: 'أعمال رافيزا ويب: مواقع عملائنا في بيكاسي | رافيزا ويب',
+    title: 'أعمال رافيزا ويب ومواقع تجريبية في بيكاسي | رافيزا ويب',
     description:
-      'مواقع بنتها رافيزا ويب لمدارس وشركات ومصنّعين ومتاجر في بيكاسي وما حولها. شاهد أمثلة النتائج وزر مواقع عملائنا.',
+      'مواقع العملاء ومواقع تجريبية بنتها رافيزا ويب لمدارس وشركات ومتاجر ووكالات سفر في بيكاسي وما حولها. شاهد النتائج وزر المواقع الفعلية.',
     badge: 'أعمالنا',
-    h1: 'أعمال مواقع العملاء',
-    lead: 'مواقع بنيناها لأعمال في بيكاسي وما حولها.',
+    h1: 'الأعمال والمواقع التجريبية',
+    lead: 'مواقع العملاء المنشورة أولًا، ثم مواقع تجريبية بنتها رافيزا ويب ولا تخص أي عميل.',
     all: 'الكل',
     filterLabel: 'تصفية حسب المجال',
     intro:
-      'تضم هذه الأعمال مواقع منشورة لمؤسسات تعليمية وشركات خدمية ومنتجين ومقاولين. تعرض كل بطاقة نظرة على محتوى الموقع ورابطًا لدراسة حالته، لتعرف نوع الموقع المناسب لنشاطك.',
+      'يضم القسم الأول مواقع عملاء منشورة لمؤسسات تعليمية وشركات خدمية ومنتجين ومقاولين. ويضم القسم التالي مواقع تجريبية بنيناها بأنفسنا وتحمل علامة «موقع تجريبي». تعرض كل بطاقة نظرة على محتوى الموقع ورابطًا لصفحته، لتعرف نوع الموقع المناسب لنشاطك.',
     caseTitleTpl: (name: string) => `${name} | دراسة حالة | رافيزا ويب`,
+    sample: 'موقع تجريبي',
+    status: 'الحالة',
+    sampleNote: 'أنشأت رافيزا ويب هذا الموقع كنموذج تجريبي. الاسم والمحتوى لا يخصّان أي عميل.',
+    sampleTitleTpl: (name: string) => `${name} | موقع تجريبي | رافيزا ويب`,
+    sampleDescTpl: (name: string, industry: string) =>
+      `موقع تجريبي (${industry}) باسم ${name} من تصميم رافيزا ويب، خدمة تصميم مواقع في بيكاسي. الاسم والمحتوى لا يخصّان أي عميل. اطّلع على مظهره.`,
     caseDescTpl: (name: string, industry: string, _location = '') =>
       `دراسة حالة لموقع ${name} (${industry}) الذي بنته رافيزا ويب، خدمة تصميم مواقع في بيكاسي. اطّلع على تصميم الموقع وزر الموقع الفعلي.`,
     client: 'العميل',
@@ -737,7 +755,7 @@ const ar: Pages = {
     founderJob: 'مؤسس رافيزا ويب ومطوّر واجهات أمامية',
     projectsTitle: 'مواقع العملاء المنشورة',
     projectsLead:
-      'مجموعة من المواقع التي بنيناها لمؤسسات تعليمية وشركات ومنتجين ومقاولين. افتح دراسة الحالة لترى محتوى الموقع ومظهره.',
+      'مجموعة من مواقع العملاء التي بنيناها لمؤسسات تعليمية وشركات ومنتجين ومقاولين. افتح دراسة الحالة لترى محتوى الموقع ومظهره.',
     founderBio:
       'محمد عرفي سبتياوان هو مؤسس رافيزا ويب ومطوّر واجهات أمامية في بيكاسي. يبني المواقع باستخدام HTML وCSS وJavaScript وPHP وReact وNext.js وLaravel وWordPress، وسبق له تدريس تطوير الويب لطلاب المدارس المهنية.',
     founderLinks: 'ملفات المؤسس',

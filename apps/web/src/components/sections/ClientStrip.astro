@@ -7,7 +7,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useT(locale);
-const names = (await getPortfolio()).filter((p) => p.data.showInMarquee).map((p) => p.data.name);
+const names = (await getPortfolio()).filter((p) => p.data.showInMarquee && p.data.status === 'klien').map((p) => p.data.name);
 ---
 
 <section aria-label={t.clients.aria} class="border-y border-border bg-white">

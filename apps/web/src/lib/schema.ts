@@ -318,7 +318,7 @@ export function creativeWorkNode(p: {
     creator: { '@id': BUSINESS_ID },
     ...(p.image ? { image: abs(p.image), thumbnailUrl: abs(p.image) } : {}),
     ...(p.inLanguage ? { inLanguage: p.inLanguage } : {}),
-    // Karya = website klien yang sudah live (bukan identitas yang sama, jadi bukan sameAs).
+    // Website yang dibuat Rafizaweb (klien atau contoh; bukan identitas yang sama, jadi bukan sameAs).
     ...(p.liveUrl
       ? { about: { '@type': 'WebSite', url: p.liveUrl, ...(p.siteName ? { name: p.siteName } : {}) } }
       : {}),

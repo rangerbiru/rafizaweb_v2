@@ -58,6 +58,11 @@ const initialOf = (name: string) => name.replace(/^(PT|CV)\s+/, '').charAt(0);
                     <span class="rounded-pill bg-brand-50 px-[10px] py-[4px] text-[13px] font-bold text-brand">
                       {t.portfolio.industries[d.industry]}
                     </span>
+                    {d.status === 'contoh' && (
+                      <span class="rounded-pill bg-amber px-[10px] py-[4px] text-[13px] font-bold text-navy">
+                        {t.portfolio.sample}
+                      </span>
+                    )}
                   </div>
                   <h3 id={`proj-title-${p.id}`} class="rz-h3">
                     {d.name}

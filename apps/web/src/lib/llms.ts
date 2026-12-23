@@ -88,7 +88,7 @@ export async function llmsTxt(full = false): Promise<string> {
     `- [Layanan](${abs('/layanan/')}): daftar semua layanan pembuatan website.`,
     `- [Harga](${abs('/harga/')}): paket dan tabel perbandingan fitur.`,
     ...[store, ...niches].map((n) => `- [${n.name}](${abs(n.route)}): ${n.serviceDesc}`),
-    `- [Portofolio](${abs('/portofolio/')}): website klien yang sudah dibangun.`,
+    `- [Portofolio](${abs('/portofolio/')}): website klien yang sudah tayang, dan contoh website buatan Rafizaweb (bukan klien).`,
     `- [Blog](${abs('/blog/')}): panduan website untuk pemilik bisnis.`,
     `- [Tentang](${abs('/tentang/')}): profil Rafizaweb dan area layanan.`,
     `- [Kontak](${abs('/kontak/')}): WhatsApp, email, dan form kontak.`,

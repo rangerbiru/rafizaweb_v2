@@ -196,6 +196,15 @@ export default config({
       schema: {
         name: fields.slug({ name: { label: 'Nama klien' } }),
         industry,
+        status: fields.select({
+          label: 'Status',
+          description: 'Klien = pesanan klien nyata. Contoh website = dibuat Rafizaweb sendiri, tampil berlabel dan tidak dihitung klien.',
+          options: [
+            { label: 'Klien', value: 'klien' },
+            { label: 'Contoh website', value: 'contoh' },
+          ],
+          defaultValue: 'klien',
+        }),
         domain: fields.text({ label: 'Domain', description: 'Contoh: almumtazacademy.com' }),
         url: fields.text({ label: 'URL website live' }),
         year: fields.text({ label: 'Tahun' }),

@@ -70,7 +70,7 @@ const en: Dict = {
     proof1: (rating: string, count: number) =>
       `Rated ${rating.replace(',', '.')} from ${count} Google reviews`,
     proof2: (n: string) => `${n} client websites live`,
-    mockAlt: 'SD Lentera Sawo school website shown on a laptop and a phone',
+    mockAlt: 'Sample school website SD Lentera Sawo shown on a laptop and a phone',
     mockNav: ['Home', 'Services', 'Portfolio'],
     mockTitle: 'Build your business in the digital era.',
     mockCta: 'See services',
@@ -94,10 +94,12 @@ const en: Dict = {
   },
   portfolio: {
     title: 'Portfolio',
-    lead: 'Websites we have built for businesses in Bekasi, Solo, and nearby.',
+    lead: 'Client websites in Bekasi, Solo, and nearby, plus sample websites we built.',
     all: 'See the full portfolio',
     visit: 'Visit website',
     caseStudy: 'Read the case study',
+    sample: 'Sample website',
+    viewSample: 'View the sample website',
     challenge: 'Challenge',
     result: 'Result',
     shot: (domain: string) => (domain ? `Website preview ${domain}` : 'Website preview'),

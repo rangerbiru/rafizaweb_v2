@@ -12,6 +12,7 @@ import Faq from '../components/sections/Faq.astro';
 import NichePackages from '../components/sections/NichePackages.astro';
 import Icon from '../components/ui/Icon.astro';
 import { formatPrice, path, useT } from '../i18n';
+import { usePages } from '../i18n/pages';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getFaq, getNiche, type NicheKey } from '../lib/data';
 import { breadcrumbNode, faqNode, graph, nicheServiceNode, webPageNode } from '../lib/schema';
@@ -149,6 +150,11 @@ const btnLine =
           <h2 id="nz-example" class="rz-h2">
             {n.exampleTitle}
           </h2>
+          {ex.status === 'contoh' && (
+            <p class="m-0 rounded-card border border-amber bg-white px-[14px] py-[10px] text-[15px] font-semibold text-navy">
+              {usePages('id').portfolio.sampleNote}
+            </p>
+          )}
           <p class="m-0 text-text-2">{n.exampleText}</p>
           <h3 class="rz-h3">{ex.name}</h3>
           <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-[15.5px]">

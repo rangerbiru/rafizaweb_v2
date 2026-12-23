@@ -9,7 +9,7 @@ import ProjectCard from '../components/ui/ProjectCard.astro';
 import { formatPrice, path, useT, type Locale } from '../i18n';
 import { usePages } from '../i18n/pages';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getFaq, getPlans, getPortfolioProjects, getServices, type Service } from '../lib/data';
+import { getClientProjects, getFaq, getPlans, getServices, type Service } from '../lib/data';
 import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '../lib/schema';
 import { waHref, waTrack } from '../lib/wa';
 
@@ -23,7 +23,7 @@ const p = usePages(locale).service;
 const url = path(`service:${s.key}`, locale);
 const plan = getPlans(locale).find((x) => x.key === s.plan);
 const priceText = s.price;
-const portfolio = await getPortfolioProjects();
+const portfolio = (await getClientProjects()).filter((x) => x.data.screenshotDesktop);
 const examples = (
   s.key === 'cp'
     ? portfolio.filter((x) => x.data.industry === 'perusahaan')

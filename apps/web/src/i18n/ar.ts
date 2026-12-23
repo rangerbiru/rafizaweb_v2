@@ -65,7 +65,7 @@ const ar: Dict = {
     proof1: (rating: string, count: number) =>
       `تقييم ${rating.replace(',', '.')} من ${count} مراجعات على جوجل`,
     proof2: (n: string) => `أكثر من ${n.replace('+', '')} مواقع عملاء منشورة`,
-    mockAlt: 'موقع مدرسة SD Lentera Sawo معروضًا على حاسوب محمول وهاتف',
+    mockAlt: 'موقع تجريبي لمدرسة SD Lentera Sawo معروضًا على حاسوب محمول وهاتف',
     mockNav: ['Home', 'Services', 'Portfolio'],
     mockTitle: 'Build your business in the digital era.',
     mockCta: 'See services',
@@ -89,10 +89,12 @@ const ar: Dict = {
   },
   portfolio: {
     title: 'أعمالنا',
-    lead: 'مواقع بنيناها لأعمال في بيكاسي وسولو وما حولهما.',
+    lead: 'مواقع عملاء في بيكاسي وسولو وما حولهما، ومواقع تجريبية بنيناها.',
     all: 'عرض جميع الأعمال',
     visit: 'زيارة الموقع',
     caseStudy: 'اقرأ دراسة الحالة',
+    sample: 'موقع تجريبي',
+    viewSample: 'عرض الموقع التجريبي',
     challenge: 'التحدي',
     result: 'النتيجة',
     shot: (domain: string) => (domain ? `معاينة الموقع ${domain}` : 'معاينة الموقع'),

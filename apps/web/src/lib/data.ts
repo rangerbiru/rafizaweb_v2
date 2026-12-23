@@ -6,8 +6,24 @@ export * from './site';
 
 export async function getPortfolio() {
   const items = await getCollection('portfolio', (p) => ALLOW_DUMMY || !p.data.isDummy);
-  /** Urutan: `order` naik; proyek baru default 1, jadi tampil paling depan. Urutan sama: terbaru dulu. */
-  return items.sort((a, b) => a.data.order - b.data.order || b.data.addedAt.localeCompare(a.data.addedAt));
+  /** Urutan: proyek klien lebih dulu, lalu website contoh; di dalamnya `order` naik, lalu terbaru dulu. */
+  const rank = (s: string) => (s === 'contoh' ? 1 : 0);
+  return items.sort(
+    (a, b) =>
+      rank(a.data.status) - rank(b.data.status) ||
+      a.data.order - b.data.order ||
+      b.data.addedAt.localeCompare(a.data.addedAt),
+  );
+}
+
+/** Proyek klien nyata saja (tanpa website contoh). */
+export async function getClientProjects() {
+  return (await getPortfolio()).filter((p) => p.data.status === 'klien');
+}
+
+/** Jumlah website klien yang tampil di portofolio (ber-screenshot), dihitung dari data. */
+export async function getClientCount() {
+  return (await getClientProjects()).filter((p) => p.data.screenshotDesktop).length;
 }
 
 /** Proyek yang punya tampilan (screenshot) untuk galeri & halaman studi kasus. Klien tanpa screenshot tetap muncul di daftar nama klien. */
