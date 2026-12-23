@@ -58,8 +58,8 @@ export default config({
     brand: { name: 'Rafizaweb' },
     navigation: {
       Blog: ['articles', 'categories', 'authors'],
-      'Konten Home': ['portfolio', 'testimonials', 'faq', 'storeProducts'],
-      'Data situs': ['settings', 'services', 'plans', 'process'],
+      'Konten Home': ['portfolio', 'faq', 'storeProducts'],
+      'Data situs': ['settings', 'googleReviews', 'services', 'plans', 'process'],
     },
   },
   collections: {
@@ -267,37 +267,7 @@ export default config({
           multiline: true,
           description: 'Hanya data nyata. Jangan isi angka karangan.',
         }),
-        testimonial: fields.text({ label: 'Testimoni terkait (slug)' }),
         isDummy: fields.checkbox({ label: 'Data dummy', defaultValue: false }),
-      },
-    }),
-    testimonials: collection({
-      label: 'Testimoni',
-      slugField: 'name',
-      path: 'src/content/testimonials/*',
-      format: { data: 'json' },
-      schema: {
-        name: fields.slug({ name: { label: 'Nama' } }),
-        industry,
-        quote: fields.text({ label: 'Kutipan (persis, jangan diubah)', multiline: true }),
-        quoteEn: fields.text({ label: 'Terjemahan EN', multiline: true }),
-        quoteAr: fields.text({ label: 'Terjemahan AR [REVIEW AR]', multiline: true }),
-        rating: fields.integer({ label: 'Rating', defaultValue: 5, validation: { min: 1, max: 5 } }),
-        source: fields.select({
-          label: 'Sumber',
-          options: [
-            { label: 'Google', value: 'google' },
-            { label: 'WhatsApp', value: 'whatsapp' },
-            { label: 'Lainnya', value: 'lainnya' },
-          ],
-          defaultValue: 'google',
-        }),
-        sourceUrl: fields.text({ label: 'URL sumber' }),
-        date: fields.text({ label: 'Tanggal ulasan' }),
-        initial: fields.text({ label: 'Inisial avatar', validation: { length: { max: 2 } } }),
-        tint,
-        order: fields.integer({ label: 'Urutan', defaultValue: 99 }),
-        isDummy: fields.checkbox({ label: 'DUMMY (tidak boleh tayang di production)', defaultValue: false }),
       },
     }),
     faq: collection({
@@ -381,14 +351,6 @@ export default config({
         gbpUrl: fields.text({ label: 'URL Google Business Profile' }),
         gbpUrlIsPlaceholder: fields.checkbox({ label: 'URL GBP masih sementara', defaultValue: true }),
         foundingDate: fields.text({ label: 'Tanggal berdiri (YYYY-MM)' }),
-        rating: fields.text({ label: 'Rating Google (mis. 5,0)' }),
-        reviewCount: fields.integer({ label: 'Jumlah ulasan Google' }),
-        ratingIsDummy: fields.checkbox({ label: 'Rating masih DUMMY', defaultValue: true }),
-        reviewsEnabled: fields.checkbox({
-          label: 'Tampilkan rating dan ulasan klien di situs',
-          description: 'Matikan sampai rating dan ulasan Google asli tersedia.',
-          defaultValue: false,
-        }),
         replyPromise: fields.text({ label: 'Janji waktu balas (ID)' }),
         replyPromiseVerified: fields.checkbox({
           label: 'Janji waktu balas dikonfirmasi',
@@ -423,6 +385,34 @@ export default config({
           { label: 'Founder' },
         ),
         revisionCount: fields.text({ label: 'Jumlah revisi desain' }),
+      },
+    }),
+    googleReviews: singleton({
+      label: 'Ulasan Google',
+      path: 'src/content/google-reviews',
+      format: { data: 'json' },
+      schema: {
+        url: fields.text({
+          label: 'Tautan semua ulasan di Google',
+          description: 'Tujuan tombol "Lihat semua ulasan di Google".',
+        }),
+        items: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Nama di Google' }),
+            initials: fields.text({ label: 'Inisial (maks. 2 huruf)', validation: { length: { max: 2 } } }),
+            rating: fields.integer({ label: 'Bintang', defaultValue: 5, validation: { min: 1, max: 5 } }),
+            date: fields.text({ label: 'Bulan ulasan (YYYY-MM)' }),
+            text: fields.object(
+              {
+                id: fields.text({ label: 'Isi ulasan (ID), salin apa adanya', multiline: true }),
+                en: fields.text({ label: 'Terjemahan EN', multiline: true }),
+                ar: fields.text({ label: 'Terjemahan AR (perlu dicek penutur asli)', multiline: true }),
+              },
+              { label: 'Isi ulasan' },
+            ),
+          }),
+          { label: 'Ulasan', itemLabel: (p) => p.fields.name.value },
+        ),
       },
     }),
     services: singleton({

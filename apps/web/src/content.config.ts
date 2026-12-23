@@ -93,26 +93,6 @@ const portfolio = defineCollection({
     challenge: z.string().default(''),
     solution: z.string().default(''),
     result: z.string().default(''),
-    testimonial: z.string().default(''),
-    isDummy: z.boolean().default(false),
-  }),
-});
-
-const testimonials = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/testimonials' }),
-  schema: z.object({
-    name: z.string(),
-    industry,
-    quote: z.string(),
-    quoteEn: z.string().default(''),
-    quoteAr: z.string().default(''),
-    rating: z.number().min(1).max(5),
-    source: z.enum(['google', 'whatsapp', 'lainnya']),
-    sourceUrl: z.string().default(''),
-    date: z.string().default(''),
-    initial: z.string().max(2),
-    tint: tint.default('brand'),
-    order: z.number().default(99),
     isDummy: z.boolean().default(false),
   }),
 });
@@ -139,4 +119,4 @@ const storeProducts = defineCollection({
   }),
 });
 
-export const collections = { articles, categories, authors, portfolio, testimonials, faq, storeProducts };
+export const collections = { articles, categories, authors, portfolio, faq, storeProducts };

@@ -1,14 +1,12 @@
 ---
-import { getEntry } from 'astro:content';
 import PageHero from '../components/layout/PageHero.astro';
 import BrowserFrame from '../components/ui/BrowserFrame.astro';
 import Icon from '../components/ui/Icon.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
-import ReviewCard from '../components/ui/ReviewCard.astro';
 import { path, useT, type Locale } from '../i18n';
 import { usePages } from '../i18n/pages';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ALLOW_DUMMY, isPlaceholder, settings } from '../lib/data';
+import { ALLOW_DUMMY, isPlaceholder } from '../lib/data';
 import { portfolioImage } from '../lib/images';
 import { breadcrumbNode, creativeWorkNode, graph, webPageNode } from '../lib/schema';
 import { waHref, waTrack } from '../lib/wa';
@@ -26,8 +24,6 @@ const d = project.data;
 const url = path(`project:${project.id}`, locale);
 const industry = t.portfolio.industries[d.industry] ?? '';
 const show = (v: string) => !!v && (!isPlaceholder(v) || ALLOW_DUMMY);
-const testi = d.testimonial ? await getEntry('testimonials', d.testimonial) : undefined;
-const showTesti = settings.reviewsEnabled && testi && (ALLOW_DUMMY || !testi.data.isDummy);
 const isSample = d.status === 'contoh';
 const facts = [
   isSample ? { k: p.status, v: p.sample } : { k: p.client, v: d.name },
@@ -160,24 +156,6 @@ const jsonLd = graph(locale, [
             </div>
           ))}
       </div>
-      {showTesti && testi && (
-        <div class="flex flex-col gap-[16px]">
-          <h2 class="rz-h3">{p.testimonial}</h2>
-          <div class="max-w-[640px]">
-            <ReviewCard
-              name={testi.data.name}
-              industry={t.portfolio.industries[testi.data.industry] ?? ''}
-              quote={testi.data.quote}
-              rating={testi.data.rating}
-              initial={testi.data.initial}
-              tint={testi.data.tint}
-              locale={locale}
-              isDummy={testi.data.isDummy}
-              source={testi.data.source}
-            />
-          </div>
-        </div>
-      )}
       <div>
         <a
           href={waHref(t.wa.general)}

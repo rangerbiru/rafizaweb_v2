@@ -4,7 +4,7 @@ import HeroBackdrop from '../ui/HeroBackdrop.astro';
 import DeviceMock from '../ui/DeviceMock.astro';
 import Icon from '../ui/Icon.astro';
 import { useT, type Locale } from '../../i18n';
-import { ALLOW_DUMMY, getClientCount, settings } from '../../lib/data';
+import { getClientCount } from '../../lib/data';
 import { waHref, waTrack } from '../../lib/wa';
 
 interface Props {
@@ -15,7 +15,6 @@ const t = useT(locale);
 const words = t.hero.words;
 const first = words[0]!;
 const longest = words.reduce((a, b) => (b.length > a.length ? b : a), first);
-const showRating = settings.reviewsEnabled && (!settings.ratingIsDummy || ALLOW_DUMMY);
 /** Jumlah klien dihitung dari data portofolio berstatus klien (bukan angka manual). */
 const clientCount = await getClientCount();
 const showLive = clientCount > 0;
@@ -61,14 +60,8 @@ const showLive = clientCount > 0;
           {t.common.cta2}
         </a>
       </div>
-      {(showRating || showLive) && (
+      {showLive && (
         <ul class="m-0 flex list-none flex-wrap max-md:justify-center gap-x-[24px] gap-y-[8px] p-0 text-[14px] font-semibold text-text-2">
-          {showRating && (
-            <li class="flex items-center gap-[8px]" data-dummy={settings.ratingIsDummy ? '' : undefined}>
-              <Icon name="star" size={16} />
-              {t.hero.proof1(settings.rating, settings.reviewCount)}
-            </li>
-          )}
           {showLive && (
             <li class="flex items-center gap-[8px]">
               <Icon name="check" size={16} stroke={2.4} class="text-brand" />

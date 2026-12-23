@@ -1,6 +1,6 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/routes';
-import { ALLOW_DUMMY, settings } from './site';
+import { ALLOW_DUMMY } from './site';
 
 export * from './site';
 
@@ -29,12 +29,6 @@ export async function getClientCount() {
 /** Proyek yang punya tampilan (screenshot) untuk galeri & halaman studi kasus. Klien tanpa screenshot tetap muncul di daftar nama klien. */
 export async function getPortfolioProjects() {
   return (await getPortfolio()).filter((p) => p.data.screenshotDesktop);
-}
-
-export async function getTestimonials() {
-  if (!settings.reviewsEnabled) return [];
-  const items = await getCollection('testimonials', (t) => ALLOW_DUMMY || !t.data.isDummy);
-  return items.sort((a, b) => a.data.order - b.data.order);
 }
 
 export async function getFaq(scope: string, locale: Locale) {

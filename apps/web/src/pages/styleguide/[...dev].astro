@@ -10,7 +10,6 @@ import Chip from '../../components/ui/Chip.astro';
 import Icon from '../../components/ui/Icon.astro';
 import PricingCard from '../../components/ui/PricingCard.astro';
 import Stars from '../../components/ui/Stars.astro';
-import ReviewCard from '../../components/ui/ReviewCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPlans } from '../../lib/data';
 
@@ -132,18 +131,6 @@ const plan = getPlans('id')[1]!;
     <section class="flex flex-wrap gap-[24px]">
       <h2 class="rz-h2 w-full">Kartu</h2>
       <PricingCard plan={plan} locale="id" rec />
-      <div class="flex-[1_1_300px]">
-        <ReviewCard
-          name="Nama Klien"
-          industry="Industri"
-          quote="Contoh kutipan ulasan."
-          rating={5}
-          initial="N"
-          tint="brand"
-          locale="id"
-          source="google"
-        />
-      </div>
     </section>
   </div>
 </BaseLayout>

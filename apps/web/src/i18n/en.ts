@@ -67,8 +67,6 @@ const en: Dict = {
       'company',
     ],
     lead: 'Rafizaweb builds fast, mobile-friendly websites that show up on Google for small businesses and companies in Bekasi, Indonesia. From Rp300,000, including hosting and domain for the first year.',
-    proof1: (rating: string, count: number) =>
-      `Rated ${rating.replace(',', '.')} from ${count} Google reviews`,
     proof2: (n: string) => `${n} client websites live`,
     mockAlt: 'Sample school website SD Lentera Sawo shown on a laptop and a phone',
     mockNav: ['Home', 'Services', 'Portfolio'],
@@ -140,11 +138,10 @@ const en: Dict = {
     upgrade: 'You can upgrade anytime, just pay the difference.',
   },
   reviews: {
-    title: 'What clients say',
-    lead: 'Reviews from Rafizaweb clients on Google Business Profile.',
-    fromN: (n: number) => `from ${n} Google reviews`,
-    seeGoogle: 'See on Google',
+    title: 'What clients say on Google',
     source: 'Google review',
+    translated: 'Translated from Indonesian',
+    seeAll: 'See all reviews on Google',
   },
   eco: {
     title: 'Rafizaweb ecosystem',

@@ -5,9 +5,13 @@ import nicheJson from '../content/niche-plans.json';
 import processJson from '../content/process.json';
 import servicesJson from '../content/services.json';
 import settingsJson from '../content/settings.json';
+import googleReviewsJson from '../content/google-reviews.json';
 
 /** true bila data dummy/placeholder boleh tayang (dev, atau preview dengan ALLOW_DUMMY=true). */
 export const ALLOW_DUMMY = import.meta.env.DEV || process.env.ALLOW_DUMMY === 'true';
+
+/** Ulasan Google asli, disalin apa adanya. Tambah ulasan baru di content/google-reviews.json. */
+export const googleReviews = googleReviewsJson;
 
 export type Settings = typeof settingsJson;
 export const settings: Settings = settingsJson;

@@ -86,7 +86,6 @@ const id = {
     desktop: 'Desktop',
     mobile: 'Mobile',
     live: 'Kunjungi website',
-    testimonial: 'Kata klien',
     more: 'Proyek lainnya',
   },
   pricing: {
@@ -394,7 +393,6 @@ const en: Pages = {
     desktop: 'Desktop',
     mobile: 'Mobile',
     live: 'Visit website',
-    testimonial: 'What the client says',
     more: 'More projects',
   },
   pricing: {
@@ -675,7 +673,6 @@ const ar: Pages = {
     desktop: 'سطح المكتب',
     mobile: 'الجوال',
     live: 'زيارة الموقع',
-    testimonial: 'رأي العميل',
     more: 'مشاريع أخرى',
   },
   pricing: {

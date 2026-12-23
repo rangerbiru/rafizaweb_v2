@@ -67,7 +67,6 @@ const id = {
       'perusahaan',
     ],
     lead: 'Jasa pembuatan website di Bekasi untuk UMKM dan bisnis: cepat dibuka, rapi di HP, dan mudah ditemukan di Google. Mulai Rp300.000, sudah termasuk hosting dan domain tahun pertama.',
-    proof1: (rating: string, count: number) => `Rating ${rating} dari ${count} ulasan Google`,
     proof2: (n: string) => `${n} website klien sudah live`,
     mockAlt: 'Contoh website SD Lentera Sawo di laptop dan HP',
     mockNav: ['Beranda', 'Layanan', 'Portofolio'],
@@ -139,11 +138,10 @@ const id = {
     upgrade: 'Bisa naik paket kapan saja, cukup bayar selisihnya.',
   },
   reviews: {
-    title: 'Kata klien',
-    lead: 'Ulasan klien Rafizaweb di Google Business Profile.',
-    fromN: (n: number) => `dari ${n} ulasan di Google`,
-    seeGoogle: 'Lihat di Google',
+    title: 'Kata klien di Google',
     source: 'Ulasan Google',
+    translated: '',
+    seeAll: 'Lihat semua ulasan di Google',
   },
   eco: {
     title: 'Ekosistem Rafizaweb',
