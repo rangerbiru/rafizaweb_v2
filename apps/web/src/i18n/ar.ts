@@ -64,7 +64,7 @@ const ar: Dict = {
     lead: 'رافيزا ويب تصمم المواقع الإلكترونية للمشاريع الصغيرة والشركات في بيكاسي، إندونيسيا. تبدأ من 300,000 روبية شاملة الاستضافة والنطاق للسنة الأولى.',
     proof1: (rating: string, count: number) =>
       `تقييم ${rating.replace(',', '.')} من ${count} مراجعات على جوجل`,
-    proof2: (n: string) => `أكثر من ${n.replace('+', '')} مواقع عملاء منشورة`,
+    proof2: (n: string) => `${n} موقع عميل منشور`,
     mockAlt: 'موقع تجريبي لمدرسة SD Lentera Sawo معروضًا على حاسوب محمول وهاتف',
     mockNav: ['Home', 'Services', 'Portfolio'],
     mockTitle: 'Build your business in the digital era.',

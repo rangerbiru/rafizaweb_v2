@@ -4,7 +4,7 @@ import HeroBackdrop from '../ui/HeroBackdrop.astro';
 import DeviceMock from '../ui/DeviceMock.astro';
 import Icon from '../ui/Icon.astro';
 import { useT, type Locale } from '../../i18n';
-import { ALLOW_DUMMY, settings } from '../../lib/data';
+import { ALLOW_DUMMY, getClientCount, settings } from '../../lib/data';
 import { waHref, waTrack } from '../../lib/wa';
 
 interface Props {
@@ -16,7 +16,9 @@ const words = t.hero.words;
 const first = words[0]!;
 const longest = words.reduce((a, b) => (b.length > a.length ? b : a), first);
 const showRating = settings.reviewsEnabled && (!settings.ratingIsDummy || ALLOW_DUMMY);
-const showLive = settings.liveSitesVerified;
+/** Jumlah klien dihitung dari data portofolio berstatus klien (bukan angka manual). */
+const clientCount = await getClientCount();
+const showLive = clientCount > 0;
 ---
 
 <section id="top" class="rz-hero relative isolate overflow-hidden">
@@ -68,9 +70,9 @@ const showLive = settings.liveSitesVerified;
             </li>
           )}
           {showLive && (
-            <li class="flex items-center gap-[8px]" data-dummy={!settings.liveSitesVerified ? '' : undefined}>
+            <li class="flex items-center gap-[8px]">
               <Icon name="check" size={16} stroke={2.4} class="text-brand" />
-              {t.hero.proof2(settings.liveSites)}
+              {t.hero.proof2(String(clientCount))}
             </li>
           )}
         </ul>

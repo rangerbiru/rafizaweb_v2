@@ -389,11 +389,6 @@ export default config({
           description: 'Matikan sampai rating dan ulasan Google asli tersedia.',
           defaultValue: false,
         }),
-        liveSites: fields.text({ label: 'Jumlah website klien live (mis. 6+)' }),
-        liveSitesVerified: fields.checkbox({
-          label: 'Jumlah website live sudah diverifikasi',
-          defaultValue: false,
-        }),
         replyPromise: fields.text({ label: 'Janji waktu balas (ID)' }),
         replyPromiseVerified: fields.checkbox({
           label: 'Janji waktu balas dikonfirmasi',
