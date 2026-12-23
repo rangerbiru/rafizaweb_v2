@@ -1,0 +1,49 @@
+{
+  "name": "Bimbel Ar-Rahman",
+  "industry": "pendidikan",
+  "status": "klien",
+  "domain": "bimbelarrahman.web.id",
+  "url": "https://bimbelarrahman.web.id",
+  "year": "2026",
+  "package": "",
+  "location": "Tamansari, Kabupaten Bogor",
+  "addedAt": "2026-12-24",
+  "showInMarquee": true,
+  "order": 6,
+  "tint": "brand",
+  "screenshotDesktop": "/images/portfolio/bimbel-ar-rahman/desktop.webp",
+  "screenshotMobile": "/images/portfolio/bimbel-ar-rahman/mobile.webp",
+  "challenge": "",
+  "solution": "",
+  "result": "",
+  "testimonial": "",
+  "isDummy": false,
+  "summary": {
+    "id": "Website bimbel untuk anak usia 4,5 tahun sampai SMP. Orang tua bisa melihat program, jam belajar, dan lokasi, lalu mendaftar lewat WhatsApp.",
+    "en": "A tutoring center website for children aged 4.5 years to junior high school. Parents can see the programs, study hours, and location, then register through WhatsApp.",
+    "ar": "موقع لمركز دروس تقوية للأطفال من عمر 4.5 سنوات حتى المرحلة الإعدادية. يستطيع أولياء الأمور الاطلاع على البرامج وساعات الدراسة والموقع، ثم التسجيل عبر واتساب."
+  },
+  "highlights": {
+    "id": [
+      "Penjelasan tujuh program belajar",
+      "Formulir pendaftaran cepat yang terkirim ke WhatsApp",
+      "Galeri foto dan video kegiatan",
+      "Peta lokasi dan video petunjuk arah",
+      "Tanya jawab untuk orang tua"
+    ],
+    "en": [
+      "An explanation of seven learning programs",
+      "A quick registration form sent to WhatsApp",
+      "A photo and video gallery of activities",
+      "A location map and a video of directions",
+      "An FAQ for parents"
+    ],
+    "ar": [
+      "شرح لسبعة برامج تعليمية",
+      "نموذج تسجيل سريع يُرسل إلى واتساب",
+      "معرض صور وفيديو للأنشطة",
+      "خريطة الموقع وفيديو لتوضيح الاتجاهات",
+      "أسئلة وأجوبة لأولياء الأمور"
+    ]
+  }
+}

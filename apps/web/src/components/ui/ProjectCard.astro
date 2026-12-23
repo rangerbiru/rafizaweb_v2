@@ -6,7 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   project: CollectionEntry<'portfolio'>;
   locale?: Locale;
-  headingLevel?: 'h2' | 'h3';
+  headingLevel?: 'h2' | 'h3' | 'h4';
 }
 const { project, locale = 'id', headingLevel: H = 'h3' } = Astro.props;
 const t = useT(locale);

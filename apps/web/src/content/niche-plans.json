@@ -106,6 +106,9 @@
       "closeTitle": "Mulai dari konsultasi gratis",
       "closeText": "Ceritakan kebutuhan sekolah Anda. Kami bantu pilih paket yang sesuai, tanpa kewajiban.",
       "exampleProject": "sd-lentera-sawo",
+      "clientProject": "bimbel-ar-rahman",
+      "clientTitle": "Dari klien bimbel",
+      "clientText": "Website bimbel yang kami buat untuk klien: program belajar, jam belajar, lokasi, dan pendaftaran lewat WhatsApp.",
       "heroPoints": [
         "Informasi pendaftaran selalu ada di satu alamat",
         "Formulir online dengan data ke Google Sheet sekolah",
