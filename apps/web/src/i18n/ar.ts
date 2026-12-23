@@ -204,6 +204,7 @@ const ar: Dict = {
       toko: 'متجر إلكتروني',
       app: 'تطبيقات الويب',
       seo: 'تحسين البحث وGEO',
+      maintenance: 'صيانة الموقع',
     },
   },
   mobileBar: { label: 'تحدث عبر واتساب' },

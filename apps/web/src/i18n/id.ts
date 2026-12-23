@@ -212,6 +212,7 @@ const id = {
       toko: 'Toko Online',
       app: 'Aplikasi Web',
       seo: 'SEO dan GEO',
+      maintenance: 'Maintenance Website',
     } as Record<string, string>,
   },
   mobileBar: { label: 'Chat WhatsApp' },

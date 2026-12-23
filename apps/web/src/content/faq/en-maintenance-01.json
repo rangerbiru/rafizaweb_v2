@@ -1,0 +1,9 @@
+{
+  "question": "How is this different from the annual renewal?",
+  "answer": "The annual renewal covers the domain and hosting. Maintenance covers looking after the website every month, and it is optional.",
+  "scope": [
+    "layanan:maintenance"
+  ],
+  "order": 1,
+  "locale": "en"
+}

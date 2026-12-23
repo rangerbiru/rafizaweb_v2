@@ -200,7 +200,17 @@
           "Pekerjaan harian masih dicatat manual di kertas atau spreadsheet",
           "Aplikasi jadi tidak cocok dengan alur kerja bisnis Anda",
           "Tim butuh akses data yang sama dengan hak akses berbeda"
-        ]
+        ],
+        "intro": "Bisa berupa aplikasi Android, atau aplikasi web yang dibuka dari HP dan laptop. Kami bantu pilih yang paling sesuai dengan kebutuhan dan anggaran Anda.",
+        "casesTitle": "Contoh kebutuhan",
+        "cases": [
+          {
+            "title": "Stok dan kasir toko",
+            "text": "Catat barang masuk dan keluar, scan barcode lewat kamera HP, pemberitahuan stok menipis, dan nota penjualan."
+          }
+        ],
+        "examplesTitle": "Portofolio proyek website kami",
+        "examplesNote": "Contoh di bawah ini adalah proyek website. Kami belum menampilkan contoh aplikasi."
       },
       "en": {
         "name": "Web & Mobile Apps",
@@ -217,7 +227,17 @@
           "Daily work is still recorded manually on paper or spreadsheets",
           "Off-the-shelf apps do not fit your business workflow",
           "Your team needs access to the same data with different permissions"
-        ]
+        ],
+        "intro": "It can be an Android app, or a web app you open from a phone or laptop. We help you choose what fits your needs and budget best.",
+        "casesTitle": "Example needs",
+        "cases": [
+          {
+            "title": "Store stock and point of sale",
+            "text": "Record goods in and out, scan barcodes with the phone camera, low-stock alerts, and sales receipts."
+          }
+        ],
+        "examplesTitle": "Our website project portfolio",
+        "examplesNote": "The examples below are website projects. We do not show app examples yet."
       },
       "ar": {
         "name": "تطبيقات الويب والجوال",
@@ -234,7 +254,17 @@
           "لا يزال العمل اليومي يُسجَّل يدويًا على الورق أو الجداول",
           "التطبيقات الجاهزة لا تناسب سير عمل نشاطك",
           "يحتاج فريقك إلى الوصول إلى البيانات نفسها بصلاحيات مختلفة"
-        ]
+        ],
+        "intro": "يمكن أن يكون تطبيق أندرويد، أو تطبيق ويب يُفتح من الهاتف والحاسوب المحمول. نساعدك في اختيار الأنسب لاحتياجاتك وميزانيتك.",
+        "casesTitle": "أمثلة على الاحتياجات",
+        "cases": [
+          {
+            "title": "المخزون ونقطة البيع للمتجر",
+            "text": "تسجيل البضائع الواردة والصادرة، ومسح الباركود بكاميرا الهاتف، وتنبيهات انخفاض المخزون، وفواتير البيع."
+          }
+        ],
+        "examplesTitle": "أعمالنا في مشاريع المواقع",
+        "examplesNote": "الأمثلة أدناه مشاريع مواقع. لا نعرض أمثلة تطبيقات حاليًا."
       }
     },
     {
@@ -294,6 +324,59 @@
           "لا يُوصى بنشاطك عندما يسأل العملاء مساعدات الذكاء الاصطناعي",
           "ملفك التجاري على جوجل ومحتوى موقعك غير مُحسَّنين"
         ]
+      }
+    },
+    {
+      "key": "maintenance",
+      "slug": "maintenance-website",
+      "slugEn": "website-maintenance",
+      "soon": false,
+      "priceFrom": null,
+      "plan": "",
+      "id": {
+        "name": "Maintenance website bulanan",
+        "tagline": "Perawatan website setiap bulan",
+        "priceShort": "Lewat konsultasi",
+        "price": "Lewat konsultasi, tergantung kondisi website",
+        "desc": "Website Anda tetap terurus tanpa harus Anda kerjakan sendiri. Bisa untuk website buatan Rafizaweb maupun website yang sudah Anda miliki.",
+        "points": [
+          "Backup berkala",
+          "Update sistem dan plugin",
+          "Pengecekan keamanan",
+          "Perbaikan error",
+          "Perubahan konten ringan"
+        ],
+        "problems": []
+      },
+      "en": {
+        "name": "Monthly website maintenance",
+        "tagline": "Website care, every month",
+        "priceShort": "By consultation",
+        "price": "By consultation, depending on your website's condition",
+        "desc": "Your website stays looked after without you doing it yourself. Available for websites built by Rafizaweb and websites you already own.",
+        "points": [
+          "Regular backups",
+          "System and plugin updates",
+          "Security checks",
+          "Error fixes",
+          "Light content changes"
+        ],
+        "problems": []
+      },
+      "ar": {
+        "name": "صيانة الموقع الشهرية",
+        "tagline": "العناية بالموقع كل شهر",
+        "priceShort": "حسب الاستشارة",
+        "price": "عبر استشارة، حسب حالة الموقع",
+        "desc": "يبقى موقعك مُعتنًى به دون أن تتولى ذلك بنفسك. متاحة للمواقع التي بنتها رافيزا ويب وللمواقع التي تملكها بالفعل.",
+        "points": [
+          "نسخ احتياطي دوري",
+          "تحديث النظام والإضافات",
+          "فحص الأمان",
+          "إصلاح الأخطاء",
+          "تعديلات محتوى بسيطة"
+        ],
+        "problems": []
       }
     },
     {

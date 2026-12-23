@@ -211,6 +211,7 @@ const en: Dict = {
       toko: 'Online Store',
       app: 'Web Apps',
       seo: 'SEO and GEO',
+      maintenance: 'Website Maintenance',
     },
   },
   mobileBar: { label: 'Chat on WhatsApp' },

@@ -1,0 +1,9 @@
+{
+  "question": "Apa bedanya dengan garansi?",
+  "answer": "Garansi dan support berlaku selama masa yang tertulis di paket Anda. Maintenance untuk perawatan setelah masa itu selesai.",
+  "scope": [
+    "layanan:maintenance"
+  ],
+  "order": 2,
+  "locale": "id"
+}

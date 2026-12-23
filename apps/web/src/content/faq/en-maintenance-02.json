@@ -1,0 +1,9 @@
+{
+  "question": "How is this different from the warranty?",
+  "answer": "The warranty and support apply for the period written in your package. Maintenance is for upkeep after that period ends.",
+  "scope": [
+    "layanan:maintenance"
+  ],
+  "order": 2,
+  "locale": "en"
+}

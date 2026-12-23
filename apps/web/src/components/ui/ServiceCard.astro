@@ -9,12 +9,13 @@ interface Props {
   soonLabel?: string;
 }
 const { service: s, href, cta, soonLabel } = Astro.props;
-const icons: Record<string, 'layout' | 'building' | 'cart' | 'device' | 'trending' | 'academy'> = {
+const icons: Record<string, 'layout' | 'building' | 'cart' | 'device' | 'trending' | 'academy' | 'shield'> = {
   lp: 'layout',
   cp: 'building',
   toko: 'cart',
   app: 'device',
   seo: 'trending',
+  maintenance: 'shield',
   kelas: 'academy',
 };
 const icon = icons[s.key] ?? 'layout';

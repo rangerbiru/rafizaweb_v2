@@ -1,0 +1,9 @@
+{
+  "question": "Apakah ada biaya bulanan?",
+  "answer": "Aplikasi yang datanya tersimpan online membutuhkan server, jadi ada biaya server rutin di luar biaya pembuatan. Besarnya kami sampaikan sejak penawaran awal.",
+  "scope": [
+    "layanan:app"
+  ],
+  "order": 4,
+  "locale": "id"
+}

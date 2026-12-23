@@ -1,0 +1,9 @@
+{
+  "question": "Apa bedanya dengan perpanjangan tahunan?",
+  "answer": "Perpanjangan tahunan mencakup domain dan hosting. Maintenance mencakup perawatan website setiap bulan, dan sifatnya opsional.",
+  "scope": [
+    "layanan:maintenance"
+  ],
+  "order": 1,
+  "locale": "id"
+}

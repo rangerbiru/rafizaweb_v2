@@ -48,6 +48,7 @@ const descVariants = [
   `${s.name}: ${s.desc} ${priceText}.`.trim(),
   `${s.name}: ${s.desc}`.trim(),
   `${s.desc} ${priceText}.`.trim(),
+  `${s.desc} ${s.priceShort}.`.trim(),
   `${s.desc}`.trim(),
 ];
 let description =
@@ -107,6 +108,7 @@ const h2 = 'rz-h2';
         </h2>
         <p class="m-0 text-[16px] font-semibold text-navy">{s.tagline}.</p>
         <p class="m-0 text-[16px] text-text-2">{s.desc}</p>
+        {s.intro && <p class="m-0 text-[16px] text-text-2">{s.intro}</p>}
       </div>
       {s.problems.length > 0 && (
         <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-[14px] rounded-panel border border-border bg-white p-[clamp(20px,2.6vw,32px)] shadow-card">
@@ -138,6 +140,17 @@ const h2 = 'rz-h2';
             </li>
           ))}
         </ul>
+        {s.cases && s.cases.length > 0 && (
+          <div class="flex flex-col gap-[12px] rounded-card border border-border bg-white p-[20px]">
+            <h3 class="m-0 text-[15px] font-bold text-muted">{s.casesTitle}</h3>
+            {s.cases.map((c) => (
+              <div class="flex flex-col gap-[4px]">
+                <strong class="font-heading text-[17px] text-navy">{c.title}</strong>
+                <p class="m-0 text-[15.5px] text-text-2">{c.text}</p>
+              </div>
+            ))}
+          </div>
+        )}
         {plan && (
           <div class="flex flex-col gap-[10px] rounded-card border border-border bg-white p-[20px]">
             <h3 class="m-0 text-[15px] font-bold text-muted">{p.planIncludes(plan.name)}</h3>
@@ -163,12 +176,13 @@ const h2 = 'rz-h2';
       <div class="rz-container rz-section-pad flex flex-col gap-[clamp(24px,3vw,40px)]">
         <div class="flex flex-wrap items-end justify-between gap-[12px]">
           <h2 id="svc-examples" class={h2}>
-            {p.examples}
+            {s.examplesTitle ?? p.examples}
           </h2>
           <a href={path('portfolio', locale)} class="rz-link text-[15px]">
             {t.portfolio.all}
           </a>
         </div>
+        {s.examplesNote && <p class="m-0 -mt-[12px] text-[16px] text-text-2">{s.examplesNote}</p>}
         <div class="grid gap-[24px] md:grid-cols-3">
           {examples.map((x) => (
             <ProjectCard project={x} locale={locale} />

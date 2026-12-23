@@ -1,0 +1,9 @@
+{
+  "question": "Are there monthly fees?",
+  "answer": "An app that stores its data online needs a server, so there is a regular server fee on top of the build cost. We tell you the amount from the first quote.",
+  "scope": [
+    "layanan:app"
+  ],
+  "order": 4,
+  "locale": "en"
+}

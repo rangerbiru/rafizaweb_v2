@@ -21,6 +21,14 @@ type ServiceText = {
   desc: string;
   points: string[];
   problems: string[];
+  /** Kalimat pembuka tambahan di halaman detail (opsional). */
+  intro?: string;
+  /** Contoh kebutuhan (opsional). */
+  casesTitle?: string;
+  cases?: { title: string; text: string }[];
+  /** Judul dan catatan khusus untuk bagian contoh proyek (opsional). */
+  examplesTitle?: string;
+  examplesNote?: string;
 };
 export type ServiceRaw = (typeof servicesJson.items)[number] & L10n<ServiceText>;
 export type Service = Omit<ServiceRaw, 'id' | 'en' | 'ar'> & ServiceText;
