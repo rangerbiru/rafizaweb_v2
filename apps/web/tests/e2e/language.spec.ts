@@ -20,7 +20,7 @@ for (const lang of ['en', 'ar'] as const) {
 
 test('portofolio dan blog EN tersedia dengan bahasa Inggris', async ({ page }) => {
   await page.goto('/en/portfolio/');
-  await expect(page.locator('h1')).toHaveText('Client website portfolio');
+  await expect(page.locator('h1')).toHaveText('Portfolio and sample websites');
   await page.goto('/en/portfolio/almumtaz/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.goto('/en/blog/');

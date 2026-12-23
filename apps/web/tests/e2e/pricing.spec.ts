@@ -137,7 +137,11 @@ test.describe('Harga', () => {
       await expect(cards.filter({ hasText: name })).toHaveCount(1);
     }
     await expect(page.getByText('Karya Rafizaweb')).toHaveCount(0);
-    await expect(page.getByText(/contoh/i)).toHaveCount(0);
+    // Tiga website contoh berlabel jelas dan tampil setelah semua proyek klien.
+    const statuses = await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.status));
+    expect(statuses.filter((s) => s === 'contoh')).toHaveLength(3);
+    expect(statuses.lastIndexOf('klien')).toBeLessThan(statuses.indexOf('contoh'));
+    await expect(page.locator('[data-status="contoh"]').getByText('Contoh website')).toHaveCount(3);
   });
 
   test('halaman bidang: H1 tunggal, WhatsApp, catatan data, JSON-LD Service', async ({ page, request }) => {
@@ -168,7 +172,7 @@ test.describe('Harga', () => {
     }
   });
 
-  test('urutan portofolio di Home: Etnik Jaya persis sebelum Sahabat Prima, Nusa setelah Ecoplus', async ({
+  test('urutan portofolio di Home: klien dulu (Etnik Jaya persis sebelum Sahabat Prima), lalu website contoh', async ({
     page,
   }) => {
     await page.goto('/');
@@ -181,11 +185,13 @@ test.describe('Harga', () => {
       'blesscom',
       'ecoplus',
       'nusa-jaya-makmur',
+      'bimbel-ar-rahman',
+      'hanafi-kiki',
+      'etnikjaya',
+      'sahabat-prima',
       'sahla-safar',
       'sd-lentera-sawo',
       'tameng-k3',
-      'etnikjaya',
-      'sahabat-prima',
     ]);
   });
 
