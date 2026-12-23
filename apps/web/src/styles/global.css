@@ -492,3 +492,14 @@
     transition: none !important;
   }
 }
+
+/* Masuk halus untuk label/catatan yang muncul saat halaman dimuat (mis. label "Contoh website"). */
+.rz-a-in {
+  animation: rzPop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+.rz-card:hover .rz-sample-chip {
+  transform: translateY(-1px) scale(1.06);
+}
+.rz-sample-chip {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}

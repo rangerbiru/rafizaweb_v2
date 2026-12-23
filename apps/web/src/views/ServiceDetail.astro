@@ -141,7 +141,10 @@ const h2 = 'rz-h2';
           ))}
         </ul>
         {s.cases && s.cases.length > 0 && (
-          <div class="flex flex-col gap-[12px] rounded-card border border-border bg-white p-[20px]">
+          <div
+            class="flex flex-col gap-[12px] rounded-card border border-border bg-white p-[20px]"
+            data-reveal="rise"
+          >
             <h3 class="m-0 text-[15px] font-bold text-muted">{s.casesTitle}</h3>
             {s.cases.map((c) => (
               <div class="flex flex-col gap-[4px]">
