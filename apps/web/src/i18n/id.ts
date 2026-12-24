@@ -52,7 +52,7 @@ const id = {
   },
   hero: {
     badge: 'Solusi Digital Terpercaya dari Bekasi',
-    h1a: 'Website yang bikin',
+    h1a: 'Jasa pembuatan website Bekasi yang bikin',
     h1pre: '',
     h1post: ' Anda',
     h1c: 'mudah ditemukan.',

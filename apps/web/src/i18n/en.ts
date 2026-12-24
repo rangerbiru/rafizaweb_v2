@@ -52,7 +52,7 @@ const en: Dict = {
   },
   hero: {
     badge: 'Trusted digital solutions from Bekasi',
-    h1a: 'Websites that make',
+    h1a: 'Bekasi website design that makes',
     h1pre: 'your ',
     h1post: '',
     h1c: 'easy to find.',
