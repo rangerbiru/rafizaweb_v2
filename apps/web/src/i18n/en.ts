@@ -70,7 +70,7 @@ const en: Dict = {
     proof: {
       live: (n: number) => ({ v: `${n} websites`, l: 'live for our clients' }),
       time: 'to finish a landing page',
-      reply: { v: '1 working hour', l: 'WhatsApp reply time' },
+      scope: { v: 'Web & apps', l: 'we build both' },
     },
     mockAlt: 'Sample school website SD Lentera Sawo shown on a laptop and a phone',
     mockNav: ['Home', 'Services', 'Portfolio'],

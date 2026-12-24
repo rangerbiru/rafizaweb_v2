@@ -70,7 +70,7 @@ const id = {
     proof: {
       live: (n: number) => ({ v: `${n} website`, l: 'klien sudah live' }),
       time: 'landing page selesai',
-      reply: { v: '1 jam kerja', l: 'waktu balas WhatsApp' },
+      scope: { v: 'Web & aplikasi', l: 'bisa kami buatkan' },
     },
     mockAlt: 'Contoh website SD Lentera Sawo di laptop dan HP',
     mockNav: ['Beranda', 'Layanan', 'Portofolio'],

@@ -21,7 +21,7 @@ const landing = getPricedPlans(locale).find((p) => p.key === 'umkm')!;
 const proofs = [
   { icon: 'globe', ...t.hero.proof.live(clientCount) },
   { icon: 'clock', v: landing.time, l: t.hero.proof.time },
-  { icon: 'chat', ...t.hero.proof.reply },
+  { icon: 'device', ...t.hero.proof.scope },
 ] as const;
 ---
 
