@@ -9,27 +9,32 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# 1) Paksa HTTPS dan domain tanpa www (301).
+# 1) URL WordPress lama (PRD 9.6, sama dengan public/_redirects). Ditulis sebelum aturan HTTPS/www dan memakai
+#    alamat lengkap supaya URL lama sampai ke tujuan dengan satu kali redirect.
+RewriteRule ^about(/feed)?/?$ https://rafizaweb.com/tentang/ [L,R=301]
+RewriteRule ^contact(/feed)?/?$ https://rafizaweb.com/kontak/ [L,R=301]
+RewriteRule ^category/(bisnis|website)(/.*)?$ https://rafizaweb.com/blog/kategori/$1/ [L,R=301]
+RewriteRule ^category(/.*)?$ https://rafizaweb.com/blog/ [L,R=301]
+RewriteRule ^tag(/.*)?$ https://rafizaweb.com/blog/ [L,R=301]
+RewriteRule ^author(/.*)?$ https://rafizaweb.com/tentang/ [L,R=301]
+RewriteRule ^(blog/)?page/[0-9]+/?$ https://rafizaweb.com/blog/ [L,R=301]
+RewriteRule ^(comments/)?feed(/.*)?$ https://rafizaweb.com/rss.xml [L,R=301]
+RewriteRule ^blog/feed/?$ https://rafizaweb.com/rss.xml [L,R=301]
+# Feed dan versi AMP per artikel kembali ke artikelnya.
+RewriteRule ^([a-z0-9-]+)/(feed|amp)/?$ https://rafizaweb.com/$1/ [L,R=301]
+RewriteRule ^wp-admin(/.*)?$ https://rafizaweb.com/ [L,R=301]
+RewriteRule ^wp-login\.php$ https://rafizaweb.com/ [L,R=301]
+RewriteRule ^index\.php$ https://rafizaweb.com/ [L,R=301]
+RewriteRule ^(wp-sitemap[a-z0-9_-]*|sitemap_index|[a-z_]+-sitemap[0-9]*|sitemap)\.xml$ https://rafizaweb.com/sitemap-index.xml [L,R=301]
+
+# 2) Paksa HTTPS dan domain tanpa www (301).
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://rafizaweb.com%{REQUEST_URI} [L,R=301]
 
-# 2) URL WordPress lama (PRD 9.6, sama dengan public/_redirects).
-RewriteRule ^about/?$ /tentang/ [L,R=301]
-RewriteRule ^contact/?$ /kontak/ [L,R=301]
-RewriteRule ^category/tips/?$ /blog/ [L,R=301]
-RewriteRule ^category/([^/]+)/?$ /blog/kategori/$1/ [L,R=301]
-RewriteRule ^tag/ /blog/ [L,R=301]
-RewriteRule ^author/ /tentang/ [L,R=301]
-RewriteRule ^(feed|comments/feed)/?$ /rss.xml [L,R=301]
-RewriteRule ^wp-admin(/.*)?$ / [L,R=301]
-RewriteRule ^wp-login\.php$ / [L,R=301]
-RewriteRule ^(wp-sitemap|sitemap_index|post-sitemap|page-sitemap)\.xml$ /sitemap-index.xml [L,R=301]
 # Parameter WordPress lama (/?p=12, ?page_id=, ?s=, dst.) dialihkan ke URL tanpa parameter agar tidak menjadi duplikat beranda.
 RewriteCond %{QUERY_STRING} ^(p|page_id|cat|tag|s|attachment_id|author|m|preview|replytocom)=
 RewriteRule ^ %{REQUEST_URI}? [L,R=301]
-# /sitemap.xml dipakai banyak alat; arahkan ke indeks sitemap yang sebenarnya.
-RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L,R=301]
 # Gambar WordPress lama tidak dipindahkan: jawab 410 Gone.
 RewriteRule ^wp-content/ - [G]
 

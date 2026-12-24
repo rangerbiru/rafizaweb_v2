@@ -28,3 +28,13 @@ https://rafizaweb.com/wp-admin/,system,wp-admin,https://rafizaweb.com/,301
 https://rafizaweb.com/wp-login.php,system,wp-login,https://rafizaweb.com/,301
 https://rafizaweb.com/wp-sitemap.xml,system,sitemap,https://rafizaweb.com/sitemap-index.xml,301
 https://rafizaweb.com/sitemap_index.xml,system,sitemap,https://rafizaweb.com/sitemap-index.xml,301
+https://rafizaweb.com/category/website/page/2/,category,pola WordPress,https://rafizaweb.com/blog/kategori/website/,301
+https://rafizaweb.com/category/website/feed/,feed,pola WordPress,https://rafizaweb.com/blog/kategori/website/,301
+https://rafizaweb.com/category/uncategorized/,category,pola WordPress,https://rafizaweb.com/blog/,301
+https://rafizaweb.com/blog/page/2/,page,pola WordPress,https://rafizaweb.com/blog/,301
+https://rafizaweb.com/page/2/,page,pola WordPress,https://rafizaweb.com/blog/,301
+https://rafizaweb.com/feed/atom/,feed,pola WordPress,https://rafizaweb.com/rss.xml,301
+https://rafizaweb.com/10-fitur-website-travel-umroh-yang-wajib-ada/feed/,feed,pola WordPress,https://rafizaweb.com/10-fitur-website-travel-umroh-yang-wajib-ada/,301
+https://rafizaweb.com/category-sitemap.xml,system,pola WordPress,https://rafizaweb.com/sitemap-index.xml,301
+https://rafizaweb.com/wp-sitemap-posts-post-1.xml,system,pola WordPress,https://rafizaweb.com/sitemap-index.xml,301
+https://rafizaweb.com/sitemap.xml,system,pola WordPress,https://rafizaweb.com/sitemap-index.xml,301

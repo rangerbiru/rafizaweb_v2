@@ -6,13 +6,22 @@
 # Kategori WordPress tanpa artikel di situs baru diarahkan ke /blog/.
 /category/tips/ /blog/ 301
 /category/tips /blog/ 301
-/category/:cat/ /blog/kategori/:cat/ 301
-/category/:cat /blog/kategori/:cat/ 301
+/category/bisnis/* /blog/kategori/bisnis/ 301
+/category/bisnis /blog/kategori/bisnis/ 301
+/category/website/* /blog/kategori/website/ 301
+/category/website /blog/kategori/website/ 301
+/category/* /blog/ 301
 /tag/* /blog/ 301
+/blog/page/* /blog/ 301
+/page/* /blog/ 301
+/blog/feed/ /rss.xml 301
 /author/* /tentang/ 301
 /feed/ /rss.xml 301
 /feed /rss.xml 301
+/feed/* /rss.xml 301
 /comments/feed/ /rss.xml 301
+/:slug/feed/ /:slug/ 301
+/:slug/amp/ /:slug/ 301
 /wp-admin/* / 301
 /wp-admin / 301
 /wp-login.php / 301
@@ -20,5 +29,15 @@
 /sitemap_index.xml /sitemap-index.xml 301
 /post-sitemap.xml /sitemap-index.xml 301
 /page-sitemap.xml /sitemap-index.xml 301
+/category-sitemap.xml /sitemap-index.xml 301
+/post_tag-sitemap.xml /sitemap-index.xml 301
+/author-sitemap.xml /sitemap-index.xml 301
+/wp-sitemap-posts-post-1.xml /sitemap-index.xml 301
+/wp-sitemap-posts-page-1.xml /sitemap-index.xml 301
+/wp-sitemap-taxonomies-category-1.xml /sitemap-index.xml 301
+/wp-sitemap-taxonomies-post_tag-1.xml /sitemap-index.xml 301
+/wp-sitemap-users-1.xml /sitemap-index.xml 301
+/sitemap.xml /sitemap-index.xml 301
+/index.php / 301
 # Gambar lama (/wp-content/uploads/*) tidak dipindahkan; Cloudflare _redirects tidak mendukung 410,
 # jadi URL tersebut mengembalikan 404. Lihat ADR-001.
