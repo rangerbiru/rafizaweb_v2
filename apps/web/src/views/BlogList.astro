@@ -53,6 +53,7 @@ const jsonLd = graph(locale, [
   locale={locale}
   routeKey={activeCategory ? undefined : 'blog'}
   canonicalPath={url}
+  alternateSuffix={currentPage > 1 ? `${currentPage}/` : ''}
   jsonLd={jsonLd}
   bannerAbove="white"
   bannerTitle={usePages(locale).closing.blog}

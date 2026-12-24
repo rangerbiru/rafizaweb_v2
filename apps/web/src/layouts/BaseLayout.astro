@@ -19,6 +19,8 @@ interface Props {
   routeKey?: RouteKey;
   /** Path kanonis (dengan slash akhir). Default: path halaman saat ini. */
   canonicalPath?: string;
+  /** Halaman lanjutan (mis. '2/') agar hreflang menunjuk ke halaman yang sama di bahasa lain. */
+  alternateSuffix?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
@@ -39,6 +41,7 @@ const {
   locale = 'id',
   routeKey,
   canonicalPath,
+  alternateSuffix = '',
   ogImage,
   ogType = 'website',
   noindex = false,
@@ -65,7 +68,7 @@ const alternates =
   routeKey && !noindex
     ? LOCALES.filter((l) => hasLocale(routeKey, l)).map((l) => ({
         l,
-        href: new URL(path(routeKey, l), SITE).href,
+        href: new URL(`${path(routeKey, l)}${alternateSuffix}`, SITE).href,
       }))
     : [];
 const ogLocale: Record<Locale, string> = { id: 'id_ID', en: 'en_US', ar: 'ar_AR' };
