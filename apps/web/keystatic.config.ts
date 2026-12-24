@@ -350,7 +350,19 @@ export default config({
           },
           { label: 'Alamat' },
         ),
-        hours: fields.text({ label: 'Jam operasional', description: 'Contoh: Senin–Sabtu, 08.00–17.00 WIB' }),
+        hours: fields.object(
+          {
+            id: fields.text({ label: 'Teks Indonesia', description: 'Contoh: Setiap hari, 24 jam' }),
+            en: fields.text({ label: 'Teks Inggris' }),
+            ar: fields.text({ label: 'Teks Arab' }),
+            opens: fields.text({ label: 'Jam buka untuk Google (HH:MM)', description: 'Buka 24 jam: 00:00' }),
+            closes: fields.text({
+              label: 'Jam tutup untuk Google (HH:MM)',
+              description: 'Buka 24 jam: 23:59',
+            }),
+          },
+          { label: 'Jam operasional (berlaku tujuh hari)' },
+        ),
         geo: fields.object(
           { lat: fields.text({ label: 'Latitude' }), lng: fields.text({ label: 'Longitude' }) },
           { label: 'Koordinat' },

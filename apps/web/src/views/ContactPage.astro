@@ -224,9 +224,12 @@ const req = `(${p.fields.required})`;
             <Icon name="mail" class="shrink-0 text-brand" />
             {settings.email}
           </a>
-          <span class="flex gap-[10px]" data-placeholder={isPlaceholder(settings.hours) ? '' : undefined}>
+          <span
+            class="flex gap-[10px]"
+            data-placeholder={isPlaceholder(settings.hours[locale]) ? '' : undefined}
+          >
             <Icon name="clock" class="mt-[4px] shrink-0 text-brand" />
-            {t.footer.hours}: {t.footer.hoursValue}
+            {t.footer.hours}: {settings.hours[locale]}
           </span>
         </address>
       </div>

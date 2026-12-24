@@ -36,7 +36,7 @@ export async function llmsTxt(full = false): Promise<string> {
     `- Alamat: ${a.street}, ${a.city}, ${a.region} ${a.postal}, Indonesia`,
     `- WhatsApp: ${settings.whatsappDisplay} (${abs('/kontak/')})`,
     `- Email: ${settings.email}`,
-    ...(isPlaceholder(settings.hours) ? [] : [`- Jam operasional: ${settings.hours}`]),
+    ...(isPlaceholder(settings.hours.id) ? [] : [`- Jam operasional: ${settings.hours.id}`]),
     '- Area layanan: Kota Bekasi, Kabupaten Bekasi, Jakarta Timur, Karawang, Jabodetabek, Solo (Surakarta dan Sukoharjo), online seluruh Indonesia',
     '',
     '## Layanan',

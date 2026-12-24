@@ -11,7 +11,13 @@
     "postal": "17530",
     "country": "ID"
   },
-  "hours": "Setiap hari, 06.00–22.00 WIB",
+  "hours": {
+    "id": "Setiap hari, 24 jam",
+    "en": "Every day, 24 hours",
+    "ar": "يوميًا، على مدار 24 ساعة",
+    "opens": "00:00",
+    "closes": "23:59"
+  },
   "geo": {
     "lat": "[PLACEHOLDER koordinat]",
     "lng": "[PLACEHOLDER koordinat]"

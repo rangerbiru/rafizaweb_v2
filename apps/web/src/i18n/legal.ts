@@ -2,7 +2,12 @@
  * DRAF kebijakan privasi & syarat ketentuan (PRD §7). Wajib direview ahli hukum sebelum tayang.
  * [REVIEW AR] Teks Arab wajib direview penutur asli.
  */
+import settings from '../content/settings.json';
 import type { Locale } from './routes';
+
+/** Alamat diambil dari settings.json (satu sumber, sama dengan footer, Kontak, dan JSON-LD). */
+const a = settings.address;
+const address = `${a.street}, ${a.city}, ${a.region} ${a.postal}`;
 
 type Doc = { updated: string; sections: { h: string; p: string[] }[] };
 type Legal = { privacy: Doc; terms: Doc };
@@ -16,7 +21,7 @@ const id: Legal = {
       {
         h: 'Siapa kami',
         p: [
-          'Rafizaweb adalah jasa pembuatan website di BTR 2, Jl. Kakatua 2 No.49 Blok K1, Burangkeng, Kec. Setu, Kota Bekasi, Jawa Barat 17530. Kebijakan ini menjelaskan bagaimana kami memproses data pribadi sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).',
+          `Rafizaweb adalah jasa pembuatan website di ${address}. Kebijakan ini menjelaskan bagaimana kami memproses data pribadi sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).`,
         ],
       },
       {
@@ -129,7 +134,7 @@ const en: Legal = {
       {
         h: 'Who we are',
         p: [
-          'Rafizaweb is a website design service located at BTR 2, Jl. Kakatua 2 No.49 Blok K1, Burangkeng, Setu, Bekasi City, West Java 17530, Indonesia. This policy explains how we process personal data under Indonesian Law No. 27 of 2022 on Personal Data Protection (PDP Law).',
+          `Rafizaweb is a website design service located at ${address}, Indonesia. This policy explains how we process personal data under Indonesian Law No. 27 of 2022 on Personal Data Protection (PDP Law).`,
         ],
       },
       {

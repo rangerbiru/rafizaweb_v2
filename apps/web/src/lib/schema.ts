@@ -79,8 +79,8 @@ export function businessNode(): Node {
   node.openingHoursSpecification = {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '06:00',
-    closes: '22:00',
+    opens: settings.hours.opens,
+    closes: settings.hours.closes,
   };
   return node;
 }

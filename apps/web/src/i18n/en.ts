@@ -201,7 +201,6 @@ const en: Dict = {
   footer: {
     desc: 'Rafizaweb is a website design and development service in Bekasi City since January 2025.',
     hours: 'Opening hours',
-    hoursValue: 'Every day, 06:00–22:00 WIB',
     services: 'Services',
     company: 'Rafizaweb',
     eco: 'Ecosystem',

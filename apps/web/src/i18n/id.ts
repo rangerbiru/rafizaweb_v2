@@ -203,7 +203,6 @@ const id = {
   footer: {
     desc: 'Rafizaweb adalah jasa pembuatan website di Kota Bekasi sejak Januari 2025.',
     hours: 'Jam operasional',
-    hoursValue: 'Setiap hari, 06.00–22.00 WIB',
     services: 'Layanan',
     company: 'Rafizaweb',
     eco: 'Ekosistem',

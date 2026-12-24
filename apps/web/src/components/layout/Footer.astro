@@ -138,8 +138,8 @@ const socials = [
           </span>
           <span>
             {t.footer.hours}:{' '}
-            <span data-placeholder={isPlaceholder(settings.hours) ? '' : undefined}>
-              {t.footer.hoursValue}
+            <span data-placeholder={isPlaceholder(settings.hours[locale]) ? '' : undefined}>
+              {settings.hours[locale]}
             </span>
           </span>
         </span>
