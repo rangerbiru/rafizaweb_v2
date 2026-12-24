@@ -112,6 +112,7 @@ const en: Dict = {
     },
   },
   process: {
+      undangan: 'Digital invitations',
     title: 'How we work',
     lead: 'Sample schedule for the Starter package. Other packages vary by number of pages and features.',
   },

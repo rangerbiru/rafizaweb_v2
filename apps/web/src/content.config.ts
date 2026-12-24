@@ -13,7 +13,7 @@ const wibDate = z.preprocess(
   z.coerce.date(),
 );
 
-const industry = z.enum(['pendidikan', 'perusahaan', 'produk', 'retail', 'travel', 'lainnya']);
+const industry = z.enum(['pendidikan', 'perusahaan', 'produk', 'retail', 'travel', 'undangan', 'lainnya']);
 const tint = z.enum(['brand', 'surface', 'amber']);
 /** klien = website pesanan klien nyata. contoh = website contoh buatan Rafizaweb (bukan klien). */
 const projectStatus = z.enum(['klien', 'contoh']);

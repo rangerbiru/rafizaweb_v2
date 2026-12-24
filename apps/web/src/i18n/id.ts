@@ -112,6 +112,7 @@ const id = {
     } as Record<string, string>,
   },
   process: {
+      undangan: 'Undangan digital',
     title: 'Proses kerja',
     lead: 'Contoh jadwal paket Starter. Paket lain menyesuaikan jumlah halaman dan fitur.',
   },

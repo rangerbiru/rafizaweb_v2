@@ -13,6 +13,7 @@ const industry = fields.select({
   options: [
     { label: 'Pendidikan', value: 'pendidikan' },
     { label: 'Travel umroh', value: 'travel' },
+    { label: 'Undangan digital', value: 'undangan' },
     { label: 'Perusahaan', value: 'perusahaan' },
     { label: 'Produk dan distribusi', value: 'produk' },
     { label: 'Toko dan retail', value: 'retail' },

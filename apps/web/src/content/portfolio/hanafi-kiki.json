@@ -1,0 +1,48 @@
+{
+  "name": "Hanafi & Kiki",
+  "industry": "undangan",
+  "status": "klien",
+  "domain": "hanafi-kiki.web.id",
+  "url": "https://hanafi-kiki.web.id",
+  "year": "2026",
+  "package": "",
+  "location": "",
+  "addedAt": "2026-12-24",
+  "showInMarquee": false,
+  "order": 7,
+  "tint": "amber",
+  "screenshotDesktop": "/images/portfolio/hanafi-kiki/desktop.webp",
+  "screenshotMobile": "/images/portfolio/hanafi-kiki/mobile.webp",
+  "challenge": "",
+  "solution": "",
+  "result": "",
+  "isDummy": false,
+  "summary": {
+    "id": "Undangan pernikahan digital dengan sampul bergaya amplop, hitung mundur menuju hari acara, jadwal akad dan resepsi, petunjuk lokasi, serta konfirmasi kehadiran dan ucapan dari tamu.",
+    "en": "A digital wedding invitation with an envelope-style cover, a countdown to the big day, the ceremony and reception schedule, directions to the venue, and guest RSVPs with well wishes.",
+    "ar": "دعوة زفاف رقمية بغلاف على شكل مظروف، وعدّ تنازلي ليوم الحفل، وجدول عقد القران والحفل، وإرشادات الوصول إلى المكان، وتأكيد حضور الضيوف مع كلمات التهنئة."
+  },
+  "highlights": {
+    "id": [
+      "Sampul bergaya amplop dengan tombol Buka Undangan dan musik latar",
+      "Hitung mundur menuju hari acara dan tombol simpan ke kalender",
+      "Jadwal akad nikah dan resepsi",
+      "Lokasi acara dengan tautan Google Maps, petunjuk arah, dan salin alamat",
+      "Konfirmasi kehadiran beserta ucapan dan doa dari tamu"
+    ],
+    "en": [
+      "An envelope-style cover with an Open Invitation button and background music",
+      "A countdown to the event day and a save-to-calendar button",
+      "The ceremony and reception schedule",
+      "The venue with a Google Maps link, directions, and a copy-address button",
+      "RSVPs together with wishes and prayers from guests"
+    ],
+    "ar": [
+      "غلاف على شكل مظروف مع زر فتح الدعوة وموسيقى في الخلفية",
+      "عدّ تنازلي ليوم الحفل وزر الحفظ في التقويم",
+      "جدول عقد القران والحفل",
+      "موقع الحفل مع رابط خرائط جوجل وإرشادات الوصول وزر نسخ العنوان",
+      "تأكيد الحضور مع كلمات الدعاء والتهنئة من الضيوف"
+    ]
+  }
+}
