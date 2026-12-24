@@ -220,8 +220,7 @@ const id = {
     h1: 'Hubungi Rafizaweb',
     lead: 'Cara tercepat adalah WhatsApp. Anda juga bisa mengirim pesan lewat form di bawah.',
     waTitle: 'Chat WhatsApp',
-    waText: (promise: string) =>
-      `Ceritakan bisnis Anda. Kami balas dalam ${promise} dengan rekomendasi paket dan estimasi biaya.`,
+    waText: 'Ceritakan bisnis Anda. Kami langsung membalas dengan rekomendasi paket dan estimasi biaya.',
     formTitle: 'Kirim pesan',
     formLead: 'Isi form berikut, kami akan menghubungi Anda lewat WhatsApp atau email.',
     fields: {
@@ -501,8 +500,8 @@ const en: Pages = {
     h1: 'Contact Rafizaweb',
     lead: 'WhatsApp is the fastest way to reach us. You can also send a message using the form below.',
     waTitle: 'Chat on WhatsApp',
-    waText: (promise: string) =>
-      `Tell us about your business. We reply within ${promise} with a package recommendation and cost estimate.`,
+    waText:
+      'Tell us about your business. We reply right away with a package recommendation and cost estimate.',
     formTitle: 'Send a message',
     formLead: 'Fill in the form and we will contact you via WhatsApp or email.',
     fields: {
@@ -767,7 +766,7 @@ const ar: Pages = {
     h1: 'تواصل مع رافيزا ويب',
     lead: 'أسرع طريقة هي واتساب. يمكنك أيضًا إرسال رسالة عبر النموذج أدناه.',
     waTitle: 'محادثة واتساب',
-    waText: (promise: string) => `أخبرنا عن نشاطك. نرد خلال ${promise} مع توصية بالباقة وتقدير للتكلفة.`,
+    waText: 'أخبرنا عن نشاطك. نرد عليك فورًا مع توصية بالباقة وتقدير للتكلفة.',
     formTitle: 'أرسل رسالة',
     formLead: 'املأ النموذج وسنتواصل معك عبر واتساب أو البريد الإلكتروني.',
     fields: {

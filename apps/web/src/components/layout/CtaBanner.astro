@@ -18,7 +18,6 @@ interface Props {
 }
 const { locale, isHome = false, above = 'surface', title, text, waMessage, showPrice = true } = Astro.props;
 const t = useT(locale);
-const promise = t.common.replyPromise;
 const top = above === 'surface' ? '#F5F8FF' : above === 'navy' ? '#0B1A2E' : '#FFFFFF';
 ---
 
@@ -34,7 +33,7 @@ const top = above === 'surface' ? '#F5F8FF' : above === 'navy' ? '#0B1A2E' : '#F
         <h2 id="rz-cta" class="rz-h2 text-balance">
           {title ?? t.banner.title}
         </h2>
-        <p class="rz-lead max-w-[32em]">{text ?? t.banner.desc(promise)}</p>
+        <p class="rz-lead max-w-[32em]">{text ?? t.banner.desc}</p>
         <div class="flex w-auto flex-wrap gap-[12px] pt-[8px] max-md:w-full">
           <a
             href={waHref(waMessage ?? t.wa.general)}

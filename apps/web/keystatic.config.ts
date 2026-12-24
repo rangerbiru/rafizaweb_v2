@@ -370,11 +370,6 @@ export default config({
         gbpUrl: fields.text({ label: 'URL Google Business Profile' }),
         gbpUrlIsPlaceholder: fields.checkbox({ label: 'URL GBP masih sementara', defaultValue: true }),
         foundingDate: fields.text({ label: 'Tanggal berdiri (YYYY-MM)' }),
-        replyPromise: fields.text({ label: 'Janji waktu balas (ID)' }),
-        replyPromiseVerified: fields.checkbox({
-          label: 'Janji waktu balas dikonfirmasi',
-          defaultValue: false,
-        }),
         socials: fields.object(
           {
             instagram: fields.text({ label: 'Instagram' }),

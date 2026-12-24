@@ -30,7 +30,6 @@ const en: Dict = {
     idOnly: '(Bahasa Indonesia)',
     soon: 'Coming soon',
     newTab: '(opens in a new tab)',
-    replyPromise: 'one business hour',
   },
   nav: {
     layanan: 'Services',
@@ -187,14 +186,12 @@ const en: Dict = {
   },
   faq: {
     title: 'Frequently asked questions',
-    lead: (promise: string) =>
-      `The questions we hear most before building a website. Still unsure? Ask us directly and we reply within ${promise}.`,
+    lead: 'The questions we hear most before building a website. Still unsure? Ask us directly and we reply right away.',
     by: (name: string) => ['Answered personally by ', name, ', founder of Rafizaweb.'],
   },
   banner: {
     title: 'Customers are searching for businesses like yours. Ready to be found?',
-    desc: (promise: string) =>
-      `Tell us about your business on WhatsApp. We reply within ${promise} with a package recommendation and cost estimate.`,
+    desc: 'Tell us about your business on WhatsApp. We reply right away with a package recommendation and cost estimate.',
     chatUser: 'Hi, I want a website for my catering business.',
     chatReply: 'Sure! Could you tell us about your menu and delivery area?',
   },

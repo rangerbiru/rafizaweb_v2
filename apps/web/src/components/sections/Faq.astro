@@ -39,9 +39,7 @@ const visible = faqs.filter((f) => ALLOW_DUMMY || !/\[[A-Z][^\]]*\]/.test(f.answ
         <h2 id={`${id}-title`} class="rz-h2">
           {title ?? t.faq.title}
         </h2>
-        <p class="m-0 max-w-[26em] text-[16px] leading-[1.65] text-text-2">
-          {lead ?? t.faq.lead(t.common.replyPromise)}
-        </p>
+        <p class="m-0 max-w-[26em] text-[16px] leading-[1.65] text-text-2">{lead ?? t.faq.lead}</p>
         {showBy && (
           <div
             class="flex items-center gap-[12px] rounded-card border border-border bg-white py-[12px] ps-[12px] pe-[16px]"

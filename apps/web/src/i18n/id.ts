@@ -31,7 +31,6 @@ const id = {
     idOnly: '(Bahasa Indonesia)',
     soon: 'Segera hadir',
     newTab: '(membuka tab baru)',
-    replyPromise: '1 jam kerja',
   },
   nav: {
     layanan: 'Layanan',
@@ -185,8 +184,7 @@ const id = {
   },
   faq: {
     title: 'Pertanyaan umum',
-    lead: (promise: string) =>
-      `Yang paling sering ditanyakan sebelum membuat website. Belum terjawab? Tanyakan langsung, kami balas dalam ${promise}.`,
+    lead: 'Yang paling sering ditanyakan sebelum membuat website. Belum terjawab? Tanya lewat WhatsApp, kami langsung balas.',
     by: (name: string): readonly [string, string, string] => [
       'Dijawab langsung oleh ',
       name,
@@ -195,8 +193,7 @@ const id = {
   },
   banner: {
     title: 'Calon pelanggan sedang mencari bisnis seperti Anda. Siap ditemukan?',
-    desc: (promise: string) =>
-      `Ceritakan bisnis Anda lewat WhatsApp. Kami balas dalam ${promise} dengan rekomendasi paket dan estimasi biaya.`,
+    desc: 'Ceritakan bisnis Anda lewat WhatsApp. Kami langsung membalas dengan rekomendasi paket dan estimasi biaya.',
     chatUser: 'Halo, saya mau bikin website untuk usaha katering saya.',
     chatReply: 'Siap! Boleh ceritakan menu dan area pengirimannya?',
   },
