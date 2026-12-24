@@ -144,9 +144,15 @@ const tiles = [
     </div>
   )}
   {kind === 'maintenance' && (
-    <div class="flex w-full max-w-[320px] flex-col gap-[10px] rounded-card bg-white p-[16px] shadow-raised" dir="ltr">
+    <div
+      class="flex w-full max-w-[320px] flex-col gap-[10px] rounded-card bg-white p-[16px] shadow-raised"
+      dir="ltr"
+    >
       <div class="flex items-center gap-[10px]">
-        <span class="rz-a-pop flex size-[34px] items-center justify-center rounded-full bg-brand text-white" style={d(0.05)}>
+        <span
+          class="rz-a-pop flex size-[34px] items-center justify-center rounded-full bg-brand text-white"
+          style={d(0.05)}
+        >
           <Icon name="shield" size={18} stroke={2} />
         </span>
         <span class="rz-a-grow block h-[8px] w-[48%] rounded-[4px] bg-navy" style={d(0.15)} />

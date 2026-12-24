@@ -7,7 +7,9 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useT(locale);
-const names = (await getPortfolio()).filter((p) => p.data.showInMarquee && p.data.status === 'klien').map((p) => p.data.name);
+const names = (await getPortfolio())
+  .filter((p) => p.data.showInMarquee && p.data.status === 'klien')
+  .map((p) => p.data.name);
 ---
 
 <section aria-label={t.clients.aria} class="border-y border-border bg-white">
@@ -54,6 +56,7 @@ const names = (await getPortfolio()).filter((p) => p.data.showInMarquee && p.dat
       flex-wrap: wrap;
       row-gap: 6px;
     }
+    .rz-marquee li > span,
     .rz-marquee > ul[aria-hidden] {
       display: none;
     }

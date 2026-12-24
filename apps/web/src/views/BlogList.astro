@@ -55,6 +55,7 @@ const jsonLd = graph(locale, [
   canonicalPath={url}
   jsonLd={jsonLd}
   bannerAbove="white"
+  bannerTitle={usePages(locale).closing.blog}
 >
   <PageHero locale={locale} crumbs={crumbs} title={h1} lead={activeCategory?.description ?? p.lead} rich>
     {locale === 'id' && (
@@ -87,14 +88,15 @@ const jsonLd = graph(locale, [
   <section class="bg-white" aria-label={h1}>
     <div class="rz-container flex flex-col gap-[32px] pb-[clamp(48px,7.5vw,104px)]">
       {articles.length === 0 && <p class="rz-lead">{p.empty}</p>}
-      <div class="grid gap-[24px] md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="rise">
-        {list.map((a) => (
+      <div class="grid gap-[16px] md:gap-[24px] md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="rise">
+        {list.map((a, i) => (
           <ArticleCard
             article={a}
             categoryName={catName.get(a.data.category.id) ?? ''}
             locale={locale}
             langNote={note}
             headingLevel="h2"
+            compact={i > 0}
           />
         ))}
       </div>
@@ -102,7 +104,7 @@ const jsonLd = graph(locale, [
         <nav aria-label={p.pagination} class="flex flex-wrap items-center justify-center gap-[8px]">
           {currentPage > 1 && (
             <a href={pageUrl(currentPage - 1)} class="rz-cat" rel="prev">
-              <Icon name="arrow" size={16} class="rotate-180" /> {p.prev}
+              <Icon name="arrow" size={16} class="rz-prev" /> {p.prev}
             </a>
           )}
           {Array.from({ length: lastPage }, (_, i) => i + 1).map((n) => (
@@ -126,6 +128,12 @@ const jsonLd = graph(locale, [
 </BaseLayout>
 
 <style>
+  .rz-cat :global(.rz-prev) {
+    transform: rotate(180deg);
+  }
+  :global([dir='rtl']) .rz-cat :global(.rz-prev) {
+    transform: none;
+  }
   .rz-cat {
     display: inline-flex;
     align-items: center;

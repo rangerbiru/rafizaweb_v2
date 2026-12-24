@@ -7,7 +7,7 @@
   "package": "",
   "location": "Bandar Lampung",
   "addedAt": "2026-12-03",
-  "showInMarquee": false,
+  "showInMarquee": true,
   "order": 9,
   "tint": "brand",
   "screenshotDesktop": "/images/portfolio/etnikjaya/desktop.webp",

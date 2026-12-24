@@ -34,7 +34,7 @@ const articles = defineCollection({
       draft: z.boolean().default(false),
       keyTakeaways: z.array(z.string()).default([]),
       faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
-      relatedService: z.enum(['', 'lp', 'cp', 'toko', 'app', 'seo']).default(''),
+      relatedService: z.enum(['', 'lp', 'cp', 'toko', 'app', 'seo', 'maintenance']).default(''),
       seoTitle: z.string().optional().default(''),
       seoDescription: z.string().optional().default(''),
       noindex: z.boolean().default(false),

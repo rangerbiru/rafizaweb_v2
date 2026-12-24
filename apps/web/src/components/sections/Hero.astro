@@ -4,7 +4,7 @@ import HeroBackdrop from '../ui/HeroBackdrop.astro';
 import DeviceMock from '../ui/DeviceMock.astro';
 import Icon from '../ui/Icon.astro';
 import { useT, type Locale } from '../../i18n';
-import { getClientCount } from '../../lib/data';
+import { getClientCount, getPricedPlans } from '../../lib/data';
 import { waHref, waTrack } from '../../lib/wa';
 
 interface Props {
@@ -17,7 +17,12 @@ const first = words[0]!;
 const longest = words.reduce((a, b) => (b.length > a.length ? b : a), first);
 /** Jumlah klien dihitung dari data portofolio berstatus klien (bukan angka manual). */
 const clientCount = await getClientCount();
-const showLive = clientCount > 0;
+const landing = getPricedPlans(locale).find((p) => p.key === 'umkm')!;
+const proofs = [
+  { icon: 'globe', ...t.hero.proof.live(clientCount) },
+  { icon: 'clock', v: landing.time, l: t.hero.proof.time },
+  { icon: 'chat', ...t.hero.proof.reply },
+] as const;
 ---
 
 <section id="top" class="rz-hero relative isolate overflow-hidden">
@@ -60,16 +65,22 @@ const showLive = clientCount > 0;
           {t.common.cta2}
         </a>
       </div>
-      {showLive && (
-        <ul class="m-0 flex list-none flex-wrap max-md:justify-center gap-x-[24px] gap-y-[8px] p-0 text-[14px] font-semibold text-text-2">
-          {showLive && (
-            <li class="flex items-center gap-[8px]">
-              <Icon name="check" size={16} stroke={2.4} class="text-brand" />
-              {t.hero.proof2(String(clientCount))}
-            </li>
-          )}
-        </ul>
-      )}
+      <ul class="m-0 grid w-full list-none grid-cols-3 gap-x-[8px] p-0 md:flex md:gap-x-[28px]">
+        {proofs.map((x) => (
+          <li class="flex min-w-0 flex-col items-center gap-[8px] md:flex-row md:gap-[10px]">
+            <span
+              class="flex size-[40px] shrink-0 items-center justify-center rounded-[12px] border border-brand/10 bg-white text-brand"
+              aria-hidden="true"
+            >
+              <Icon name={x.icon} size={20} stroke={2} />
+            </span>
+            <span class="flex min-w-0 flex-col text-[13px] leading-[1.35] text-text-2">
+              <strong class="text-[14.5px] text-navy">{x.v}</strong>
+              {x.l}
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
 
     <div data-parallax class="rz-visual relative min-w-0 flex-[1_1_440px]">

@@ -7,8 +7,10 @@ interface Props {
   project: CollectionEntry<'portfolio'>;
   locale?: Locale;
   headingLevel?: 'h2' | 'h3' | 'h4';
+  /** Sembunyikan ringkasan di HP (daftar panjang). */
+  compact?: boolean;
 }
-const { project, locale = 'id', headingLevel: H = 'h3' } = Astro.props;
+const { project, locale = 'id', headingLevel: H = 'h3', compact = false } = Astro.props;
 const t = useT(locale);
 const d = project.data;
 ---
@@ -27,7 +29,7 @@ const d = project.data;
       ratio="16 / 10"
     />
   </div>
-  <div class="flex flex-col items-start gap-[8px] p-[20px]">
+  <div class="flex flex-col items-start gap-[8px] px-[20px] py-[16px] md:py-[20px]">
     <div class="flex flex-wrap gap-[6px]">
       <span class="rounded-pill bg-brand-50 px-[10px] py-[3px] text-[13px] font-bold text-brand">
         {t.portfolio.industries[d.industry]}
@@ -47,7 +49,11 @@ const d = project.data;
       </a>
     </H>
     {d.summary[locale] && (
-      <p class="m-0 line-clamp-3 text-[14.5px] leading-[1.55] text-text-2">{d.summary[locale]}</p>
+      <p
+        class:list={['m-0 line-clamp-3 text-[14.5px] leading-[1.55] text-text-2', compact && 'max-md:hidden']}
+      >
+        {d.summary[locale]}
+      </p>
     )}
   </div>
 </article>

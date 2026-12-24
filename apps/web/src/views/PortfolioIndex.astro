@@ -34,11 +34,12 @@ const jsonLd = graph(locale, [
   routeKey="portfolio"
   jsonLd={jsonLd}
   bannerAbove="white"
+  bannerTitle={usePages(locale).closing.portfolio}
 >
-  <PageHero locale={locale} crumbs={crumbs} badge={p.badge} title={p.h1} lead={p.lead} />
+  <PageHero locale={locale} crumbs={crumbs} title={p.h1} lead={p.lead} />
   <section class="bg-white" aria-label={p.h1}>
     <div class="rz-container flex flex-col gap-[24px] pb-[clamp(48px,7.5vw,104px)]" data-filter-root>
-      <div role="group" aria-label={p.filterLabel} class="rz-js-only flex flex-wrap gap-[8px]">
+      <div role="group" aria-label={p.filterLabel} class="rz-js-only rz-filters flex gap-[8px] md:flex-wrap">
         <button type="button" aria-pressed="true" data-filter="" class="rz-filter">
           {p.all}
         </button>
@@ -48,14 +49,13 @@ const jsonLd = graph(locale, [
           </button>
         ))}
       </div>
-      <p class="m-0 max-w-[760px] text-[17px] text-text-2">{p.intro}</p>
       <div
         class="grid gap-[24px] md:grid-cols-2 lg:grid-cols-3"
         aria-live="polite"
         data-reveal-stagger="zoom"
       >
         {projects.map((x) => (
-          <ProjectCard project={x} locale={locale} headingLevel="h2" />
+          <ProjectCard project={x} locale={locale} headingLevel="h2" compact />
         ))}
       </div>
     </div>
@@ -63,7 +63,19 @@ const jsonLd = graph(locale, [
 </BaseLayout>
 
 <style>
+  @media (max-width: 767px) {
+    .rz-filters {
+      margin-inline: -16px;
+      padding: 4px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .rz-filters::-webkit-scrollbar {
+      display: none;
+    }
+  }
   .rz-filter {
+    flex: none;
     min-height: 44px;
     padding: 0 18px;
     border-radius: 999px;

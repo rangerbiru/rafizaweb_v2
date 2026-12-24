@@ -24,12 +24,11 @@ const links = [
   title={p.title}
   description={p.description}
   locale={locale}
-  routeKey="notFound"
   noindex
   canonicalPath={path('notFound', locale)}
-  bannerAbove="white"
+  banner={false}
 >
-  <PageHero locale={locale} badge="404" title={p.h1} lead={p.lead}>
+  <PageHero locale={locale} title={p.h1} lead={p.lead}>
     <nav aria-label={p.links}>
       <ul class="m-0 flex list-none flex-wrap gap-[10px] p-0">
         {links.map((l) => (

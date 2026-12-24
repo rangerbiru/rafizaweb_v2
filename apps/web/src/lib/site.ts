@@ -25,6 +25,16 @@ type ServiceText = {
   desc: string;
   points: string[];
   problems: string[];
+  /** Judul H1 khusus. Default: templat "Jasa … di Bekasi". */
+  h1?: string;
+  /** Paragraf pembuka di hero halaman detail. Default: desc. */
+  lead?: string;
+  /** Isi bagian "Untuk siapa". Default: desc. */
+  who?: string;
+  /** Langkah kerja khusus layanan. Default: proses umum. */
+  steps?: { t: string; d: string }[];
+  /** Judul ajakan penutup. */
+  closeTitle?: string;
   /** Kalimat pembuka tambahan di halaman detail (opsional). */
   intro?: string;
   /** Contoh kebutuhan (opsional). */

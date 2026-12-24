@@ -1,15 +1,15 @@
 ---
 import PageHero from '../components/layout/PageHero.astro';
 import BrowserFrame from '../components/ui/BrowserFrame.astro';
+import CardRow from '../components/ui/CardRow.astro';
 import Icon from '../components/ui/Icon.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
 import { path, useT, type Locale } from '../i18n';
 import { usePages } from '../i18n/pages';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ALLOW_DUMMY, isPlaceholder } from '../lib/data';
+import { ALLOW_DUMMY, googleReviews, isPlaceholder } from '../lib/data';
 import { portfolioImage } from '../lib/images';
 import { breadcrumbNode, creativeWorkNode, graph, webPageNode } from '../lib/schema';
-import { waHref, waTrack } from '../lib/wa';
 
 import type { CollectionEntry } from 'astro:content';
 interface Props {
@@ -26,13 +26,25 @@ const industry = t.portfolio.industries[d.industry] ?? '';
 const show = (v: string) => !!v && (!isPlaceholder(v) || ALLOW_DUMMY);
 const isSample = d.status === 'contoh';
 const facts = [
-  isSample ? { k: p.status, v: p.sample } : { k: p.client, v: d.name },
   { k: p.industry, v: industry },
   { k: p.location, v: d.location },
   { k: p.year, v: d.year },
   { k: p.package, v: d.package },
 ].filter((f) => f.v);
-const more = all.filter((x) => x.id !== project.id).slice(0, 3);
+/** Proyek lain: industri yang sama lebih dulu. */
+const more = all
+  .filter((x) => x.id !== project.id)
+  .sort((a, b) => Number(b.data.industry === d.industry) - Number(a.data.industry === d.industry))
+  .slice(0, 3);
+/** Ulasan Google asli dari klien ini, disalin apa adanya. */
+const review = googleReviews.items.find((x) => x.project === project.id);
+const outcomes = (
+  [
+    [p.challenge, d.challenge],
+    [p.solution, d.solution],
+    [p.result, d.result],
+  ] as const
+).filter(([, v]) => show(v));
 const crumbs = [
   { name: t.common.home, href: path('home', locale) },
   { name: t.nav.portofolio, href: path('portfolio', locale) },
@@ -71,8 +83,9 @@ const jsonLd = graph(locale, [
   routeKey={`project:${project.id}`}
   jsonLd={jsonLd}
   bannerAbove="surface"
+  bannerTitle={usePages(locale).closing.portfolio}
 >
-  <PageHero locale={locale} crumbs={crumbs} badge={isSample ? p.sample : industry} title={d.name}>
+  <PageHero locale={locale} crumbs={crumbs} title={d.name}>
     {isSample && (
       <p class="rz-sample-note rz-a-in m-0 max-w-[560px] rounded-card border border-amber bg-white/80 px-[16px] py-[12px] text-[15.5px] font-semibold text-navy">
         {p.sampleNote}
@@ -97,74 +110,77 @@ const jsonLd = graph(locale, [
         <span class="sr-only"> {t.common.newTab}</span>
       </a>
     )}
+    <figure
+      class="m-0 w-full min-w-0 rounded-panel bg-brand-50 px-[clamp(12px,2vw,24px)] pt-[clamp(12px,2vw,24px)]"
+      slot="visual"
+    >
+      <BrowserFrame
+        domain={d.domain}
+        image={d.screenshotDesktop}
+        alt={`${d.name} — ${p.desktop}`}
+        label={t.portfolio.shot(d.domain)}
+        sizes="(min-width: 1024px) 560px, 92vw"
+        ratio="16 / 10"
+      />
+      <figcaption class="sr-only">{p.desktop}</figcaption>
+    </figure>
   </PageHero>
-  <section class="bg-white" aria-labelledby="case-gallery">
-    <div class="rz-container flex flex-col gap-[24px] pb-[clamp(48px,7.5vw,104px)]">
-      <h2 id="case-gallery" class="sr-only">
-        {p.gallery}
-      </h2>
-      <div class="flex flex-wrap items-end gap-[24px]">
-        <figure class="m-0 min-w-0 flex-[3_1_520px] rounded-panel bg-brand-50 px-[clamp(14px,2.4vw,28px)] pt-[clamp(14px,2.4vw,28px)]">
-          <BrowserFrame
-            domain={d.domain}
-            image={d.screenshotDesktop}
-            alt={`${d.name} — ${p.desktop}`}
-            label={t.portfolio.shot(d.domain)}
-          />
-          <figcaption class="sr-only">{p.desktop}</figcaption>
-        </figure>
-        <figure class="m-0 min-w-0 flex-[1_1_200px] rounded-panel bg-surface p-[14px]">
-          <BrowserFrame
-            domain={d.domain}
-            image={d.screenshotMobile}
-            alt={`${d.name} — ${p.mobile}`}
-            label={p.mobile}
-            ratio="9 / 16"
-          />
-          <figcaption class="sr-only">{p.mobile}</figcaption>
-        </figure>
+  <section class="bg-white" aria-label={p.whatTitle}>
+    <div class="rz-container grid items-start gap-x-[clamp(32px,6vw,88px)] gap-y-[32px] pt-[clamp(16px,3vw,40px)] pb-[clamp(48px,7.5vw,104px)] md:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
+      <div class="flex min-w-0 flex-col gap-[20px]">
+        {d.summary[locale] && (
+          <>
+            <h2 class="rz-h2">{p.whatTitle}</h2>
+            <p class="m-0 max-w-[62ch] text-[17px] text-text-2">{d.summary[locale]}</p>
+            {d.highlights[locale].length > 0 && (
+              <ul class="m-0 flex max-w-[62ch] list-none flex-col gap-[12px] p-0 text-[16.5px] text-navy">
+                {d.highlights[locale].map((h) => (
+                  <li class="flex gap-[10px]">
+                    <Icon name="check" stroke={2.4} class="mt-[4px] shrink-0 text-brand" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+        {outcomes.map(([k, v]) => (
+          <div class="flex flex-col gap-[6px]">
+            <h2 class="rz-h3">{k}</h2>
+            <p class="m-0 max-w-[62ch] text-text-2" data-placeholder={isPlaceholder(v) ? '' : undefined}>
+              {v}
+            </p>
+          </div>
+        ))}
+        {review && (
+          <figure class="m-0 flex max-w-[62ch] flex-col gap-[14px] rounded-card border border-border bg-surface p-[clamp(20px,2.6vw,28px)]">
+            <blockquote class="m-0 text-[17px] leading-[1.65] whitespace-pre-line text-navy">
+              {review.text[locale] || review.text.id}
+            </blockquote>
+            <figcaption class="flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[4px] text-[14.5px] text-muted">
+              <span>
+                <strong class="text-navy">{review.name}</strong>, {t.reviews.source}
+                {t.reviews.translated && `. ${t.reviews.translated}`}
+              </span>
+              <a href={googleReviews.url} target="_blank" rel="noopener" class="rz-link">
+                {t.reviews.seeAll}
+                <span class="sr-only"> {t.common.newTab}</span>
+              </a>
+            </figcaption>
+          </figure>
+        )}
       </div>
-      {d.summary[locale] && (
-        <div class="flex max-w-[760px] flex-col gap-[16px]">
-          <h2 class="rz-h3">{p.whatTitle}</h2>
-          <p class="m-0 text-[17px] text-text-2">{d.summary[locale]}</p>
-          {d.highlights[locale].length > 0 && (
-            <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-[15.5px] text-navy">
-              {d.highlights[locale].map((h) => (
-                <li class="flex gap-[10px]">
-                  <Icon name="check" stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-      <div class="grid gap-[24px] md:grid-cols-3">
-        {[
-          [p.challenge, d.challenge],
-          [p.solution, d.solution],
-          [p.result, d.result],
-        ]
-          .filter(([, v]) => show(v!))
-          .map(([k, v]) => (
-            <div class="flex flex-col gap-[8px] rounded-card border border-border bg-surface p-[24px]">
-              <h2 class="rz-h3">{k}</h2>
-              <p class="m-0 text-text-2" data-placeholder={isPlaceholder(v) ? '' : undefined}>
-                {v}
-              </p>
-            </div>
-          ))}
-      </div>
-      <div>
-        <a
-          href={waHref(t.wa.general)}
-          class="rz-btn inline-flex h-[52px] items-center justify-center gap-[10px] rounded-pill bg-brand px-[24px] text-[16px] font-bold text-white no-underline shadow-raised hover:text-white max-md:w-full"
-          {...waTrack('service_page', { locale })}
-        >
-          {t.common.cta}
-        </a>
-      </div>
+      <figure class="m-0 mx-auto w-full max-w-[280px] min-w-0 rounded-panel bg-brand-50 px-[14px] pt-[14px]">
+        <BrowserFrame
+          domain={d.domain}
+          image={d.screenshotMobile}
+          alt={`${d.name} — ${p.mobile}`}
+          label={p.mobile}
+          ratio="9 / 16"
+          sizes="280px"
+        />
+        <figcaption class="sr-only">{p.mobile}</figcaption>
+      </figure>
     </div>
   </section>
   <section class="bg-surface" aria-labelledby="case-more">
@@ -172,11 +188,11 @@ const jsonLd = graph(locale, [
       <h2 id="case-more" class="rz-h2">
         {p.more}
       </h2>
-      <div class="grid gap-[24px] md:grid-cols-3">
+      <CardRow label={p.more}>
         {more.map((x) => (
           <ProjectCard project={x} locale={locale} />
         ))}
-      </div>
+      </CardRow>
     </div>
   </section>
 </BaseLayout>

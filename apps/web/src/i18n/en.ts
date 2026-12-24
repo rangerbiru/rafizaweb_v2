@@ -67,7 +67,11 @@ const en: Dict = {
       'company',
     ],
     lead: 'Rafizaweb builds fast, mobile-friendly websites that show up on Google for small businesses and companies in Bekasi, Indonesia. From Rp300,000, including hosting and domain for the first year.',
-    proof2: (n: string) => `${n} client websites live`,
+    proof: {
+      live: (n: number) => ({ v: `${n} websites`, l: 'live for our clients' }),
+      time: 'to finish a landing page',
+      reply: { v: '1 working hour', l: 'WhatsApp reply time' },
+    },
     mockAlt: 'Sample school website SD Lentera Sawo shown on a laptop and a phone',
     mockNav: ['Home', 'Services', 'Portfolio'],
     mockTitle: 'Build your business in the digital era.',
@@ -108,15 +112,16 @@ const en: Dict = {
       produk: 'Products and distribution',
       retail: 'Retail store',
       travel: 'Umrah travel',
+      undangan: 'Digital invitations',
       lainnya: 'Other',
     },
   },
   process: {
-      undangan: 'Digital invitations',
     title: 'How we work',
-    lead: 'Sample schedule for the Starter package. Other packages vary by number of pages and features.',
+    lead: 'From consultation to launch. Timing depends on your package and number of pages.',
   },
   pricing: {
+    swipe: 'Swipe to see other packages',
     seeAll: 'See all plans',
     main: 'Key services',
     kTime: 'Delivery',
@@ -145,6 +150,7 @@ const en: Dict = {
     seeAll: 'See all reviews on Google',
   },
   eco: {
+    free: 'Free',
     title: 'Rafizaweb ecosystem',
     lead: 'Learn to build websites yourself, or use ready-made digital products.',
     academyDesc:

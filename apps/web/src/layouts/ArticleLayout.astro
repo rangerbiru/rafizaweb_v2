@@ -8,13 +8,23 @@ import type { MarkdownHeading } from 'astro';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import ArticleCard from '../components/ui/ArticleCard.astro';
+import CardRow from '../components/ui/CardRow.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import Icon from '../components/ui/Icon.astro';
 import { formatDate, path, useT } from '../i18n';
 import { usePages } from '../i18n/pages';
-import { getService, readingTime, settings, type Article } from '../lib/data';
+import {
+  articleNiche,
+  getCategories,
+  getNiche,
+  getService,
+  readingTime,
+  settings,
+  type Article,
+} from '../lib/data';
 import { fitDescription } from '../lib/seo';
 import {
+  BUSINESS_ID,
   blogPostingNode,
   breadcrumbNode,
   faqNode,
@@ -40,6 +50,7 @@ const d = article.data;
 const url = `/${article.id}/`;
 const category = await getEntry(d.category);
 const author = await getEntry(d.author);
+const cats = new Map((await getCategories()).map((c) => [c.id, c.data.name]));
 const catName = category?.data.name ?? '';
 const service = d.relatedService ? getService(d.relatedService, locale) : undefined;
 const h2s = headings.filter((h) => h.depth === 2);
@@ -48,6 +59,10 @@ const baseTitle = d.seoTitle || d.title;
 const title = `${baseTitle} | Rafizaweb`.length <= 60 ? `${baseTitle} | Rafizaweb` : baseTitle.slice(0, 60);
 const description = fitDescription(d.seoDescription || d.excerpt);
 const authorUrl = '/tentang/';
+/** Artikel atas nama tim memakai entitas bisnis sebagai penulis, bukan Person. */
+const byTeam = !author || author.data.name === settings.businessName;
+const nicheKey = articleNiche(article);
+const niche = nicheKey ? getNiche(nicheKey) : undefined;
 const ogImage = `/og${url.replace(/\/$/, '')}.png`;
 const crumbs = [
   { name: t.common.home, href: '/' },
@@ -65,15 +80,14 @@ const jsonLd = graph(locale, [
     image: ogImage,
     published: d.publishedAt,
     modified: d.updatedAt,
-    authorName: author?.data.name ?? 'Rafizaweb',
-    authorUrl,
+    authorId: byTeam ? BUSINESS_ID : `${SITE}${authorUrl}#person`,
     section: catName,
     keywords: d.tags,
   }),
   // Penulis = founder → pakai Person founder yang sama dengan halaman Tentang (satu entitas).
   author && author.data.name === settings.founder.name
     ? founderNode()
-    : author
+    : author && !byTeam
       ? personNode({
           name: author.data.name,
           url: authorUrl,
@@ -99,18 +113,12 @@ const shareText = `${d.title} ${SITE}${url}`;
   jsonLd={jsonLd}
   publishedTime={d.publishedAt.toISOString()}
   modifiedTime={(d.updatedAt ?? d.publishedAt).toISOString()}
-  bannerAbove="surface"
+  banner={false}
 >
   <article class="bg-white" lang="id">
     <header class="rz-ahero">
       <div class="rz-container flex flex-col items-start gap-[18px] pt-[clamp(104px,9vw,136px)] pb-[clamp(24px,3vw,40px)]">
         <Breadcrumb items={crumbs} label={t.common.breadcrumb} />
-        <a
-          href={`/blog/kategori/${d.category.id}/`}
-          class="rounded-pill bg-brand-50 px-[10px] py-[3px] text-[13px] font-bold text-brand no-underline"
-        >
-          {catName}
-        </a>
         <h1 class="rz-h1 max-w-[22ch] text-[clamp(30px,3.4vw,48px)]!">{d.title}</h1>
         <p class="m-0 max-w-[40em] text-[clamp(16px,1.2vw,18px)] leading-[1.65] text-text-2">{d.excerpt}</p>
         <div class="flex flex-wrap items-center gap-x-[16px] gap-y-[6px] text-[14px] text-muted">
@@ -127,6 +135,9 @@ const shareText = `${d.title} ${SITE}${url}`;
             </span>
           )}
           <span>{p.readTpl(minutes)}</span>
+          <a href={`/blog/kategori/${d.category.id}/`} class="rz-tap font-bold">
+            {catName}
+          </a>
         </div>
       </div>
     </header>
@@ -173,10 +184,12 @@ const shareText = `${d.title} ${SITE}${url}`;
               <h2 id="toc" class="m-0 mb-[8px] font-heading text-[16px] font-bold">
                 {p.toc}
               </h2>
-              <ol class="m-0 flex flex-col gap-[6px] ps-[20px] text-[15px]">
+              <ol class="m-0 flex flex-col ps-[20px] text-[15px] [list-style:decimal]">
                 {h2s.map((h) => (
                   <li>
-                    <a href={`#${h.slug}`}>{h.text}</a>
+                    <a href={`#${h.slug}`} class="block py-[10px] leading-[1.45] no-underline">
+                      {h.text}
+                    </a>
                   </li>
                 ))}
               </ol>
@@ -226,24 +239,27 @@ const shareText = `${d.title} ${SITE}${url}`;
             data-reveal="zoom"
           >
             <h2 id="article-cta" class="rz-h3 text-white">
-              {service ? p.ctaTitleTpl(service.name) : p.ctaGeneralTitle}
+              {niche ? niche.closeTitle : service ? p.ctaTitleTpl(service.name) : p.ctaGeneralTitle}
             </h2>
-            <p class="m-0 text-border">{service ? service.desc : p.ctaText}</p>
+            <p class="m-0 text-border">{niche ? niche.closeText : service ? service.desc : p.ctaText}</p>
             <div class="flex flex-wrap items-center gap-[12px] pt-[4px]">
               <a
-                href={waHref(d.ctaMessage || (service ? t.wa.service(service.name) : t.wa.general))}
+                href={waHref(
+                  d.ctaMessage ||
+                    (niche ? niche.waMessage : service ? t.wa.service(service.name) : t.wa.general),
+                )}
                 class="rz-btn inline-flex h-[48px] items-center gap-[10px] rounded-pill bg-brand px-[20px] text-[15px] font-bold text-white no-underline hover:text-white"
                 {...waTrack('article', { service: service?.key, locale })}
               >
                 <Icon name="wa" />
                 {t.common.cta}
               </a>
-              {service && (
+              {(niche || service) && (
                 <a
-                  href={path(`service:${service.key}`, locale)}
-                  class="font-bold text-white hover:text-amber"
+                  href={niche ? niche.route : path(`service:${service!.key}`, locale)}
+                  class="rz-tap font-bold text-white hover:text-amber"
                 >
-                  {p.ctaDetail}
+                  {niche ? 'Lihat paket dan harga' : p.ctaDetail}
                 </a>
               )}
             </div>
@@ -277,7 +293,7 @@ const shareText = `${d.title} ${SITE}${url}`;
                 </h2>
                 <a
                   href={authorUrl}
-                  class="font-heading text-[17px] font-bold text-navy no-underline hover:text-brand"
+                  class="rz-tap font-heading text-[17px] font-bold text-navy no-underline hover:text-brand"
                 >
                   {author.data.name}
                 </a>
@@ -295,7 +311,7 @@ const shareText = `${d.title} ${SITE}${url}`;
             <p id="toc-side" class="m-0 font-heading text-[16px] font-bold">
               {p.toc}
             </p>
-            <ol class="m-0 flex flex-col gap-[8px] ps-[20px] text-[14.5px] leading-[1.45]">
+            <ol class="m-0 flex flex-col gap-[8px] ps-[20px] text-[14.5px] leading-[1.45] [list-style:decimal]">
               {h2s.map((h) => (
                 <li>
                   <a href={`#${h.slug}`} class="text-text-2 no-underline hover:text-brand">
@@ -315,11 +331,11 @@ const shareText = `${d.title} ${SITE}${url}`;
         <h2 id="related" class="rz-h2">
           {p.related}
         </h2>
-        <div class="grid gap-[24px] md:grid-cols-3" data-reveal-stagger="rise">
+        <CardRow label={p.related}>
           {related.map((a) => (
-            <ArticleCard article={a} categoryName={a.data.category.id === d.category.id ? catName : ''} />
+            <ArticleCard article={a} categoryName={cats.get(a.data.category.id) ?? ''} />
           ))}
-        </div>
+        </CardRow>
       </div>
     </section>
   )}
@@ -362,6 +378,16 @@ const shareText = `${d.title} ${SITE}${url}`;
   .rz-prose :global(ol) {
     padding-inline-start: 1.3em;
   }
+  .rz-prose :global(ul) {
+    list-style: disc;
+  }
+  .rz-prose :global(ol) {
+    list-style: decimal;
+  }
+  .rz-prose :global(li)::marker {
+    color: var(--color-brand);
+    font-weight: 700;
+  }
   .rz-prose :global(li + li) {
     margin-top: 0.4em;
   }
@@ -374,7 +400,7 @@ const shareText = `${d.title} ${SITE}${url}`;
   .rz-prose :global(blockquote) {
     margin-inline: 0;
     padding: 12px 20px;
-    border-inline-start: 4px solid var(--color-amber);
+    border: 1px solid var(--color-border);
     background: var(--color-surface);
     border-radius: 12px;
   }

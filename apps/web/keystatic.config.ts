@@ -39,6 +39,7 @@ const services = fields.select({
     { label: 'Toko Online', value: 'toko' },
     { label: 'Aplikasi Web & Mobile', value: 'app' },
     { label: 'SEO & GEO', value: 'seo' },
+    { label: 'Maintenance Website', value: 'maintenance' },
   ],
   defaultValue: '',
 });
@@ -199,7 +200,8 @@ export default config({
         industry,
         status: fields.select({
           label: 'Status',
-          description: 'Klien = pesanan klien nyata. Contoh website = dibuat Rafizaweb sendiri, tampil berlabel dan tidak dihitung klien.',
+          description:
+            'Klien = pesanan klien nyata. Contoh website = dibuat Rafizaweb sendiri, tampil berlabel dan tidak dihitung klien.',
           options: [
             { label: 'Klien', value: 'klien' },
             { label: 'Contoh website', value: 'contoh' },
@@ -290,6 +292,10 @@ export default config({
             { label: 'Layanan: Toko Online', value: 'layanan:toko' },
             { label: 'Layanan: Aplikasi', value: 'layanan:app' },
             { label: 'Layanan: SEO & GEO', value: 'layanan:seo' },
+            { label: 'Layanan: Maintenance', value: 'layanan:maintenance' },
+            { label: 'Halaman: Website sekolah', value: 'sekolah' },
+            { label: 'Halaman: Website travel umroh', value: 'umroh' },
+            { label: 'Halaman: Website toko online', value: 'tokopage' },
           ],
           defaultValue: ['home'],
         }),
@@ -403,6 +409,10 @@ export default config({
             initials: fields.text({ label: 'Inisial (maks. 2 huruf)', validation: { length: { max: 2 } } }),
             rating: fields.integer({ label: 'Bintang', defaultValue: 5, validation: { min: 1, max: 5 } }),
             date: fields.text({ label: 'Bulan ulasan (YYYY-MM)' }),
+            project: fields.text({
+              label: 'Slug proyek portofolio (opsional)',
+              description: 'Diisi jika ulasan ini dari klien proyek tersebut. Tampil di halaman proyeknya.',
+            }),
             text: fields.object(
               {
                 id: fields.text({ label: 'Isi ulasan (ID), salin apa adanya', multiline: true }),
@@ -424,7 +434,7 @@ export default config({
         arReviewed: fields.checkbox({ label: 'Teks Arab sudah direview penutur asli', defaultValue: false }),
         items: fields.array(
           fields.object({
-            key: fields.text({ label: 'Kunci (lp, cp, toko, app, seo, kelas)' }),
+            key: fields.text({ label: 'Kunci (lp, cp, toko, app, seo, maintenance, kelas)' }),
             slug: fields.text({ label: 'Slug ID (kosong = tanpa halaman detail)' }),
             slugEn: fields.text({ label: 'Slug EN/AR' }),
             soon: fields.checkbox({ label: 'Segera hadir', defaultValue: false }),
@@ -441,6 +451,22 @@ export default config({
                 label: 'Masalah yang diselesaikan',
                 itemLabel: (p) => p.value,
               }),
+              h1: text('Judul H1 khusus (opsional)'),
+              lead: text('Paragraf pembuka halaman detail (opsional)', true),
+              who: text('Untuk siapa (opsional)', true),
+              intro: text('Kalimat tambahan (opsional)', true),
+              steps: fields.array(fields.object({ t: text('Judul'), d: text('Isi', true) }), {
+                label: 'Langkah kerja khusus (opsional)',
+                itemLabel: (p) => p.fields.t.value,
+              }),
+              closeTitle: text('Judul ajakan penutup (opsional)'),
+              casesTitle: text('Judul contoh kebutuhan (opsional)'),
+              cases: fields.array(fields.object({ title: text('Judul'), text: text('Isi', true) }), {
+                label: 'Contoh kebutuhan (opsional)',
+                itemLabel: (p) => p.fields.title.value,
+              }),
+              examplesTitle: text('Judul contoh proyek (opsional)'),
+              examplesNote: text('Catatan contoh proyek (opsional)', true),
             })),
           }),
           { label: 'Daftar layanan', itemLabel: (p) => p.fields.id.fields.name.value },

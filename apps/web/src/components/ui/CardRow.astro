@@ -1,0 +1,11 @@
+---
+/** Deret kartu proyek/artikel: digeser ke samping di HP (.rz-swipe), grid 3 kolom mulai 768px. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="rz-swipe md:grid md:grid-cols-3 md:gap-[24px]" role="region" aria-label={label} tabindex="0">
+  <slot />
+</div>

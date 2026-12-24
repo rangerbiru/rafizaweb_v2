@@ -7,6 +7,7 @@ export const SERVICES = [
   'toko-online',
   'aplikasi',
   'seo-geo',
+  'maintenance',
   'lainnya',
 ] as const;
 export const LOCALES = ['id', 'en', 'ar'] as const;

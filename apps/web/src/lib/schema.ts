@@ -275,8 +275,8 @@ export function blogPostingNode(a: {
   image?: string;
   published: Date;
   modified?: Date | null;
-  authorName: string;
-  authorUrl: string;
+  /** @id penulis: Person (founder) atau bisnis. */
+  authorId: string;
   section?: string;
   keywords?: string[];
 }): Node {
@@ -290,7 +290,7 @@ export function blogPostingNode(a: {
     ...(a.image ? { image: { '@type': 'ImageObject', url: abs(a.image), width: 1200, height: 630 } } : {}),
     datePublished: a.published.toISOString(),
     dateModified: (a.modified ?? a.published).toISOString(),
-    author: { '@id': `${abs(a.authorUrl)}#person` },
+    author: { '@id': a.authorId },
     publisher: { '@id': BUSINESS_ID },
     inLanguage: 'id-ID',
     ...(a.section ? { articleSection: a.section } : {}),

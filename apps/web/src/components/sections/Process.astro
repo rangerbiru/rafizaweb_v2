@@ -5,19 +5,25 @@ import { getProcess, isPlaceholder } from '../../lib/data';
 
 interface Props {
   locale: Locale;
+  /** Judul, teks, dan langkah khusus (halaman layanan dan bidang). Default: proses umum. */
+  title?: string;
+  lead?: string;
+  steps?: { t: string; d: string }[];
 }
-const { locale } = Astro.props;
+const { locale, title, lead, steps: custom } = Astro.props;
 const t = useT(locale);
-const steps = getProcess(locale);
+const steps = custom
+  ? custom.map((s, i) => ({ n: i + 1, day: '', title: s.t, desc: s.d }))
+  : getProcess(locale);
 ---
 
 <section data-dark id="proses" aria-labelledby="rz-proses" class="bg-navy text-white">
   <div class="rz-container rz-section-pad flex flex-col gap-[clamp(24px,3vw,48px)]">
     <div class="flex max-w-[640px] flex-col gap-[12px]">
       <h2 id="rz-proses" class="rz-h2">
-        {t.process.title}
+        {title ?? t.process.title}
       </h2>
-      <p class="rz-lead text-border!">{t.process.lead}</p>
+      {(lead ?? t.process.lead) && <p class="rz-lead text-border!">{lead ?? t.process.lead}</p>}
     </div>
     <ol class="rz-steps m-0 flex list-none flex-col p-0 md:flex-row" data-reveal="left">
       {steps.map((s, i) => {

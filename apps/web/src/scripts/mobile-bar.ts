@@ -1,6 +1,6 @@
-/** Tombol WhatsApp melayang di mobile: sembunyi saat banner #kontak terlihat (IntersectionObserver) atau drawer terbuka (CSS). */
+/** Tombol WhatsApp melayang di mobile: sembunyi saat banner #kontak atau form kontak terlihat (IntersectionObserver) atau drawer terbuka (CSS). */
 const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
-const banner = document.querySelector<HTMLElement>('[data-cta-banner]');
+const banner = document.querySelector<HTMLElement>('[data-cta-banner], [data-hide-fab]');
 
 if (bar && banner && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(

@@ -10,6 +10,7 @@ import ProjectCard from '../components/ui/ProjectCard.astro';
 import DeviceMock from '../components/ui/DeviceMock.astro';
 import HeroBackdrop from '../components/ui/HeroBackdrop.astro';
 import Faq from '../components/sections/Faq.astro';
+import Process from '../components/sections/Process.astro';
 import NichePackages from '../components/sections/NichePackages.astro';
 import Icon from '../components/ui/Icon.astro';
 import { formatPrice, path, useT } from '../i18n';
@@ -55,15 +56,16 @@ const btnLine =
   canonicalPath={n.route}
   jsonLd={jsonLd}
   bannerAbove="surface"
+  bannerTitle={n.closeTitle}
+  bannerText={n.closeText}
+  bannerWa={n.waMessage}
+  bannerPrice={false}
 >
   <section class="relative isolate overflow-hidden">
     <HeroBackdrop />
     <div class="rz-container grid items-center gap-[clamp(32px,5vw,64px)] pt-[clamp(104px,9vw,136px)] pb-[clamp(40px,6vw,88px)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
       <div class="flex min-w-0 flex-col items-start gap-[20px]">
         <Breadcrumb items={crumbs} label={t.common.breadcrumb} />
-        <span class="rounded-pill bg-white/80 px-[12px] py-[5px] text-[13.5px] font-bold text-brand ring-1 ring-brand/15">
-          {n.hero.badge}
-        </span>
         <h1 class="rz-h1 max-w-[20ch]">{n.hero.h1}</h1>
         <p class="m-0 max-w-[36em] text-[clamp(16px,1.2vw,18px)] leading-[1.65] text-text-2">{n.hero.lead}</p>
         <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-[15.5px] text-navy">
@@ -96,15 +98,15 @@ const btnLine =
     </div>
   </section>
 
-  <section aria-labelledby="nz-problem" class="bg-navy text-white">
+  <section aria-labelledby="nz-problem" class="bg-surface">
     <div class="rz-container rz-section-pad flex flex-col gap-[clamp(24px,3vw,40px)]">
-      <h2 id="nz-problem" class="rz-h2 max-w-[22ch] text-white">
+      <h2 id="nz-problem" class="rz-h2 max-w-[22ch]">
         {n.problemsTitle}
       </h2>
       <ul class="m-0 grid list-none gap-x-[48px] gap-y-[20px] p-0 md:grid-cols-2">
         {n.problems.map((x) => (
-          <li class="flex gap-[12px] text-[17px] leading-[1.55] text-white/85">
-            <Icon name="check" size={20} stroke={2.4} class="mt-[4px] shrink-0 text-amber" />
+          <li class="flex gap-[12px] text-[17px] leading-[1.55] text-text-2">
+            <Icon name="close" size={20} stroke={2.4} class="mt-[3px] shrink-0 text-muted" />
             {x}
           </li>
         ))}
@@ -122,7 +124,7 @@ const btnLine =
           Semua halaman dirancang untuk dibaca dengan nyaman dari HP, tempat sebagian besar pengunjung
           membukanya.
         </p>
-        <a href={wa} class={btnPrimary} {...waTrack('niche', { locale: 'id' })}>
+        <a href={wa} class:list={[btnPrimary, 'max-lg:hidden']} {...waTrack('niche', { locale: 'id' })}>
           <Icon name="wa" />
           Konsultasi gratis
         </a>
@@ -227,19 +229,22 @@ const btnLine =
           aria-label={n.matrixTitle}
           tabindex="0"
         >
-          <table class="w-full min-w-[620px] border-collapse text-start text-[15px]">
+          <table class="w-full border-collapse text-start text-[14px] max-md:table-fixed md:text-[15px]">
             <caption class="sr-only">{n.matrixTitle}</caption>
             <thead>
               <tr>
-                <th scope="col" class="bg-surface p-[14px] text-start font-bold text-muted">
+                <th
+                  scope="col"
+                  class="w-[36%] bg-surface p-[12px] text-start font-bold text-muted md:p-[14px]"
+                >
                   Isi paket
                 </th>
                 {n.packages.map((p) => (
                   <th
                     scope="col"
-                    class="bg-surface p-[14px] text-center font-heading text-[15.5px] font-bold"
+                    class="bg-surface px-[3px] py-[12px] text-center text-[12.5px] leading-[1.3] font-bold md:p-[14px] md:font-heading md:text-[15.5px]"
                   >
-                    {p.name}
+                    {p.name.replace('Pendaftaran', 'Pendaf\u00ADtaran')}
                   </th>
                 ))}
               </tr>
@@ -247,11 +252,11 @@ const btnLine =
             <tbody>
               {n.matrix.map((r) => (
                 <tr class="border-t border-border">
-                  <th scope="row" class="p-[14px] text-start font-semibold text-text-2">
+                  <th scope="row" class="p-[12px] text-start font-semibold text-text-2 md:p-[14px]">
                     {r.l}
                   </th>
                   {r.v.map((v) => (
-                    <td class="p-[14px] text-center">
+                    <td class="px-[3px] py-[12px] text-center md:p-[14px]">
                       {v ? (
                         <>
                           <Icon name="check" size={18} stroke={2.6} class="inline text-brand" />
@@ -283,27 +288,7 @@ const btnLine =
     </div>
   </section>
 
-  <section aria-labelledby="nz-steps" class="bg-surface">
-    <div class="rz-container rz-section-pad flex flex-col gap-[24px]">
-      <h2 id="nz-steps" class="rz-h2">
-        {n.stepsTitle}
-      </h2>
-      <ol class="m-0 grid list-none gap-[24px] p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {n.steps.map((s, i) => (
-          <li class="flex flex-col gap-[8px] rounded-card border border-border bg-white p-[24px]">
-            <span
-              class="flex size-[36px] items-center justify-center rounded-full bg-brand-50 font-heading text-[16px] font-extrabold text-brand"
-              aria-hidden="true"
-            >
-              {i + 1}
-            </span>
-            <h3 class="rz-h3">{s.t}</h3>
-            <p class="m-0 text-text-2">{s.d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
+  <Process locale="id" title={n.stepsTitle} lead="" steps={n.steps} />
 
   <section aria-labelledby="nz-prepare" class="bg-white">
     <div class="rz-container rz-section-pad grid gap-[clamp(24px,4vw,56px)] md:grid-cols-2 md:items-start">

@@ -53,6 +53,11 @@ const rows: { label: string; cells: string[] }[] = [
 const showPh = (v: string) => !isPlaceholder(v) || ALLOW_DUMMY;
 /** Tab paket (Paket Umum, Toko Online, Sekolah/Pesantren, Travel Umroh & Haji) hanya untuk Bahasa Indonesia. */
 const tabbed = locale === 'id';
+const notes = [
+  { t: p.renewalTitle, d: p.renewalText },
+  ...(!tabbed ? [{ t: p.addonsTitle, d: p.addons }] : []),
+  { t: p.paymentTitle, d: p.payment },
+].filter((n) => showPh(n.d));
 ---
 
 <BaseLayout
@@ -62,8 +67,10 @@ const tabbed = locale === 'id';
   routeKey="pricing"
   jsonLd={jsonLd}
   bannerAbove="surface"
+  bannerTitle={usePages(locale).closing.pricing}
+  bannerPrice={false}
 >
-  <PageHero locale={locale} crumbs={crumbs} badge={p.badge} title={p.h1} lead={p.lead} rich />
+  <PageHero locale={locale} crumbs={crumbs} title={p.h1} lead={p.lead} rich />
   <Pricing
     locale={locale}
     isHome={false}
@@ -82,6 +89,10 @@ const tabbed = locale === 'id';
             {p.compareTitle}
           </h2>
           <p class="rz-lead">{p.compareLead}</p>
+          <p class="m-0 flex items-center gap-[8px] text-[14.5px] text-muted md:hidden">
+            {t.pricing.swipe}
+            <Icon name="arrow" size={16} />
+          </p>
         </div>
         <div
           class="rz-cmp overflow-x-auto rounded-card border border-border"
@@ -89,17 +100,20 @@ const tabbed = locale === 'id';
           aria-labelledby="cmp-title"
           tabindex="0"
         >
-          <table class="w-full min-w-[820px] border-collapse text-start text-[15px]">
+          <table class="w-full min-w-[680px] border-collapse text-start text-[14px] md:min-w-[820px] md:text-[15px]">
             <caption class="sr-only">{p.compareTitle}</caption>
             <thead>
               <tr>
-                <th scope="col" class="sticky top-0 bg-surface p-[16px] text-start font-bold text-muted">
+                <th
+                  scope="col"
+                  class="sticky start-0 z-1 w-[124px] border-e border-border bg-surface p-[12px] text-start font-bold text-muted md:w-auto md:p-[16px]"
+                >
                   {p.feature}
                 </th>
                 {plans.map((x) => (
                   <th
                     scope="col"
-                    class="sticky top-0 bg-surface p-[16px] text-start font-heading text-[17px] font-bold"
+                    class="bg-surface p-[12px] text-start font-heading text-[16px] font-bold md:p-[16px] md:text-[17px]"
                   >
                     {x.name}
                   </th>
@@ -109,11 +123,17 @@ const tabbed = locale === 'id';
             <tbody>
               {rows.map((r) => (
                 <tr class="border-t border-border">
-                  <th scope="row" class="p-[16px] text-start font-semibold text-text-2">
+                  <th
+                    scope="row"
+                    class="sticky start-0 z-1 w-[124px] border-e border-border bg-white p-[12px] text-start font-semibold text-text-2 md:w-auto md:p-[16px]"
+                  >
                     {r.label}
                   </th>
                   {r.cells.map((c) => (
-                    <td class="p-[16px] font-semibold" dir={/^(Rp|\.)/.test(c) ? 'ltr' : undefined}>
+                    <td
+                      class="p-[12px] font-semibold md:p-[16px]"
+                      dir={/^(Rp|\.)/.test(c) ? 'ltr' : undefined}
+                    >
                       {c}
                     </td>
                   ))}
@@ -122,57 +142,29 @@ const tabbed = locale === 'id';
             </tbody>
           </table>
         </div>
-        <div class="flex flex-col gap-[12px] rounded-card border border-border bg-surface p-[24px]">
-          <h2 class="rz-h3">{p.termsTitle}</h2>
-          <ul class="m-0 flex list-none flex-col gap-[8px] p-0 text-text-2">
-            {p.terms.map((term) => (
-              <li class="flex gap-[10px]">
-                <Icon name="check" size={18} stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
-                {term}
-              </li>
-            ))}
-          </ul>
-        </div>
         {tabbed && <AddonsBlock />}
-        <div class:list={['grid gap-[24px]', tabbed ? 'md:grid-cols-2' : 'md:grid-cols-3']}>
-          <div class="flex flex-col gap-[8px] rounded-card border border-border bg-surface p-[24px]">
-            <span
-              class="flex size-[48px] items-center justify-center rounded-[14px] border border-brand/10 bg-brand-50/70 text-brand"
-              aria-hidden="true"
-            >
-              <Icon name="refresh" size={24} stroke={1.8} />
-            </span>
-            <h2 class="rz-h3">{p.renewalTitle}</h2>
-            <p class="m-0 text-text-2">{p.renewalText}</p>
+        <div class="mt-[12px] grid gap-x-[clamp(32px,5vw,64px)] gap-y-[28px] rounded-panel border border-border bg-surface p-[clamp(20px,3vw,36px)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div class="flex flex-col gap-[12px]">
+            <h2 class="rz-h3">{p.termsTitle}</h2>
+            <ul class="m-0 flex list-none flex-col gap-[10px] p-0 text-text-2">
+              {p.terms.map((term) => (
+                <li class="flex gap-[10px]">
+                  <Icon name="check" size={18} stroke={2.4} class="mt-[3px] shrink-0 text-brand" />
+                  {term}
+                </li>
+              ))}
+            </ul>
           </div>
-          {!tabbed && showPh(p.addons) && (
-            <div class="flex flex-col gap-[8px] rounded-card border border-border bg-surface p-[24px]">
-              <span
-                class="flex size-[48px] items-center justify-center rounded-[14px] border border-brand/10 bg-brand-50/70 text-brand"
-                aria-hidden="true"
-              >
-                <Icon name="puzzle" size={24} stroke={1.8} />
-              </span>
-              <h2 class="rz-h3">{p.addonsTitle}</h2>
-              <p class="m-0 text-text-2" data-placeholder={isPlaceholder(p.addons) ? '' : undefined}>
-                {p.addons}
-              </p>
-            </div>
-          )}
-          {showPh(p.payment) && (
-            <div class="flex flex-col gap-[8px] rounded-card border border-border bg-surface p-[24px]">
-              <span
-                class="flex size-[48px] items-center justify-center rounded-[14px] border border-brand/10 bg-brand-50/70 text-brand"
-                aria-hidden="true"
-              >
-                <Icon name="card" size={24} stroke={1.8} />
-              </span>
-              <h2 class="rz-h3">{p.paymentTitle}</h2>
-              <p class="m-0 text-text-2" data-placeholder={isPlaceholder(p.payment) ? '' : undefined}>
-                {p.payment}
-              </p>
-            </div>
-          )}
+          <div class="flex flex-col gap-[20px]">
+            {notes.map((n) => (
+              <div class="flex flex-col gap-[6px]">
+                <h2 class="rz-h3">{n.t}</h2>
+                <p class="m-0 text-text-2" data-placeholder={isPlaceholder(n.d) ? '' : undefined}>
+                  {n.d}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

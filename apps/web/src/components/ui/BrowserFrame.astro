@@ -24,6 +24,8 @@ const {
   ratio = '16 / 8',
   sizes = '(min-width: 1024px) 760px, 92vw',
 } = Astro.props;
+/** Alamat hosting sementara (website contoh) tidak ditampilkan. */
+const shownDomain = domain.endsWith('.hostingersite.com') ? '' : domain;
 const meta = image ? portfolioImage(image) : undefined;
 ---
 
@@ -37,7 +39,7 @@ const meta = image ? portfolioImage(image) : undefined;
       dir="ltr"
       data-placeholder={isPlaceholder(domain) ? '' : undefined}
     >
-      {domain}
+      {shownDomain}
     </span>
   </div>
   {meta ? (

@@ -26,6 +26,10 @@ interface Props {
   isHome?: boolean;
   banner?: boolean;
   bannerAbove?: 'surface' | 'white' | 'navy';
+  bannerTitle?: string;
+  bannerText?: string;
+  bannerWa?: string;
+  bannerPrice?: boolean;
   publishedTime?: string;
   modifiedTime?: string;
 }
@@ -42,6 +46,10 @@ const {
   isHome = false,
   banner = true,
   bannerAbove = 'surface',
+  bannerTitle,
+  bannerText,
+  bannerWa,
+  bannerPrice = true,
   publishedTime,
   modifiedTime,
 } = Astro.props;
@@ -126,7 +134,17 @@ const isDev = import.meta.env.DEV;
     <main id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
-    {banner && <CtaBanner locale={locale} isHome={isHome} above={bannerAbove} />}
+    {banner && (
+      <CtaBanner
+        locale={locale}
+        isHome={isHome}
+        above={bannerAbove}
+        title={bannerTitle}
+        text={bannerText}
+        waMessage={bannerWa}
+        showPrice={bannerPrice}
+      />
+    )}
     <Footer locale={locale} />
     <MobileBar locale={locale} />
     <script>

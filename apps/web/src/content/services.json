@@ -23,7 +23,10 @@
           "Calon pelanggan sulit menemukan info dan kontak usaha Anda di internet",
           "Pertanyaan pelanggan tersebar di banyak tempat dan mudah terlewat",
           "Usaha belum punya alamat online yang bisa dibagikan di sosial media dan Google Maps"
-        ]
+        ],
+        "lead": "Satu halaman berisi layanan, lokasi, dan tombol WhatsApp usaha Anda. Selesai 2–3 hari kerja, mulai Rp300.000.",
+        "who": "Untuk usaha yang baru mulai online, seperti katering, salon, bengkel, dan toko lokal, yang ingin pengunjung langsung chat lewat WhatsApp.",
+        "closeTitle": "Mulai dari satu halaman dulu."
       },
       "en": {
         "name": "Small Business Landing Page",
@@ -40,7 +43,10 @@
           "Prospective customers struggle to find your business details and contact online",
           "Customer questions are scattered across many places and easy to miss",
           "Your business has no online address to share on social media and Google Maps"
-        ]
+        ],
+        "lead": "One page with your services, location, and WhatsApp button. Done in 2–3 working days, from Rp300,000.",
+        "who": "For businesses just getting online, such as caterers, salons, repair shops, and local stores, that want visitors to message them on WhatsApp.",
+        "closeTitle": "Start with a single page."
       },
       "ar": {
         "name": "صفحة هبوط للمشاريع الصغيرة",
@@ -57,7 +63,10 @@
           "يصعب على العملاء المحتملين العثور على معلومات نشاطك ووسيلة التواصل عبر الإنترنت",
           "أسئلة العملاء متفرقة في أماكن كثيرة ويسهل تفويتها",
           "لا يملك نشاطك عنوانًا إلكترونيًا لمشاركته على وسائل التواصل وخرائط جوجل"
-        ]
+        ],
+        "lead": "صفحة واحدة تضم خدماتك وموقعك وزر واتساب. تُسلَّم خلال 2–3 أيام عمل، وتبدأ من 300,000 روبية.",
+        "who": "للمشاريع التي بدأت للتو على الإنترنت، مثل خدمات الطعام والصالونات وورش الإصلاح والمتاجر المحلية، وتريد أن يراسلها الزوار عبر واتساب.",
+        "closeTitle": "ابدأ بصفحة واحدة."
       }
     },
     {
@@ -82,7 +91,10 @@
           "Calon klien dan mitra ingin memeriksa profil perusahaan sebelum bekerja sama",
           "Proposal dan dokumen tender butuh alamat website dan email resmi",
           "Informasi layanan dan portofolio perusahaan belum tersusun di satu tempat"
-        ]
+        ],
+        "lead": "Calon klien dan panitia tender memeriksa perusahaan Anda lebih dulu. Siapkan website yang menjelaskan layanan, portofolio, dan kontak dengan rapi.",
+        "who": "Untuk perusahaan, CV, dan yayasan yang sering diminta alamat website saat mengajukan proposal atau kerja sama.",
+        "closeTitle": "Siapkan profil perusahaan sebelum proposal berikutnya."
       },
       "en": {
         "name": "Company Profile",
@@ -99,7 +111,10 @@
           "Prospective clients and partners want to check your company profile before working together",
           "Proposals and tender documents need an official website and email address",
           "Your services and portfolio are not yet organized in one place"
-        ]
+        ],
+        "lead": "Prospective clients and tender committees look up your company first. Have a website that presents your services, portfolio, and contact details clearly.",
+        "who": "For companies, firms, and foundations that are often asked for a website address in proposals and partnerships.",
+        "closeTitle": "Have your company profile ready before the next proposal."
       },
       "ar": {
         "name": "الملف التعريفي للشركة",
@@ -116,7 +131,10 @@
           "يرغب العملاء والشركاء المحتملون في الاطلاع على ملف الشركة قبل التعاون",
           "تحتاج العروض ووثائق المناقصات إلى موقع وبريد إلكتروني رسميين",
           "معلومات الخدمات والأعمال غير منظمة في مكان واحد"
-        ]
+        ],
+        "lead": "يبحث العملاء المحتملون ولجان المناقصات عن شركتك أولًا. جهّز موقعًا يعرض خدماتك وأعمالك وبيانات التواصل بوضوح.",
+        "who": "للشركات والمؤسسات والجمعيات التي يُطلب منها عنوان موقع عند تقديم العروض أو الشراكات.",
+        "closeTitle": "جهّز ملف شركتك قبل العرض القادم."
       }
     },
     {
@@ -124,7 +142,7 @@
       "slug": "toko-online",
       "slugEn": "online-store",
       "soon": false,
-      "priceFrom": null,
+      "priceFrom": 2499000,
       "plan": "toko",
       "id": {
         "name": "Toko Online",
@@ -141,7 +159,10 @@
           "Komisi marketplace memotong keuntungan setiap penjualan",
           "Katalog produk, harga, dan stok sulit diperbarui",
           "Pesanan dari banyak kanal sulit dicatat"
-        ]
+        ],
+        "lead": "Jual produk di website sendiri tanpa potongan komisi marketplace. Harga dan stok Anda atur sendiri, mulai Rp2.499.000.",
+        "who": "Untuk usaha yang menjual produk dan ingin pembeli memesan langsung, tidak hanya lewat marketplace.",
+        "closeTitle": "Buka toko online milik Anda sendiri."
       },
       "en": {
         "name": "Online Store",
@@ -158,7 +179,10 @@
           "Marketplace commissions cut into every sale",
           "Your product catalog, prices, and stock are hard to keep updated",
           "Orders from many channels are hard to track"
-        ]
+        ],
+        "lead": "Sell products on your own website with no marketplace commission. You set the prices and stock, from Rp2,499,000.",
+        "who": "For businesses that sell products and want buyers to order directly, not only through marketplaces.",
+        "closeTitle": "Open an online store of your own."
       },
       "ar": {
         "name": "متجر إلكتروني",
@@ -175,7 +199,10 @@
           "عمولات الأسواق الإلكترونية تقتطع من أرباح كل عملية بيع",
           "يصعب تحديث كتالوج المنتجات والأسعار والمخزون",
           "يصعب تسجيل الطلبات الواردة من قنوات متعددة"
-        ]
+        ],
+        "lead": "بع منتجاتك على موقعك الخاص دون عمولة الأسواق الإلكترونية. تحدد الأسعار والمخزون بنفسك، بدءًا من 2,499,000 روبية.",
+        "who": "للأنشطة التي تبيع المنتجات وتريد أن يطلب المشترون مباشرة، لا عبر الأسواق الإلكترونية فقط.",
+        "closeTitle": "افتح متجرك الإلكتروني الخاص."
       }
     },
     {
@@ -210,7 +237,28 @@
           }
         ],
         "examplesTitle": "Portofolio proyek website kami",
-        "examplesNote": "Contoh di bawah ini adalah proyek website. Kami belum menampilkan contoh aplikasi."
+        "examplesNote": "Contoh di bawah ini adalah proyek website. Kami belum menampilkan contoh aplikasi.",
+        "lead": "Ganti catatan kertas dan spreadsheet dengan sistem yang mengikuti cara kerja tim Anda, dari kasir sampai absensi.",
+        "who": "Untuk bisnis yang pekerjaan hariannya masih dicatat manual, atau yang tidak cocok dengan aplikasi siap pakai.",
+        "closeTitle": "Ceritakan alur kerja yang ingin Anda rapikan.",
+        "steps": [
+          {
+            "t": "Konsultasi gratis",
+            "d": "Ceritakan cara kerja tim Anda sekarang dan bagian yang paling merepotkan."
+          },
+          {
+            "t": "Pilih bentuk aplikasi",
+            "d": "Android atau web, sesuai kebutuhan dan anggaran. Biaya server, bila ada, kami sampaikan sejak penawaran awal."
+          },
+          {
+            "t": "Desain dan pengerjaan",
+            "d": "Fitur bisa dikerjakan bertahap, mulai dari yang paling Anda butuhkan."
+          },
+          {
+            "t": "Dipakai tim",
+            "d": "Setiap anggota tim masuk dengan akun dan hak aksesnya sendiri."
+          }
+        ]
       },
       "en": {
         "name": "Web & Mobile Apps",
@@ -237,7 +285,28 @@
           }
         ],
         "examplesTitle": "Our website project portfolio",
-        "examplesNote": "The examples below are website projects. We do not show app examples yet."
+        "examplesNote": "The examples below are website projects. We do not show app examples yet.",
+        "lead": "Replace paper notes and spreadsheets with a system that follows how your team works, from point of sale to attendance.",
+        "who": "For businesses that still record daily work by hand, or that do not fit ready-made apps.",
+        "closeTitle": "Tell us which workflow you want to tidy up.",
+        "steps": [
+          {
+            "t": "Free consultation",
+            "d": "Tell us how your team works today and which part takes the most effort."
+          },
+          {
+            "t": "Choose the type of app",
+            "d": "Android or web, based on your needs and budget. Any server costs are stated in the first quote."
+          },
+          {
+            "t": "Design and build",
+            "d": "Features can be built in stages, starting with the ones you need most."
+          },
+          {
+            "t": "Your team starts using it",
+            "d": "Each team member signs in with their own account and permissions."
+          }
+        ]
       },
       "ar": {
         "name": "تطبيقات الويب والجوال",
@@ -264,7 +333,28 @@
           }
         ],
         "examplesTitle": "أعمالنا في مشاريع المواقع",
-        "examplesNote": "الأمثلة أدناه مشاريع مواقع. لا نعرض أمثلة تطبيقات حاليًا."
+        "examplesNote": "الأمثلة أدناه مشاريع مواقع. لا نعرض أمثلة تطبيقات حاليًا.",
+        "lead": "استبدل الملاحظات الورقية والجداول بنظام يتبع طريقة عمل فريقك، من نقطة البيع إلى الحضور.",
+        "who": "للأنشطة التي لا تزال تسجل عملها اليومي يدويًا، أو التي لا تناسبها التطبيقات الجاهزة.",
+        "closeTitle": "أخبرنا عن سير العمل الذي تريد تنظيمه.",
+        "steps": [
+          {
+            "t": "استشارة مجانية",
+            "d": "أخبرنا كيف يعمل فريقك الآن وأي جزء يتطلب جهدًا أكبر."
+          },
+          {
+            "t": "اختيار نوع التطبيق",
+            "d": "أندرويد أو ويب حسب احتياجك وميزانيتك. نوضح تكلفة الخادم، إن وجدت، منذ العرض الأول."
+          },
+          {
+            "t": "التصميم والتنفيذ",
+            "d": "يمكن تنفيذ الميزات على مراحل، بدءًا بما تحتاجه أكثر."
+          },
+          {
+            "t": "يبدأ فريقك باستخدامه",
+            "d": "يدخل كل عضو بحسابه وصلاحياته الخاصة."
+          }
+        ]
       }
     },
     {
@@ -273,13 +363,13 @@
       "slugEn": "seo-geo",
       "soon": false,
       "priceFrom": null,
-      "plan": "bisnis",
+      "plan": "",
       "id": {
         "name": "SEO & GEO",
-        "tagline": "Agar ditemukan di Google dan AI",
+        "tagline": "Agar lebih mudah dipahami Google dan AI",
         "priceShort": "Lewat konsultasi",
         "price": "Estimasi lewat konsultasi gratis",
-        "desc": "Optimasi agar bisnis Anda muncul di Google dan direkomendasikan asisten AI seperti ChatGPT dan Gemini.",
+        "desc": "Optimasi struktur, isi, dan data website agar lebih mudah dipahami Google dan asisten AI seperti ChatGPT dan Gemini.",
         "points": [
           "Riset kata kunci lokal Bekasi",
           "Schema markup dan Google Business Profile",
@@ -287,16 +377,37 @@
         ],
         "problems": [
           "Website sudah ada tetapi jarang muncul di hasil pencarian Google",
-          "Bisnis belum direkomendasikan saat pelanggan bertanya ke asisten AI",
+          "Asisten AI belum punya informasi yang jelas tentang bisnis Anda",
           "Profil Google Business dan konten website belum dioptimasi"
+        ],
+        "lead": "Kami bantu website Anda lebih mudah dipahami Google dan asisten AI.",
+        "who": "Untuk bisnis yang sudah punya website, tetapi belum mudah ditemukan calon pelanggan.",
+        "closeTitle": "Mulai dari melihat kondisi website Anda sekarang.",
+        "steps": [
+          {
+            "t": "Konsultasi gratis",
+            "d": "Ceritakan bisnis, area layanan, dan kondisi website Anda sekarang."
+          },
+          {
+            "t": "Riset kata kunci",
+            "d": "Kami cari kata kunci lokal yang dipakai calon pelanggan di Bekasi."
+          },
+          {
+            "t": "Perbaikan website",
+            "d": "Kami rapikan isi halaman, schema markup, dan Google Business Profile."
+          },
+          {
+            "t": "Artikel",
+            "d": "Kami tulis artikel yang menjawab pertanyaan pelanggan Anda."
+          }
         ]
       },
       "en": {
         "name": "SEO & GEO",
-        "tagline": "Get found on Google and AI",
+        "tagline": "Easier for Google and AI to understand",
         "priceShort": "By consultation",
         "price": "Estimate via free consultation",
-        "desc": "Optimization so your business shows up on Google and gets recommended by AI assistants such as ChatGPT and Gemini.",
+        "desc": "We improve your website's structure, content, and data so Google and AI assistants such as ChatGPT and Gemini can understand it more easily.",
         "points": [
           "Local keyword research for Bekasi",
           "Schema markup and Google Business Profile",
@@ -304,16 +415,37 @@
         ],
         "problems": [
           "You have a website but it rarely shows up in Google search results",
-          "Your business is not recommended when customers ask AI assistants",
+          "AI assistants do not have clear information about your business yet",
           "Your Google Business Profile and website content are not optimized"
+        ],
+        "lead": "We help make your website easier for Google and AI assistants to understand.",
+        "who": "For businesses that already have a website but are not yet easy for customers to find.",
+        "closeTitle": "Start with a look at your website today.",
+        "steps": [
+          {
+            "t": "Free consultation",
+            "d": "Tell us about your business, service area, and current website."
+          },
+          {
+            "t": "Keyword research",
+            "d": "We look for the local keywords people in Bekasi use."
+          },
+          {
+            "t": "Website improvements",
+            "d": "We tidy up your pages, schema markup, and Google Business Profile."
+          },
+          {
+            "t": "Articles",
+            "d": "We write articles that answer your customers' questions."
+          }
         ]
       },
       "ar": {
         "name": "تحسين محركات البحث وGEO",
-        "tagline": "ليجدك العملاء على جوجل والذكاء الاصطناعي",
+        "tagline": "أسهل فهمًا لجوجل والذكاء الاصطناعي",
         "priceShort": "حسب الاستشارة",
         "price": "التقدير عبر استشارة مجانية",
-        "desc": "تحسين يجعل نشاطك يظهر على جوجل وتوصي به مساعدات الذكاء الاصطناعي مثل ChatGPT وGemini.",
+        "desc": "نحسّن بنية موقعك ومحتواه وبياناته ليسهل على جوجل ومساعدات الذكاء الاصطناعي مثل ChatGPT وGemini فهمه.",
         "points": [
           "بحث الكلمات المفتاحية المحلية في بيكاسي",
           "ترميز Schema وملف جوجل التجاري",
@@ -321,8 +453,29 @@
         ],
         "problems": [
           "لديك موقع لكنه نادرًا ما يظهر في نتائج بحث جوجل",
-          "لا يُوصى بنشاطك عندما يسأل العملاء مساعدات الذكاء الاصطناعي",
+          "لا تملك مساعدات الذكاء الاصطناعي معلومات واضحة عن نشاطك بعد",
           "ملفك التجاري على جوجل ومحتوى موقعك غير مُحسَّنين"
+        ],
+        "lead": "نساعد في جعل موقعك أسهل فهمًا لجوجل ومساعدات الذكاء الاصطناعي.",
+        "who": "للأنشطة التي تملك موقعًا لكن لا يسهل على العملاء العثور عليه بعد.",
+        "closeTitle": "ابدأ بمراجعة وضع موقعك الحالي.",
+        "steps": [
+          {
+            "t": "استشارة مجانية",
+            "d": "أخبرنا عن نشاطك ومنطقة خدمتك وموقعك الحالي."
+          },
+          {
+            "t": "بحث الكلمات المفتاحية",
+            "d": "نبحث عن الكلمات المحلية التي يستخدمها الناس في بيكاسي."
+          },
+          {
+            "t": "تحسين الموقع",
+            "d": "نرتب محتوى الصفحات وترميز Schema وملف جوجل التجاري."
+          },
+          {
+            "t": "المقالات",
+            "d": "نكتب مقالات تجيب عن أسئلة عملائك."
+          }
         ]
       }
     },
@@ -346,7 +499,28 @@
           "Perbaikan error",
           "Perubahan konten ringan"
         ],
-        "problems": []
+        "problems": [],
+        "h1": "Jasa maintenance website di Bekasi",
+        "who": "Untuk pemilik website yang tidak sempat mengurus backup, update, dan perbaikan error sendiri.",
+        "closeTitle": "Serahkan perawatan website kepada kami.",
+        "steps": [
+          {
+            "t": "Kirim alamat website",
+            "d": "Kami lihat dulu kondisi website Anda."
+          },
+          {
+            "t": "Sepakati biaya",
+            "d": "Biaya tergantung kondisi website. Anda tahu angkanya sebelum mulai."
+          },
+          {
+            "t": "Perawatan tiap bulan",
+            "d": "Kami urus backup, update sistem dan plugin, serta pengecekan keamanan."
+          },
+          {
+            "t": "Perbaikan ringan",
+            "d": "Kami perbaiki error dan ubah konten ringan saat Anda membutuhkannya."
+          }
+        ]
       },
       "en": {
         "name": "Monthly website maintenance",
@@ -361,7 +535,28 @@
           "Error fixes",
           "Light content changes"
         ],
-        "problems": []
+        "problems": [],
+        "h1": "Website maintenance service in Bekasi",
+        "who": "For website owners with no time to handle backups, updates, and error fixes themselves.",
+        "closeTitle": "Leave your website care to us.",
+        "steps": [
+          {
+            "t": "Send your website address",
+            "d": "We look at your website's condition first."
+          },
+          {
+            "t": "Agree on the price",
+            "d": "It depends on your website's condition. You know the figure before we start."
+          },
+          {
+            "t": "Monthly care",
+            "d": "We handle backups, system and plugin updates, and security checks."
+          },
+          {
+            "t": "Small fixes",
+            "d": "We fix errors and make light content changes when you need them."
+          }
+        ]
       },
       "ar": {
         "name": "صيانة الموقع الشهرية",
@@ -376,7 +571,28 @@
           "إصلاح الأخطاء",
           "تعديلات محتوى بسيطة"
         ],
-        "problems": []
+        "problems": [],
+        "h1": "خدمة صيانة المواقع في بيكاسي",
+        "who": "لأصحاب المواقع الذين لا وقت لديهم للنسخ الاحتياطي والتحديثات وإصلاح الأخطاء.",
+        "closeTitle": "اترك العناية بموقعك لنا.",
+        "steps": [
+          {
+            "t": "أرسل عنوان موقعك",
+            "d": "نطّلع على حالة موقعك أولًا."
+          },
+          {
+            "t": "الاتفاق على السعر",
+            "d": "يعتمد على حالة الموقع، وتعرف المبلغ قبل البدء."
+          },
+          {
+            "t": "عناية شهرية",
+            "d": "نتولى النسخ الاحتياطي وتحديث النظام والإضافات وفحص الأمان."
+          },
+          {
+            "t": "إصلاحات بسيطة",
+            "d": "نصلح الأخطاء ونجري تعديلات محتوى بسيطة عند حاجتك."
+          }
+        ]
       }
     },
     {

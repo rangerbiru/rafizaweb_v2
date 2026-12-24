@@ -84,7 +84,9 @@ const id: Legal = {
       },
       {
         h: 'Revisi',
-        p: ['Revisi desain sebelum website tayang: 1 kali untuk Paket UMKM, 2 kali untuk Starter, dan 3 kali untuk Bisnis dan Prime.'],
+        p: [
+          'Revisi desain sebelum website tayang: 1 kali untuk Paket UMKM, 2 kali untuk Starter, dan 3 kali untuk Bisnis dan Prime.',
+        ],
       },
       {
         h: 'Garansi dan support',
@@ -192,7 +194,9 @@ const en: Legal = {
       },
       {
         h: 'Revisions',
-        p: ['Design revisions before the website goes live: 1 for the Small Business package, 2 for Starter, and 3 for Business and Prime.'],
+        p: [
+          'Design revisions before the website goes live: 1 for the Small Business package, 2 for Starter, and 3 for Business and Prime.',
+        ],
       },
       {
         h: 'Warranty and support',
@@ -291,7 +295,12 @@ const ar: Legal = {
           'مدة التنفيذ التقديرية: 2–3 أيام عمل (باقة المشاريع الصغيرة)، و4–7 أيام عمل (ستارتر)، و5–9 أيام عمل (الأعمال)، وحوالي 15 يوم عمل (برايم)، بعد اكتمال مواد العميل.',
         ],
       },
-      { h: 'التعديلات', p: ['مراجعات التصميم قبل النشر: مرة واحدة لباقة المشاريع الصغيرة، ومرتان لستارتر، و3 مرات للأعمال وبرايم.'] },
+      {
+        h: 'التعديلات',
+        p: [
+          'مراجعات التصميم قبل النشر: مرة واحدة لباقة المشاريع الصغيرة، ومرتان لستارتر، و3 مرات للأعمال وبرايم.',
+        ],
+      },
       {
         h: 'الضمان والدعم',
         p: [

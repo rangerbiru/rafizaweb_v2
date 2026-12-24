@@ -13,7 +13,17 @@ const { niche: key, headingLevel: H = 'h3' } = Astro.props;
 const niche = getNiche(key);
 ---
 
-<div class="grid gap-[24px] md:grid-cols-3" data-reveal-stagger="rise">
+<p class="m-0 flex items-center gap-[8px] text-[14.5px] text-muted md:hidden">
+  Geser untuk melihat paket lain
+  <Icon name="arrow" size={16} />
+</p>
+<div
+  class="rz-swipe md:grid md:grid-cols-3 md:gap-[24px]"
+  role="region"
+  aria-label={`Paket ${niche.name.toLowerCase()}`}
+  tabindex="0"
+  data-reveal-stagger="rise"
+>
   {niche.packages.map((p) => (
     <div
       data-niche-plan={`${niche.key}-${p.key}`}

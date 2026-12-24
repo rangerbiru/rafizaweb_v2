@@ -106,8 +106,8 @@ export async function llmsTxt(full = false): Promise<string> {
       '## Proses kerja',
       '1. Konsultasi gratis lewat WhatsApp, online, atau tatap muka di Bekasi.',
       '2. Desain dan copywriting.',
-      '3. Development (dioptimasi untuk kecepatan dan SEO).',
-      '4. Launch dan support 14 hari sampai 3 bulan sesuai paket.',
+      '3. Pengerjaan (dioptimasi untuk kecepatan dan SEO).',
+      '4. Tayang dan support 14 hari sampai 3 bulan sesuai paket.',
     );
     for (const s of services) {
       lines.push('', `## ${s.name}`, s.desc, ...s.points.map((p) => `- ${p}`), s.price);

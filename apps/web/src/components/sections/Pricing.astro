@@ -103,12 +103,19 @@ const tabs = [
         class="rz-ppanel flex flex-col gap-[clamp(24px,3vw,32px)]"
       >
         {tabbed && <p class="m-0 text-[15px] font-semibold text-text-2">{t.pricing.includes}</p>}
+        <p class="m-0 -mt-[12px] flex items-center gap-[8px] text-[14.5px] text-muted md:hidden">
+          {t.pricing.swipe}
+          <Icon name="arrow" size={16} />
+        </p>
         <div
           class:list={[
-            'rz-plans items-stretch gap-[24px] pt-[4px]',
-            cols ? `grid md:grid-cols-2 ${cols}` : 'flex flex-wrap',
+            'rz-plans rz-swipe items-stretch md:gap-[24px] md:pt-[4px]',
+            cols ? `md:grid md:grid-cols-2 ${cols}` : 'md:flex md:flex-wrap',
           ]}
           data-reveal-stagger="rise"
+          role="region"
+          aria-label={title ?? t.pricing.title}
+          tabindex="0"
         >
           {cards.map((p) => (
             <PricingCard
@@ -143,7 +150,7 @@ const tabs = [
             </a>
           </div>
         )}
-        <p class="m-0 -mt-[8px] text-[14.5px] text-muted">{t.pricing.upgrade}</p>
+        <p class="m-0 -mt-[8px] text-[14.5px] text-muted max-md:mt-0">{t.pricing.upgrade}</p>
       </div>
 
       {tabbed && (
