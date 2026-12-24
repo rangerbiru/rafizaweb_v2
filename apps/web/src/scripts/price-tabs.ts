@@ -36,7 +36,6 @@ if (root) {
         p.classList.remove('rz-enter');
         void p.offsetWidth;
         p.classList.add('rz-enter');
-        p.addEventListener('animationend', () => p.classList.remove('rz-enter'), { once: true });
       }
     }
     for (const o of only) o.hidden = o.dataset.ptabOnly !== key;
